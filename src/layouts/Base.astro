@@ -2,10 +2,13 @@
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { ui, type Lang } from "../i18n";
+import { ui, langs, type Lang } from "../i18n";
 
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
+// URLs absolutas a partir de `site` (astro.config.mjs) para canonical, hreflang y Open Graph.
+const url = (path: string) => new URL(path, Astro.site).href;
+const ogImage = url("/og.png");
 ---
 
 <html lang={lang}>
@@ -14,6 +17,26 @@ const t = ui[lang];
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{t.meta.title}</title>
     <meta name="description" content={t.meta.description} />
+    <meta name="theme-color" content="#262423" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={url(`/${lang}/`)} />
+    {langs.map((l) => <link rel="alternate" hreflang={l} href={url(`/${l}/`)} />)}
+    <link rel="alternate" hreflang="x-default" href={url("/es/")} />
+    <link rel="sitemap" href="/sitemap.xml" />
+
+    <!-- Open Graph / redes: imagen 1200×630 en public/og.png -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Andrés Pérez" />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:url" content={url(`/${lang}/`)} />
+    <meta property="og:locale" content={t.meta.locale} />
+    {langs.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={ui[l].meta.locale} />)}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.meta.ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <!--
       Antes de pintar: marca que hay JS (solo entonces se ocultan los [data-reveal], ver global.css) y, si venimos
       de cambiar de idioma, oculta la página hasta que Header.astro la lleve a la misma posición (sin ver el salto).

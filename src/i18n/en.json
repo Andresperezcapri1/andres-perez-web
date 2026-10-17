@@ -1,8 +1,10 @@
 {
   "langName": "English",
   "meta": {
-    "title": "Andrés Pérez — Music producer",
-    "description": "Producer, songwriter and sound engineer."
+    "title": "Andrés Pérez — Music producer in Madrid",
+    "description": "Producer, songwriter and sound engineer based in Madrid. Production, mixing and mastering for pop, rock, indie, electronic and urban music.",
+    "locale": "en_US",
+    "ogAlt": "Andrés Pérez, music producer"
   },
   "skip": "Skip to content",
   "nav": {

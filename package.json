@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "songs": "node scripts/fetch-songs.mjs"
+    "songs": "node scripts/fetch-songs.mjs",
+    "og": "astro build && (astro preview --port 4330 & sleep 3; \"/Applications/Brave Browser.app/Contents/MacOS/Brave Browser\" --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=3000 --screenshot=public/og.png http://localhost:4330/og/; kill %1)"
   },
   "dependencies": {
     "@fontsource/instrument-serif": "^5.3.0",

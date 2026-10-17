@@ -1,8 +1,10 @@
 {
   "langName": "Español",
   "meta": {
-    "title": "Andrés Pérez — Productor musical",
-    "description": "Productor, compositor e ingeniero de sonido."
+    "title": "Andrés Pérez — Productor musical en Madrid",
+    "description": "Productor, compositor e ingeniero de sonido en Madrid. Producción, mezcla y máster de pop, rock, indie, electrónica y música urbana.",
+    "locale": "es_ES",
+    "ogAlt": "Andrés Pérez, productor musical"
   },
   "skip": "Saltar al contenido",
   "nav": {
