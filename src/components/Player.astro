@@ -81,7 +81,8 @@ const t = ui[lang];
   }
 
   async function play(uri: string) {
-    const slot = document.querySelector<HTMLElement>(`[data-uri="${uri}"]`);
+    // La copia central del carrusel (las otras dos son clones con aria-hidden).
+    const slot = document.querySelector<HTMLElement>(`[data-uri="${uri}"]:not([aria-hidden])`);
     title.textContent = slot?.dataset.title ?? "";
     thumb.src = slot?.querySelector("img")?.currentSrc ?? "";
     player.hidden = false;
