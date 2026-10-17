@@ -3,6 +3,7 @@ import type { ImageMetadata } from "astro";
 import SectionTitle from "./SectionTitle.astro";
 import JewelCase from "./JewelCase.astro";
 import Disc from "./Disc.astro";
+import Player from "./Player.astro";
 import songs from "../data/songs.json";
 import { ui, type Lang } from "../i18n";
 
@@ -97,6 +98,8 @@ const circle = "flex items-center justify-center rounded-full";
       <a data-link href={first.spotifyUrl} target="_blank" rel="noopener" class="mt-4 inline-flex min-h-11 items-center underline underline-offset-4">
         {t.work.spotify}
       </a>
+
+      <Player lang={lang} />
     </div>
   </div>
 </section>

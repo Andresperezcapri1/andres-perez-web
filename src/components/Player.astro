@@ -1,0 +1,108 @@
+---
+// Barra de reproductor + un único embed de Spotify reutilizado (loadEntity).
+// El script de Spotify se carga en el primer clic a un botón [data-play], no antes (rendimiento y cookies).
+import { ui, type Lang } from "../i18n";
+
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+---
+
+<div data-player hidden role="region" aria-label={t.player.label} class="mt-8 w-full max-w-2xl">
+  <div class="flex items-center gap-3 rounded-full bg-ink p-2 pr-3 text-bone md:gap-4 md:pr-4">
+    <img data-player-thumb alt="" class="size-10 shrink-0 rounded-full object-cover md:size-12" />
+    <div class="min-w-0 flex-1 text-left">
+      <p data-player-title class="truncate font-display font-semibold uppercase"></p>
+      <div class="mt-1.5 h-1 rounded-full bg-bone/25" aria-hidden="true">
+        <div data-player-progress class="h-full w-0 rounded-full bg-accent"></div>
+      </div>
+      <p data-player-time class="mt-1 hidden text-xs text-bone/80 sm:block">{t.player.preview}</p>
+    </div>
+    <button
+      type="button"
+      data-player-toggle
+      data-play-label={t.player.play}
+      data-pause-label={t.player.pause}
+      aria-label={t.player.pause}
+      class="group flex size-11 shrink-0 items-center justify-center rounded-full border border-bone/40"
+    >
+      <svg class="size-4 group-data-paused:hidden" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2h3v12H4zM9 2h3v12H9z" /></svg>
+      <svg class="hidden size-4 translate-x-px text-accent group-data-paused:block" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13L14 8z" /></svg>
+    </button>
+  </div>
+  <p class="mt-3 text-sm text-ink/80">{t.player.notice}</p>
+  <!-- Embed oficial visible: si el navegador bloquea play(), se puede pulsar aquí. -->
+  <div class="mt-3 overflow-hidden rounded-xl"><div data-player-mount></div></div>
+</div>
+
+<script>
+  type Controller = {
+    loadEntity(uri: string): void;
+    play(): void;
+    togglePlay(): void;
+    addListener(event: string, cb: (e: { data: { isPaused: boolean; position: number; duration: number } }) => void): void;
+  };
+  type IFrameAPI = {
+    createController(el: Element, options: object, cb: (c: Controller) => void): void;
+  };
+  const w = window as Window & { onSpotifyIframeApiReady?: (api: IFrameAPI) => void };
+
+  const player = document.querySelector<HTMLElement>("[data-player]")!;
+  const thumb = player.querySelector<HTMLImageElement>("[data-player-thumb]")!;
+  const title = player.querySelector<HTMLElement>("[data-player-title]")!;
+  const progress = player.querySelector<HTMLElement>("[data-player-progress]")!;
+  const time = player.querySelector<HTMLElement>("[data-player-time]")!;
+  const toggle = player.querySelector<HTMLButtonElement>("[data-player-toggle]")!;
+  const previewText = time.textContent!;
+  let controller: Promise<Controller> | undefined;
+  let current = "";
+
+  const format = (ms: number) => `${Math.floor(ms / 60000)}:${String(Math.floor((ms % 60000) / 1000)).padStart(2, "0")}`;
+
+  // Carga el script de Spotify y crea el embed con la primera canción. Devuelve una promesa del controlador.
+  function createController(uri: string) {
+    return new Promise<Controller>((resolve) => {
+      w.onSpotifyIframeApiReady = (api) =>
+        api.createController(player.querySelector("[data-player-mount]")!, { uri, width: "100%", height: 80 }, (c) => {
+          c.addListener("ready", () => c.play());
+          c.addListener("playback_update", ({ data }) => {
+            progress.style.width = data.duration ? `${(data.position / data.duration) * 100}%` : "0";
+            // Un fragmento dura 30 s; con sesión iniciada se muestra la duración real.
+            time.textContent = data.duration && data.duration > 31000 ? `Spotify · ${format(data.duration)}` : previewText;
+            toggle.toggleAttribute("data-paused", data.isPaused);
+            toggle.setAttribute("aria-label", data.isPaused ? toggle.dataset.playLabel! : toggle.dataset.pauseLabel!);
+          });
+          resolve(c);
+        });
+      const script = document.createElement("script");
+      script.src = "https://open.spotify.com/embed/iframe-api/v1";
+      script.async = true;
+      document.head.append(script);
+    });
+  }
+
+  async function play(uri: string) {
+    const slot = document.querySelector<HTMLElement>(`[data-uri="${uri}"]`);
+    title.textContent = slot?.dataset.title ?? "";
+    thumb.src = slot?.querySelector("img")?.currentSrc ?? "";
+    player.hidden = false;
+
+    if (!controller) {
+      controller = createController(uri);
+    } else {
+      const c = await controller;
+      if (uri === current) c.togglePlay();
+      else {
+        progress.style.width = "0";
+        c.loadEntity(uri);
+        c.play();
+      }
+    }
+    current = uri;
+  }
+
+  document.addEventListener("click", (e) => {
+    const button = (e.target as Element).closest<HTMLElement>("[data-play]");
+    if (button) play(button.dataset.play!);
+  });
+  toggle.addEventListener("click", async () => (await controller)?.togglePlay());
+</script>

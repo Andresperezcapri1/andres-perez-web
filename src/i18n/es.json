@@ -39,6 +39,13 @@
     "play": "Reproducir",
     "spotify": "Abrir en Spotify"
   },
+  "player": {
+    "label": "Reproductor",
+    "preview": "Spotify · fragmento 0:30",
+    "notice": "Sin sesión en Spotify solo suena un fragmento de 30 s.",
+    "play": "Reproducir",
+    "pause": "Pausar"
+  },
   "method": {
     "label": "Método de trabajo",
     "title": "Cómo",

@@ -39,6 +39,13 @@
     "play": "Play",
     "spotify": "Open in Spotify"
   },
+  "player": {
+    "label": "Player",
+    "preview": "Spotify · 0:30 preview",
+    "notice": "Without a Spotify login you'll only hear a 30-second preview.",
+    "play": "Play",
+    "pause": "Pause"
+  },
   "method": {
     "label": "How I work",
     "title": "How I",
