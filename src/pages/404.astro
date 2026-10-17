@@ -1,0 +1,71 @@
+---
+// Página 404 (dist/404.html). No sabemos el idioma de quien llega, así que va en español e inglés.
+// Mismo lenguaje visual que el hero: número tipo cartel de borde a borde y cinta naranja cruzándolo.
+import "../styles/global.css";
+
+const ribbon = Array.from({ length: 8 }, () => ["Página no encontrada", "Page not found"]).flat();
+const button =
+  "relative isolate inline-flex min-h-11 w-full items-center justify-center overflow-hidden whitespace-nowrap rounded-full border border-bone px-[30px] py-4 font-display font-semibold uppercase tracking-[.08em] transition-colors duration-300 before:absolute before:inset-0 before:-z-10 before:origin-left before:scale-x-0 before:bg-accent before:transition-transform before:duration-300 before:ease-out hover:border-accent hover:text-ink hover:before:scale-x-100 focus-visible:border-accent focus-visible:text-ink focus-visible:before:scale-x-100 motion-reduce:transition-none motion-reduce:before:transition-none sm:w-auto";
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#262423" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>404 — Andrés Pérez</title>
+  </head>
+  <body>
+    <main class="flex min-h-svh flex-col justify-center overflow-hidden py-16">
+      <div class="relative px-4 md:px-6">
+        <div class="error-box">
+          <h1 class="error-number text-center font-display font-semibold leading-[0.82]">
+            404<span class="sr-only"> — Página no encontrada / Page not found</span>
+          </h1>
+        </div>
+
+        <!-- Cinta: misma inclinación y colores que la del hero. -->
+        <div class="pointer-events-none absolute -left-[10vw] -right-[10vw] top-[55%] -rotate-3 overflow-hidden bg-accent py-1.5 text-ink md:py-2" aria-hidden="true">
+          <div class="flex w-max animate-marquee motion-reduce:animate-none">
+            {
+              [0, 1].map(() => (
+                <p class="flex shrink-0 font-display text-xs font-semibold uppercase tracking-[.08em] md:text-sm">
+                  {ribbon.map((text) => (
+                    <span class="flex items-center">
+                      {text}
+                      <span class="px-3 md:px-4">/</span>
+                    </span>
+                  ))}
+                </p>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="mx-auto mt-12 max-w-xl px-6 text-center md:mt-16">
+        <p class="text-base text-bone/80 md:text-[19px]">
+          Esta página no existe o ha cambiado de sitio.
+          <span lang="en" class="mt-1 block">This page doesn't exist or has moved.</span>
+        </p>
+        <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <a href="/es/" class={button}>Volver al inicio</a>
+          <a href="/en/" lang="en" class={button}>Back to home</a>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
+
+<style>
+  /* Contenedor de referencia para cqw. "404" en Oswald 600 mide ~1,6 em: 100 / 1,6 ≈ 60 cqw, con tope. */
+  .error-box {
+    container-type: inline-size;
+  }
+  .error-number {
+    font-size: min(60cqw, 62svh);
+    padding-top: 0.05em;
+  }
+</style>
