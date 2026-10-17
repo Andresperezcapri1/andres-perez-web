@@ -4,10 +4,10 @@ import { ui, type Lang } from "../i18n";
 
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
-// Botones como pegatinas de la cinta: inclinados −3° (igual que la cinta) y, con hover o foco,
-// se enderezan y se levantan un poco. Opacos, para que el texto del botón naranja tenga contraste AA.
+// Relleno que barre: con hover o foco, una capa color hueso entra de izquierda a derecha (::before,
+// detrás del texto gracias a isolate + -z-10). El texto pasa a ink para mantener el contraste.
 const button =
-  "inline-flex min-h-11 w-full -rotate-3 items-center justify-center whitespace-nowrap rounded-full border px-[30px] py-4 font-display font-semibold uppercase tracking-[.08em] transition-[rotate,translate,scale] duration-300 ease-out hover:-translate-y-1 hover:rotate-0 hover:scale-105 focus-visible:-translate-y-1 focus-visible:rotate-0 focus-visible:scale-105 motion-reduce:transition-none sm:w-auto";
+  "relative isolate inline-flex min-h-11 w-full items-center justify-center overflow-hidden whitespace-nowrap rounded-full border px-[30px] py-4 font-display font-semibold uppercase tracking-[.08em] transition-colors duration-300 before:absolute before:inset-0 before:-z-10 before:origin-left before:scale-x-0 before:bg-bone before:transition-transform before:duration-300 before:ease-out hover:border-bone hover:text-ink hover:before:scale-x-100 focus-visible:border-bone focus-visible:text-ink focus-visible:before:scale-x-100 motion-reduce:transition-none motion-reduce:before:transition-none sm:w-auto";
 ---
 
 <!--
