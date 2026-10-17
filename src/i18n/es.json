@@ -12,10 +12,21 @@
     "method": "Método",
     "contact": "Contacto"
   },
-  "menu": { "open": "Abrir menú", "close": "Cerrar menú" },
+  "menu": {
+    "open": "Abrir menú",
+    "close": "Cerrar menú"
+  },
   "langLabel": "Idioma",
-  "roles": ["Productor", "Compositor", "Ingeniero de sonido"],
-  "services": ["Producción", "Composición", "Ingeniería de sonido"],
+  "roles": [
+    "Productor",
+    "Compositor",
+    "Ingeniero de sonido"
+  ],
+  "services": [
+    "Producción",
+    "Composición",
+    "Ingeniería de sonido"
+  ],
   "hero": {
     "tagline": "[Lema del hero]",
     "listen": "Escuchar trabajos",
@@ -26,7 +37,10 @@
     "title": "Hola, soy",
     "word": "Andrés.",
     "photo": "[Foto]",
-    "bio": ["[Bio, párrafo 1]", "[Bio, párrafo 2]"]
+    "bio": [
+      "[Bio, párrafo 1]",
+      "[Bio, párrafo 2]"
+    ]
   },
   "work": {
     "label": "Trabajos",
@@ -43,20 +57,29 @@
   },
   "player": {
     "label": "Reproductor",
-    "preview": "Spotify · fragmento 0:30",
-    "notice": "Sin sesión en Spotify solo suena un fragmento de 30 s.",
-    "play": "Reproducir",
-    "pause": "Pausar"
+    "notice": "Sin sesión en Spotify solo suena un fragmento de 30 s."
   },
   "method": {
     "label": "Método de trabajo",
     "title": "Cómo",
     "word": "trabajo.",
     "steps": [
-      { "title": "Brief", "text": "[Descripción del paso]" },
-      { "title": "Producción", "text": "[Descripción del paso]" },
-      { "title": "Mezcla", "text": "[Descripción del paso]" },
-      { "title": "Máster y entrega", "text": "[Descripción del paso]" }
+      {
+        "title": "Brief",
+        "text": "[Descripción del paso]"
+      },
+      {
+        "title": "Producción",
+        "text": "[Descripción del paso]"
+      },
+      {
+        "title": "Mezcla",
+        "text": "[Descripción del paso]"
+      },
+      {
+        "title": "Máster y entrega",
+        "text": "[Descripción del paso]"
+      }
     ]
   },
   "contact": {
@@ -69,5 +92,7 @@
     "phone": "Teléfono",
     "social": "Redes"
   },
-  "footer": { "top": "Volver arriba" }
+  "footer": {
+    "top": "Volver arriba"
+  }
 }

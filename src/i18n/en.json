@@ -12,10 +12,21 @@
     "method": "Method",
     "contact": "Contact"
   },
-  "menu": { "open": "Open menu", "close": "Close menu" },
+  "menu": {
+    "open": "Open menu",
+    "close": "Close menu"
+  },
   "langLabel": "Language",
-  "roles": ["Producer", "Songwriter", "Sound engineer"],
-  "services": ["Production", "Songwriting", "Sound engineering"],
+  "roles": [
+    "Producer",
+    "Songwriter",
+    "Sound engineer"
+  ],
+  "services": [
+    "Production",
+    "Songwriting",
+    "Sound engineering"
+  ],
   "hero": {
     "tagline": "[Hero tagline]",
     "listen": "Listen to my work",
@@ -26,7 +37,10 @@
     "title": "Hi, I'm",
     "word": "Andrés.",
     "photo": "[Photo]",
-    "bio": ["[Bio, paragraph 1]", "[Bio, paragraph 2]"]
+    "bio": [
+      "[Bio, paragraph 1]",
+      "[Bio, paragraph 2]"
+    ]
   },
   "work": {
     "label": "Work",
@@ -43,20 +57,29 @@
   },
   "player": {
     "label": "Player",
-    "preview": "Spotify · 0:30 preview",
-    "notice": "Without a Spotify login you'll only hear a 30-second preview.",
-    "play": "Play",
-    "pause": "Pause"
+    "notice": "Without a Spotify login you'll only hear a 30-second preview."
   },
   "method": {
     "label": "How I work",
     "title": "How I",
     "word": "work.",
     "steps": [
-      { "title": "Brief", "text": "[Step description]" },
-      { "title": "Production", "text": "[Step description]" },
-      { "title": "Mixing", "text": "[Step description]" },
-      { "title": "Mastering & delivery", "text": "[Step description]" }
+      {
+        "title": "Brief",
+        "text": "[Step description]"
+      },
+      {
+        "title": "Production",
+        "text": "[Step description]"
+      },
+      {
+        "title": "Mixing",
+        "text": "[Step description]"
+      },
+      {
+        "title": "Mastering & delivery",
+        "text": "[Step description]"
+      }
     ]
   },
   "contact": {
@@ -69,5 +92,7 @@
     "phone": "Phone",
     "social": "Social"
   },
-  "footer": { "top": "Back to top" }
+  "footer": {
+    "top": "Back to top"
+  }
 }

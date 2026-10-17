@@ -137,7 +137,7 @@ Se descargan una vez con `npm run songs` (`scripts/fetch-songs.mjs`), que genera
 ## 7. Reproductor (Spotify embebido)
 
 - **iFrame API de Spotify** con **un único reproductor** reutilizado (`loadUri`), nunca un iframe por canción.
-- **Barra de reproductor** bajo el carrusel: píldora `ink` con miniatura, título, barra de progreso en `accent` y texto "Spotify · fragmento 0:30". En móvil se compacta.
+- **Sin barra propia** (decisión del autor, oct. 2026): bajo el carrusel solo se muestra el embed oficial de Spotify (152 px de alto), que aparece tras el primer clic en reproducir.
 - El audio solo empieza con un clic/toque. El script de Spotify se carga **tras la primera interacción** (rendimiento y cookies).
 - Avisar de forma breve que sin sesión de Spotify solo se oyen fragmentos de 30 s; incluir "Abrir en Spotify".
 - No depender de `preview_url` de la API de Spotify.
