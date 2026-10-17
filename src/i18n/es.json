@@ -56,8 +56,7 @@
     "resumeAuto": "Reanudar carrusel"
   },
   "player": {
-    "label": "Reproductor",
-    "notice": "Sin sesión en Spotify solo suena un fragmento de 30 s."
+    "label": "Reproductor"
   },
   "method": {
     "label": "Método de trabajo",

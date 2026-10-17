@@ -140,7 +140,7 @@ Se descargan una vez con `npm run songs` (`scripts/fetch-songs.mjs`), que genera
 - **iFrame API de Spotify** con **un único reproductor** reutilizado (`loadUri`), nunca un iframe por canción.
 - **Sin barra propia** (decisión del autor, oct. 2026): bajo el carrusel solo se muestra el embed oficial de Spotify (152 px de alto), que aparece tras el primer clic en reproducir.
 - El audio solo empieza con un clic/toque. El script de Spotify se carga **tras la primera interacción** (rendimiento y cookies).
-- Avisar de forma breve que sin sesión de Spotify solo se oyen fragmentos de 30 s; incluir "Abrir en Spotify".
+- Sin aviso de fragmentos de 30 s (quitado por decisión del autor, oct. 2026); se mantiene "Abrir en Spotify".
 - No depender de `preview_url` de la API de Spotify.
 
 ## 8. Requisitos transversales
