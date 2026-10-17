@@ -200,7 +200,7 @@ Instalada en `.claude/skills/ui-ux-pro-max` (https://github.com/nextlevelbuilder
 - [x] Email y número de móvil (src/data/contact.json)
 - [x] Enlaces de redes: eliminados del diseño (oct. 2026)
 - [ ] Lista final de canciones: título, año, colaboradores
-- [ ] Titular definitivo de Contacto
+- [x] Titular de Contacto: "Hagamos música." (sin línea extra debajo); título de Trabajos: "Mis trabajos."
 - [x] Hosting (Cloudflare, oct. 2026)
 - [ ] Dominio propio
 - [ ] ¿Analítica? ¿Aviso de cookies?
