@@ -197,47 +197,65 @@ const circle = "flex items-center justify-center rounded-full";
   const centerOf = (i: number) => slots[i].offsetLeft + slots[i].offsetWidth / 2 - track.clientWidth / 2;
 
   function go(i: number) {
+    hold();
     const target = Math.max(0, Math.min(slots.length - 1, i));
     track.scrollTo({ left: centerOf(target), behavior: reducedMotion.matches ? "auto" : "smooth" });
-    schedule();
   }
 
-  // Avance automático cada 4 s. Se para con el cursor encima, con el foco dentro, con el botón de pausa
-  // o si el usuario pidió reducir movimiento. Cualquier movimiento manual reinicia la cuenta.
+  // Movimiento continuo: la pista avanza sola (una canción cada 4 s) con requestAnimationFrame.
+  // Se para con el cursor encima de la pista, con foco de teclado en ella, con el botón de pausa
+  // o si el usuario pidió reducir movimiento. Tras tocarla, deslizarla o usar las flechas, espera 3 s y sigue.
   const autoToggle = root.querySelector<HTMLButtonElement>("[data-auto-toggle]")!;
   const autoLabel = autoToggle.querySelector<HTMLElement>("[data-auto-label]")!;
+  const SECONDS_PER_SONG = 4;
   let hovering = false;
   let focused = false;
   let autoPaused = reducedMotion.matches;
-  let autoTimer: number | undefined;
+  let holdUntil = 0;
+  let running = false;
+  let position = 0; // scrollLeft con decimales (el navegador puede redondear)
+  let last = 0;
 
-  function schedule() {
-    clearTimeout(autoTimer);
-    autoTimer = window.setTimeout(() => {
-      if (!hovering && !focused && !autoPaused) go(active + 1);
-      else schedule();
-    }, 4000);
+  // Pausa temporal por interacción manual. El scroll-snap vuelve para que el deslizamiento quede centrado.
+  function hold() {
+    holdUntil = performance.now() + 3000;
+    track.style.scrollSnapType = "";
+  }
+
+  function loop(now: number) {
+    const shouldRun = !hovering && !focused && !autoPaused && now > holdUntil;
+    if (shouldRun && !running) {
+      // Al arrancar: sin snap (frenaría el avance) y partiendo de donde esté la pista.
+      track.style.scrollSnapType = "none";
+      position = track.scrollLeft;
+    }
+    running = shouldRun;
+    if (running) {
+      const dt = Math.min((now - last) / 1000, 0.1);
+      position += (slots[0].offsetWidth / SECONDS_PER_SONG) * dt;
+      // Bucle infinito: al llegar a la tercera copia, vuelve una copia atrás (mismo aspecto, no se nota).
+      const period = centerOf(n) - centerOf(0);
+      if (position > centerOf(2 * n)) position -= period;
+      track.scrollLeft = position;
+    }
+    last = now;
+    requestAnimationFrame(loop);
   }
 
   function setAutoPaused(value: boolean) {
     autoPaused = value;
     autoToggle.toggleAttribute("data-paused", value);
     autoLabel.textContent = value ? autoToggle.dataset.resumeLabel! : autoToggle.dataset.pauseLabel!;
-    schedule();
   }
 
-  root.addEventListener("pointerenter", (e) => (hovering = e.pointerType === "mouse"));
-  root.addEventListener("pointerleave", () => {
-    hovering = false;
-    schedule();
-  });
-  // Solo foco de teclado (:focus-visible); un clic con el ratón no debe parar el avance.
-  root.addEventListener("focusin", (e) => {
-    const target = e.target as Element;
-    focused = target !== autoToggle && target.matches(":focus-visible");
-  });
-  root.addEventListener("focusout", () => (focused = false));
-  track.addEventListener("pointerdown", schedule);
+  // Solo la pista: el embed de Spotify queda fuera (al hacer clic dentro del iframe el foco se quedaría allí).
+  track.addEventListener("pointerenter", (e) => (hovering = e.pointerType === "mouse"));
+  track.addEventListener("pointerleave", () => (hovering = false));
+  track.addEventListener("focus", () => (focused = track.matches(":focus-visible")));
+  track.addEventListener("blur", () => (focused = false));
+  track.addEventListener("pointerdown", hold);
+  track.addEventListener("touchstart", hold, { passive: true });
+  track.addEventListener("wheel", hold, { passive: true });
   autoToggle.addEventListener("click", () => setAutoPaused(!autoPaused));
   setAutoPaused(autoPaused);
 
@@ -257,7 +275,7 @@ const circle = "flex items-center justify-center rounded-full";
   // Si al parar quedamos en la primera o la tercera copia, salta a la misma canción de la copia central.
   // Las copias son idénticas, así que el salto no se ve y siempre queda pista a ambos lados.
   function recenter() {
-    if (active >= n && active < 2 * n) return;
+    if (running || (active >= n && active < 2 * n)) return;
     const shift = active < n ? n : -n;
     track.scrollLeft += centerOf(active + shift) - centerOf(active);
     update();
@@ -305,4 +323,8 @@ const circle = "flex items-center justify-center rounded-full";
 
   track.scrollLeft = centerOf(active);
   update();
+  requestAnimationFrame((now) => {
+    last = now;
+    loop(now);
+  });
 </script>
