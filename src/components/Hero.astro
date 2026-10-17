@@ -15,9 +15,9 @@ const button =
   Móvil: ANDRÉS / PÉREZ en dos líneas; la foto se centra en la unión de ambas.
   Tamaños en cqw calibrados con el ancho real de Oswald 600: ANDRÉS = 3,19 em, PÉREZ = 2,44 em.
 -->
-<section class="min-h-section flex flex-col overflow-hidden pb-10 lg:pb-14">
+<section class="min-h-section flex flex-col justify-center overflow-hidden py-10">
   <!-- Sin max-width: el nombre va casi de borde a borde de la pantalla. -->
-  <div class="flex w-full flex-1 items-center px-4 md:px-6">
+  <div class="w-full px-4 md:px-6">
     <div class="billboard-box relative w-full">
       <h1 class="billboard relative font-display font-semibold uppercase leading-[0.82] text-bone">
         <span class="word-a block md:inline">Andrés</span>
@@ -39,7 +39,8 @@ const button =
     </div>
   </div>
 
-  <div class="mx-auto flex w-full max-w-7xl flex-col justify-center gap-3 px-6 sm:flex-row md:px-16">
+  <!-- Botones justo debajo del nombre; el conjunto se centra en vertical. -->
+  <div class="mx-auto mt-12 flex w-full max-w-7xl flex-col justify-center gap-3 px-6 sm:flex-row md:mt-16 md:px-16">
     <a href="#work" class:list={[button, "border-accent bg-accent text-ink"]}>{t.hero.listen}</a>
     <a href="#contact" class:list={[button, "border-bone"]}>{t.hero.talk}</a>
   </div>
