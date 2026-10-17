@@ -30,27 +30,11 @@ const tel = contact.phone.replace(/[^\d+]/g, "");
       <span data-copy-status role="status" class="text-base"></span>
     </div>
 
-    <dl class="mt-12 grid gap-8 sm:grid-cols-2 md:mt-16">
+    <dl class="mt-12 md:mt-16">
       <div>
         <dt class="text-xs uppercase tracking-[.2em] opacity-80">{t.contact.phone}</dt>
         <dd class="mt-2">
           <a href={`tel:${tel}`} class="inline-flex min-h-11 items-center font-display text-2xl font-semibold">{contact.phone}</a>
-        </dd>
-      </div>
-      <div>
-        <dt class="text-xs uppercase tracking-[.2em] opacity-80">{t.contact.social}</dt>
-        <dd class="mt-2">
-          <ul class="flex flex-wrap gap-x-6">
-            {
-              contact.socials.map((s) => (
-                <li>
-                  <a href={s.url} rel="me noopener" target="_blank" class="inline-flex min-h-11 items-center font-display text-2xl font-semibold uppercase underline-offset-4 hover:underline">
-                    {s.name}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
         </dd>
       </div>
     </dl>

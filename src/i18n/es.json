@@ -90,8 +90,7 @@
     "copy": "Copiar",
     "copied": "Email copiado",
     "copyError": "No se pudo copiar",
-    "phone": "Teléfono",
-    "social": "Redes"
+    "phone": "Teléfono"
   },
   "footer": {
     "top": "Volver arriba"

@@ -198,7 +198,7 @@ Instalada en `.claude/skills/ui-ux-pro-max` (https://github.com/nextlevelbuilder
 - [x] Bio (ES/EN)
 - [x] Títulos y descripciones de los 4 pasos del método (Escucha, Producción, Mezcla, Máster y entrega) + nota de servicios sueltos
 - [x] Email y número de móvil (src/data/contact.json)
-- [ ] Enlaces de redes
+- [x] Enlaces de redes: eliminados del diseño (oct. 2026)
 - [ ] Lista final de canciones: título, año, colaboradores
 - [ ] Titular definitivo de Contacto
 - [ ] Dominio y hosting
