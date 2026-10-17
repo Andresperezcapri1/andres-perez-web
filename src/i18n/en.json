@@ -35,7 +35,7 @@
     "label": "About",
     "title": "Hi, I'm",
     "word": "Andrés.",
-    "photo": "[Photo]",
+    "photoAlt": "Andrés Pérez playing keyboard live under a spotlight",
     "bio": [
       "[Bio, paragraph 1]",
       "[Bio, paragraph 2]"

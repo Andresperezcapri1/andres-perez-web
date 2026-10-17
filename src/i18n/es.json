@@ -35,7 +35,7 @@
     "label": "Sobre mí",
     "title": "Hola, soy",
     "word": "Andrés.",
-    "photo": "[Foto]",
+    "photoAlt": "Andrés Pérez tocando el teclado en directo, iluminado por un foco",
     "bio": [
       "[Bio, párrafo 1]",
       "[Bio, párrafo 2]"

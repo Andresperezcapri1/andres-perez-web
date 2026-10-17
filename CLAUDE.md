@@ -194,7 +194,8 @@ Instalada en `.claude/skills/ui-ux-pro-max` (https://github.com/nextlevelbuilder
 
 - [x] Lema del hero: eliminado del diseño (oct. 2026)
 - [x] Foto circular del hero (src/assets/hero/andres.jpg: versión en blanco y negro con contorno naranja, recorte cuadrado 680 px)
-- [ ] Foto y bio (ES/EN)
+- [x] Foto de Sobre mí (src/assets/about/andres.jpg, 840×1040)
+- [ ] Bio (ES/EN)
 - [ ] Títulos y descripciones de los 4 pasos del método
 - [ ] Email y número de móvil
 - [ ] Enlaces de redes

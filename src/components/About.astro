@@ -1,5 +1,7 @@
 ---
+import { Image } from "astro:assets";
 import SectionTitle from "./SectionTitle.astro";
+import portrait from "../assets/about/andres.jpg";
 import RolePills from "./RolePills.astro";
 import { ui, type Lang } from "../i18n";
 
@@ -14,10 +16,16 @@ const t = ui[lang];
       <SectionTitle num="02" label={t.about.label} title={t.about.title} word={t.about.word} />
     </div>
 
-    <!-- shortcut: hueco provisional hasta tener la foto; entonces <Image> de astro:assets con alt. -->
-    <div data-reveal style="--i:0" class="flex aspect-[420/520] w-full max-w-[420px] items-center justify-center border border-bone/40 text-bone/80 lg:col-start-1 lg:row-span-2 lg:row-start-1">
-      {t.about.photo}
-    </div>
+    <!-- Retrato 420×520 (guardado a 2x). astro:assets genera WebP; carga diferida porque está bajo el hero. -->
+    <Image
+      data-reveal
+      style="--i:0"
+      src={portrait}
+      alt={t.about.photoAlt}
+      widths={[420, 640, 840]}
+      sizes="(min-width: 1024px) 420px, min(420px, calc(100vw - 3rem))"
+      class="aspect-[420/520] w-full max-w-[420px] object-cover lg:col-start-1 lg:row-span-2 lg:row-start-1"
+    />
 
     <div data-reveal style="--i:2" class="lg:col-start-2 lg:row-start-2">
       <div class="max-w-xl space-y-4 text-base text-bone/80 md:text-[19px] md:leading-relaxed">
