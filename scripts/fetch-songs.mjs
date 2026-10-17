@@ -3,7 +3,8 @@
 // Lee la página pública de embed de Spotify (sin claves). La API oficial exige Premium
 // desde feb. 2026 y no devuelve playlists con Client Credentials.
 // Al volver a ejecutarlo conserva los colaboradores ya confirmados en songs.json.
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+// Tras editar la playlist, la caché de Spotify puede servir la versión antigua unos minutos: revisa la lista que imprime.
+import { readFile, writeFile, mkdir, readdir, unlink } from "node:fs/promises";
 import assert from "node:assert/strict";
 
 const PLAYLIST_ID = "2o0YKw0G4LQTkgBxKHfLgb";
@@ -65,4 +66,12 @@ for (const { uri } of playlist.trackList) {
 }
 
 await writeFile(SONGS_FILE, JSON.stringify(songs, null, 2) + "\n");
+
+// Borra las portadas de canciones que ya no están en la playlist.
+for (const file of await readdir(COVERS_DIR)) {
+  if (!songs.some((s) => s.cover === `covers/${file}`)) {
+    await unlink(`${COVERS_DIR}/${file}`);
+    console.log(`✗ ${file} (ya no está en la playlist)`);
+  }
+}
 console.log(`\n${songs.length} canciones → ${SONGS_FILE}`);
