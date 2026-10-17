@@ -196,7 +196,7 @@ Instalada en `.claude/skills/ui-ux-pro-max` (https://github.com/nextlevelbuilder
 - [x] Foto circular del hero (src/assets/hero/andres.jpg: versión en blanco y negro con contorno naranja, recorte cuadrado 680 px)
 - [x] Foto de Sobre mí (src/assets/about/andres.jpg, 840×1040)
 - [x] Bio (ES/EN)
-- [ ] Títulos y descripciones de los 4 pasos del método
+- [x] Títulos y descripciones de los 4 pasos del método (Escucha, Producción, Mezcla, Máster y entrega) + nota de servicios sueltos
 - [x] Email y número de móvil (src/data/contact.json)
 - [ ] Enlaces de redes
 - [ ] Lista final de canciones: título, año, colaboradores

@@ -64,22 +64,24 @@
     "word": "work.",
     "steps": [
       {
-        "title": "Brief",
-        "text": "[Step description]"
+        "title": "Listen",
+        "text": "We talk about your song, your references and what you want it to say. You leave with a clear plan and no surprises."
       },
       {
         "title": "Production",
-        "text": "[Step description]"
+        "text": "We build the arrangement and the sound from your idea: instruments, rhythm and structure, until the song has its own identity."
       },
       {
         "title": "Mixing",
-        "text": "[Step description]"
+        "text": "I balance every element so everything is clear and hits hard. We fine-tune it together until it sounds the way you imagined."
       },
       {
         "title": "Mastering & delivery",
-        "text": "[Step description]"
+        "text": "I prepare the final version so it sounds great on any platform, and deliver it ready to release."
       }
-    ]
+    ],
+    "note": "Only need part of the process? I can also handle just the production, the mix or the master.",
+    "noteLink": "Tell me about your project"
   },
   "contact": {
     "label": "Contact",

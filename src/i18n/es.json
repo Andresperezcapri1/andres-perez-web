@@ -64,22 +64,24 @@
     "word": "trabajo.",
     "steps": [
       {
-        "title": "Brief",
-        "text": "[Descripción del paso]"
+        "title": "Escucha",
+        "text": "Hablamos de tu canción, tus referencias y lo que quieres transmitir. Sales con un plan claro y sin sorpresas."
       },
       {
         "title": "Producción",
-        "text": "[Descripción del paso]"
+        "text": "Construimos el arreglo y el sonido a partir de tu idea: instrumentos, ritmo y estructura, hasta que la canción tenga su identidad."
       },
       {
         "title": "Mezcla",
-        "text": "[Descripción del paso]"
+        "text": "Equilibro cada elemento para que todo se entienda y empuje. Ajustamos juntos hasta que suene como la imaginas."
       },
       {
         "title": "Máster y entrega",
-        "text": "[Descripción del paso]"
+        "text": "Preparo la versión final para que suene bien en cualquier plataforma y te la entrego lista para publicar."
       }
-    ]
+    ],
+    "note": "¿Solo necesitas una parte del proceso? También puedo encargarme únicamente de la producción, la mezcla o el máster.",
+    "noteLink": "Cuéntame tu proyecto"
   },
   "contact": {
     "label": "Contacto",
