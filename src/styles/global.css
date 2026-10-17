@@ -10,6 +10,13 @@
   --font-display: "Oswald", sans-serif;
   --font-serif: "Instrument Serif", serif;
   --font-body: "Raleway", sans-serif;
+
+  --animate-marquee: marquee 40s linear infinite;
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
 
 @layer base {

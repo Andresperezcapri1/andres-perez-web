@@ -1,0 +1,36 @@
+---
+import Disc from "./Disc.astro";
+import { ui, type Lang } from "../i18n";
+
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const button =
+  "inline-flex min-h-11 w-full items-center justify-center rounded-full border px-[30px] py-4 font-display font-semibold uppercase tracking-[.08em] sm:w-auto";
+---
+
+<!-- Móvil: texto → disco → botones. Escritorio: disco en la columna derecha, ocupando las dos filas. -->
+<section class="mx-auto grid max-w-7xl gap-10 px-6 py-12 md:px-16 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-x-12 lg:py-24">
+  <div class="lg:col-start-1 lg:row-start-1">
+    <ul class="flex flex-wrap gap-2">
+      {
+        t.roles.map((role) => (
+          <li class="rounded-full border border-bone px-4 py-1.5 text-xs uppercase tracking-[.12em] md:text-sm">{role}</li>
+        ))
+      }
+    </ul>
+
+    <h1 class="mt-8 font-display font-semibold uppercase leading-[.85]">
+      <span class="block text-[88px] lg:text-[120px] xl:text-[150px]">Andrés</span>
+      <span class="block font-serif text-[100px] normal-case italic text-accent lg:text-[136px] xl:text-[170px]">Pérez.</span>
+    </h1>
+
+    <p class="mt-6 max-w-xl text-base text-bone/80 lg:text-[19px]">{t.hero.tagline}</p>
+  </div>
+
+  <Disc class="mx-auto size-60 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:size-[340px] xl:size-[440px]" />
+
+  <div class="flex flex-col gap-3 sm:flex-row lg:col-start-1 lg:row-start-2 lg:self-start">
+    <a href="#work" class:list={[button, "border-accent bg-accent text-ink"]}>{t.hero.listen}</a>
+    <a href="#contact" class:list={[button, "border-bone"]}>{t.hero.talk}</a>
+  </div>
+</section>

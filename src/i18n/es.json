@@ -14,5 +14,12 @@
   },
   "menu": { "open": "Abrir menú", "close": "Cerrar menú" },
   "langLabel": "Idioma",
+  "roles": ["Productor", "Compositor", "Ingeniero de sonido"],
+  "services": ["Producción", "Composición", "Ingeniería de sonido"],
+  "hero": {
+    "tagline": "[Lema del hero]",
+    "listen": "Escuchar trabajos",
+    "talk": "Hablemos"
+  },
   "footer": { "top": "Volver arriba" }
 }

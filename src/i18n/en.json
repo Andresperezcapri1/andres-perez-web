@@ -14,5 +14,12 @@
   },
   "menu": { "open": "Open menu", "close": "Close menu" },
   "langLabel": "Language",
+  "roles": ["Producer", "Songwriter", "Sound engineer"],
+  "services": ["Production", "Songwriting", "Sound engineering"],
+  "hero": {
+    "tagline": "[Hero tagline]",
+    "listen": "Listen to my work",
+    "talk": "Let's talk"
+  },
   "footer": { "top": "Back to top" }
 }

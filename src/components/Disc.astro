@@ -1,0 +1,20 @@
+---
+// Disco decorativo. El tamaño llega por `class` (p. ej. "size-60 lg:size-[440px]").
+const { class: className = "" } = Astro.props;
+---
+
+<div class:list={["disc relative aspect-square shrink-0 rounded-full", className]} aria-hidden="true">
+  <div class="absolute inset-[32%] rounded-full bg-accent"></div>
+  <div class="absolute inset-[47%] rounded-full border border-bone bg-ink"></div>
+</div>
+
+<style>
+  .disc {
+    --groove: color-mix(in srgb, var(--color-bone) 10%, transparent);
+    --shine: color-mix(in srgb, var(--color-bone) 14%, transparent);
+    background-color: var(--color-ink);
+    background-image:
+      conic-gradient(from 30deg, transparent 0 8%, var(--shine) 14%, transparent 22% 50%, var(--shine) 64%, transparent 72%),
+      repeating-radial-gradient(circle, var(--color-ink) 0 3px, var(--groove) 3px 4px);
+  }
+</style>
