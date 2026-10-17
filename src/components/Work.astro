@@ -333,6 +333,7 @@ const circle = "flex items-center justify-center rounded-full";
 
   // Panel de aeropuerto ("split-flap"): cada letra gira mostrando caracteres al azar hasta la definitiva,
   // en cascada de izquierda a derecha. Interrumpible: un cambio nuevo cancela el anterior.
+  // Ritmo: 50 ms entre letras (máx. 700 ms), un giro cada 90 ms; un título largo tarda ~1,2 s.
   // Cada celda tiene dos capas: la letra final invisible (fija el ancho) y la cara que gira encima.
   const FLAP_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
   const randomChar = () => FLAP_CHARS[Math.floor(Math.random() * FLAP_CHARS.length)];
@@ -362,16 +363,16 @@ const circle = "flex items-center justify-center rounded-full";
         if (!reducedMotion.matches && /[\p{L}\p{N}]/u.test(ch)) {
           face.textContent = randomChar();
           const flips = 3 + Math.floor(Math.random() * 3);
-          const start = Math.min(index * 30, 400);
+          const start = Math.min(index * 50, 700);
           for (let f = 0; f <= flips; f++) {
             flapTimers.push(
               window.setTimeout(() => {
                 face.textContent = f === flips ? ch : randomChar();
                 face.animate([{ transform: "perspective(400px) rotateX(-80deg)" }, { transform: "none" }], {
-                  duration: 60,
+                  duration: 100,
                   easing: "ease-out",
                 });
-              }, start + f * 55),
+              }, start + f * 90),
             );
           }
         }
