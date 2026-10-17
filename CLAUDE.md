@@ -197,7 +197,7 @@ Instalada en `.claude/skills/ui-ux-pro-max` (https://github.com/nextlevelbuilder
 - [x] Foto de Sobre mí (src/assets/about/andres.jpg, 840×1040)
 - [ ] Bio (ES/EN)
 - [ ] Títulos y descripciones de los 4 pasos del método
-- [ ] Email y número de móvil
+- [x] Email y número de móvil (src/data/contact.json)
 - [ ] Enlaces de redes
 - [ ] Lista final de canciones: título, año, colaboradores
 - [ ] Titular definitivo de Contacto
