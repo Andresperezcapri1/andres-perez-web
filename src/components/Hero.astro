@@ -31,7 +31,7 @@ const button =
             src={photo}
             alt=""
             widths={[160, 320, 480, 620]}
-            sizes="(min-width: 768px) 19vw, 25vw"
+            sizes="(min-width: 768px) 14vw, 18vw"
             loading="eager"
             class="size-full object-cover"
           />
@@ -70,22 +70,13 @@ const button =
   }
   .photo {
     /* Centrada en la pantalla y en la altura de las mayúsculas. En móvil algo mayor en proporción para que se vea la cara. */
-    width: 0.8em;
-    height: 0.8em;
+    width: 0.6em;
+    height: 0.6em;
     top: calc(0.22em + 0.455em);
     /* Fondo opaco (bone al 15 % sobre ink); la transparencia la da opacity, así también afecta a la foto. */
     background: color-mix(in srgb, var(--color-bone) 15%, var(--color-ink));
-    /* Algo transparente: se intuyen el nombre y la cinta detrás. Al pasar el ratón, opaca. */
+    /* Algo transparente: se intuyen el nombre y la cinta detrás. */
     opacity: 0.7;
-    transition: opacity 0.4s ease;
-  }
-  .photo:hover {
-    opacity: 1;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .photo {
-      transition: none;
-    }
   }
   /* La cinta cruza la mitad baja de las letras. */
   .ribbon {
@@ -94,8 +85,8 @@ const button =
 
   @media (min-width: 768px) {
     .photo {
-      width: 0.6em;
-      height: 0.6em;
+      width: 0.45em;
+      height: 0.45em;
     }
   }
 </style>
