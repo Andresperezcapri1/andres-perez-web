@@ -348,7 +348,7 @@ const circle = "flex items-center justify-center rounded-full";
     go(active + (e.key === "ArrowRight" ? 1 : -1));
   });
   // Tocar o pulsar una caja que no es la central la centra.
-  slots.forEach((slot, i) => slot.addEventListener("click", () => i !== active && go(i)));
+  slots.forEach((slot, i) => slot.addEventListener("click", () => go(i)));
 
   // Al dar play, la canción se desliza al centro igual que con el ratón (el avance continuo
   // puede haberla dejado a medio camino). Botón de una caja: esa caja; botón principal: la activa.
@@ -367,7 +367,8 @@ const circle = "flex items-center justify-center rounded-full";
     slot.addEventListener("pointermove", (e) => {
       if (e.pointerType !== "mouse" || (!e.movementX && !e.movementY)) return;
       clearTimeout(hoverTimer);
-      if (i !== active) hoverTimer = window.setTimeout(() => go(i), 250);
+      // También la activa: el avance continuo puede haberla dejado a medio camino.
+      if (Math.abs(track.scrollLeft - centerOf(i)) > 1) hoverTimer = window.setTimeout(() => go(i), 250);
     });
     slot.addEventListener("pointerleave", () => clearTimeout(hoverTimer));
   });
