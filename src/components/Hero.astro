@@ -9,13 +9,13 @@ const button =
 ---
 
 <!--
-  Hero tipo cartel a pantalla completa (menos el header: 70 px en móvil, 74 px en escritorio).
+  Hero tipo cartel a pantalla completa (min-h-section: pantalla menos el header).
   Capas: nombre (abajo) → cinta de servicios inclinada → foto circular (arriba).
   Escritorio: "ANDRÉS PÉREZ" en una línea; la foto va en el centro de la pantalla, a media altura de las mayúsculas.
   Móvil: ANDRÉS / PÉREZ en dos líneas; la foto se centra en la unión de ambas.
   Tamaños en cqw calibrados con el ancho real de Oswald 600: ANDRÉS = 3,19 em, PÉREZ = 2,44 em.
 -->
-<section class="flex min-h-[calc(100svh-4.375rem)] flex-col md:min-h-[calc(100svh-4.625rem)] overflow-hidden pb-10 lg:pb-14">
+<section class="min-h-section flex flex-col overflow-hidden pb-10 lg:pb-14">
   <!-- Sin max-width: el nombre va casi de borde a borde de la pantalla. -->
   <div class="flex w-full flex-1 items-center px-4 md:px-6">
     <div class="billboard-box relative w-full">

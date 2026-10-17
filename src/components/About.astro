@@ -8,8 +8,8 @@ const t = ui[lang];
 ---
 
 <!-- Móvil: título → foto → texto → pills. Escritorio: foto a la izquierda, título y texto a la derecha. -->
-<section id="about" class="bg-bone/5">
-  <div class="mx-auto grid max-w-7xl gap-10 px-6 py-20 md:px-16 md:py-32 lg:grid-cols-[420px_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-20">
+<section id="about" class="min-h-section flex items-center bg-bone/5">
+  <div class="mx-auto grid w-full max-w-7xl gap-10 px-6 py-16 md:px-16 md:py-20 lg:grid-cols-[420px_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-20">
     <div class="lg:col-start-2 lg:row-start-1">
       <SectionTitle num="02" label={t.about.label} title={t.about.title} word={t.about.word} />
     </div>

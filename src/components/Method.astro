@@ -6,8 +6,8 @@ const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
 ---
 
-<section id="method">
-  <div class="mx-auto max-w-7xl px-6 py-20 md:px-16 md:py-32">
+<section id="method" class="min-h-section flex items-center">
+  <div class="mx-auto w-full max-w-7xl px-6 py-16 md:px-16 md:py-20">
     <SectionTitle num="04" label={t.method.label} title={t.method.title} word={t.method.word} />
 
     <ol class="mt-14 grid gap-10 md:mt-20 lg:grid-cols-4 lg:gap-8">

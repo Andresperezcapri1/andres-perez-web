@@ -26,6 +26,14 @@
   }
 }
 
+/* Altura de pantalla menos el header (70 px en móvil, 74 px en escritorio): cada sección llena la vista. */
+@utility min-h-section {
+  min-height: calc(100svh - 4.375rem);
+  @media (width >= 48rem) {
+    min-height: calc(100svh - 4.625rem);
+  }
+}
+
 /* Animaciones solo si el usuario no ha pedido reducir movimiento. */
 @media (prefers-reduced-motion: no-preference) {
   html {
@@ -54,9 +62,14 @@
     @apply bg-ink text-bone font-body;
   }
 
-  /* Header fijo (~68 px): los saltos a #sección y el foco con Tab no quedan tapados por él. */
+  /* Header fijo: los saltos a #sección y el foco con Tab quedan justo debajo de él. */
   html {
-    scroll-padding-top: 80px;
+    scroll-padding-top: 4.375rem;
+  }
+  @media (width >= 48rem) {
+    html {
+      scroll-padding-top: 4.625rem;
+    }
   }
 
   /* currentColor contrasta con cualquiera de los tres fondos */
