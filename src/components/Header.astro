@@ -15,9 +15,9 @@ const sections = ["about", "work", "method", "contact"] as const;
 <header data-header class="pointer-events-none sticky top-0 z-40">
   <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-3 md:px-16">
     <!-- #top en la misma página: sube con el scroll suave del html en vez de recargar. -->
-    <a href={`/${lang}/#top`} class="pointer-events-auto flex items-center gap-3" aria-label="Andrés Pérez">
+    <a href={`/${lang}/#top`} class="pointer-events-auto flex items-center gap-3">
       <span class="pill badge flex size-11 shrink-0 items-center justify-center border-bone/40! font-display text-sm font-semibold tracking-wide" aria-hidden="true">AP</span>
-      <span class="brand-name font-display text-xl font-semibold uppercase tracking-wide" aria-hidden="true">Andrés Pérez</span>
+      <span class="brand-name font-display text-xl font-semibold uppercase tracking-wide">Andrés Pérez</span>
     </a>
 
     <nav
@@ -52,11 +52,10 @@ const sections = ["about", "work", "method", "contact"] as const;
                 href={`/${l}/`}
                 lang={l}
                 hreflang={l}
-                aria-label={ui[l].langName}
                 aria-current={l === lang ? "page" : undefined}
                 class="flex size-11 items-center justify-center rounded-full text-bone/80 hover:text-bone aria-[current]:text-accent"
               >
-                {l}
+                {l}<span class="sr-only"> ({ui[l].langName})</span>
               </a>
             </li>
           ))
