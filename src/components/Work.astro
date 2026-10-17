@@ -325,6 +325,19 @@ const circle = "flex items-center justify-center rounded-full";
   // Tocar o pulsar una caja que no es la central la centra.
   slots.forEach((slot, i) => slot.addEventListener("click", () => i !== active && go(i)));
 
+  // Con ratón: dejar el cursor 250 ms sobre una caja la lleva al centro.
+  // Solo cuenta movimiento real del ratón (movementX/Y), no las cajas que pasan bajo un cursor quieto,
+  // para que al centrar no se encadene con la siguiente caja que queda debajo.
+  let hoverTimer: number | undefined;
+  slots.forEach((slot, i) => {
+    slot.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse" || (!e.movementX && !e.movementY)) return;
+      clearTimeout(hoverTimer);
+      if (i !== active) hoverTimer = window.setTimeout(() => go(i), 250);
+    });
+    slot.addEventListener("pointerleave", () => clearTimeout(hoverTimer));
+  });
+
   track.scrollLeft = centerOf(active);
   update();
   requestAnimationFrame((now) => {
