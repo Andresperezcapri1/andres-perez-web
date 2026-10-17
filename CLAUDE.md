@@ -21,7 +21,7 @@ Landing de portfolio para **vender servicios musicales** (producción, composici
 - Fuentes **autoalojadas** con `@fontsource` (no Google Fonts por CDN).
 - Rutas por idioma: `/es/` y `/en/`. Textos en archivos de idioma, no incrustados en componentes.
 - Datos de canciones en `src/data/songs.json`.
-- **Hosting y dominio:** PENDIENTE (estática; compatible con Cloudflare Pages / Netlify / Vercel).
+- **Hosting:** Cloudflare Workers (static assets), conectado al repositorio privado de GitHub `Andresperezcapri1/andres-perez-web`: cada push a `main` publica la web en https://andres-perez.andresperezcapri.workers.dev. **Dominio:** PENDIENTE (al tenerlo, añadirlo en Cloudflare y cambiar `site` en astro.config.mjs).
 - Git desde el inicio; un commit por fase.
 
 ## 3. Sistema de diseño
@@ -201,6 +201,7 @@ Instalada en `.claude/skills/ui-ux-pro-max` (https://github.com/nextlevelbuilder
 - [x] Enlaces de redes: eliminados del diseño (oct. 2026)
 - [ ] Lista final de canciones: título, año, colaboradores
 - [ ] Titular definitivo de Contacto
-- [ ] Dominio y hosting
+- [x] Hosting (Cloudflare, oct. 2026)
+- [ ] Dominio propio
 - [ ] ¿Analítica? ¿Aviso de cookies?
 - [x] Logo: monograma "AP" en círculo (Oswald) + nombre; al hacer scroll queda solo el monograma (decidido oct. 2026)
