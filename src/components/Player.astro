@@ -21,11 +21,12 @@ const t = ui[lang];
 </div>
 
 <script>
-  type Playback = { data: { playingURI: string; isPaused: boolean } };
+  type Playback = { data: { playingURI: string; isPaused: boolean; position: number; duration: number } };
   type Controller = {
     loadEntity(uri: string): void;
     play(): void;
     togglePlay(): void;
+    restart(): void;
     addListener(event: string, cb: (e: Playback) => void): void;
   };
   type IFrameAPI = { createController(el: Element, options: object, cb: (c: Controller) => void): void };
@@ -35,6 +36,7 @@ const t = ui[lang];
   let controller: Promise<Controller> | undefined;
   let current = "";
   let playing = ""; // URI que está sonando ahora ("" si está en pausa)
+  let ended = false;
 
   // Pone icono de pausa y etiqueta "Pausar …" en los botones de la canción que suena; el resto, "Reproducir …".
   function sync() {
@@ -54,7 +56,9 @@ const t = ui[lang];
           c.addListener("ready", () => c.play());
           // Refleja también lo que se pulse dentro del propio embed (play, pausa, fin del fragmento).
           c.addListener("playback_update", ({ data }) => {
-            const now = data.isPaused ? "" : data.playingURI;
+            // Al acabar, Spotify no marca isPaused: deja position === duration.
+            ended = data.duration > 0 && data.position >= data.duration;
+            const now = data.isPaused || ended ? "" : data.playingURI;
             if (now !== playing) {
               playing = now;
               sync();
@@ -74,7 +78,7 @@ const t = ui[lang];
     if (!controller) controller = createController(uri);
     else {
       const c = await controller;
-      if (uri === current) c.togglePlay();
+      if (uri === current) ended ? c.restart() : c.togglePlay();
       else {
         c.loadEntity(uri);
         c.play();
