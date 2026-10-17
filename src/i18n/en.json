@@ -28,6 +28,17 @@
     "photo": "[Photo]",
     "bio": ["[Bio, paragraph 1]", "[Bio, paragraph 2]"]
   },
+  "work": {
+    "label": "Work",
+    "title": "My",
+    "word": "work.",
+    "carousel": "Songs (use ← and → to switch)",
+    "coverAlt": "Cover of",
+    "prev": "Previous song",
+    "next": "Next song",
+    "play": "Play",
+    "spotify": "Open in Spotify"
+  },
   "method": {
     "label": "How I work",
     "title": "How I",

@@ -28,6 +28,17 @@
     "photo": "[Foto]",
     "bio": ["[Bio, párrafo 1]", "[Bio, párrafo 2]"]
   },
+  "work": {
+    "label": "Trabajos",
+    "title": "Mis",
+    "word": "trabajos.",
+    "carousel": "Canciones (usa ← y → para cambiar)",
+    "coverAlt": "Portada de",
+    "prev": "Canción anterior",
+    "next": "Canción siguiente",
+    "play": "Reproducir",
+    "spotify": "Abrir en Spotify"
+  },
   "method": {
     "label": "Método de trabajo",
     "title": "Cómo",

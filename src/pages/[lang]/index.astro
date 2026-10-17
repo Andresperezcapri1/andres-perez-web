@@ -3,26 +3,23 @@ import Base from "../../layouts/Base.astro";
 import Hero from "../../components/Hero.astro";
 import Marquee from "../../components/Marquee.astro";
 import About from "../../components/About.astro";
+import Work from "../../components/Work.astro";
 import Method from "../../components/Method.astro";
 import Contact from "../../components/Contact.astro";
-import { ui, langs, type Lang } from "../../i18n";
+import { langs, type Lang } from "../../i18n";
 
 export function getStaticPaths() {
   return langs.map((lang) => ({ params: { lang } }));
 }
 
 const lang = Astro.params.lang as Lang;
-const t = ui[lang];
 ---
 
 <Base lang={lang}>
   <Hero lang={lang} />
   <Marquee lang={lang} />
   <About lang={lang} />
-  {/* Trabajos: provisional hasta las fases 5-7. */}
-  <section id="work" class="flex min-h-[60vh] items-center bg-bone px-6 text-ink md:px-16">
-    <h2 class="font-display text-5xl font-semibold uppercase md:text-7xl">{t.nav.work}</h2>
-  </section>
+  <Work lang={lang} />
   <Method lang={lang} />
   <Contact lang={lang} />
 </Base>
