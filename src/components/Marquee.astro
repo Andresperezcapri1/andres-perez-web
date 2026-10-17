@@ -1,13 +1,13 @@
 ---
 import { ui, type Lang } from "../i18n";
 
-const { lang } = Astro.props as { lang: Lang };
+const { lang, class: className = "" } = Astro.props as { lang: Lang; class?: string };
 const t = ui[lang];
 // Cada mitad repite los servicios para ser más ancha que la pantalla; la animación desplaza -50%.
 const half = [...t.services, ...t.services, ...t.services];
 ---
 
-<div class="overflow-hidden bg-accent py-4 text-ink md:py-5">
+<div class:list={["overflow-hidden bg-accent py-3 text-ink md:py-4", className]}>
   <div class="flex w-max animate-marquee motion-reduce:animate-none">
     {
       [0, 1].map((copy) => (

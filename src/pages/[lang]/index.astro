@@ -1,7 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Hero from "../../components/Hero.astro";
-import Marquee from "../../components/Marquee.astro";
 import About from "../../components/About.astro";
 import Work from "../../components/Work.astro";
 import Method from "../../components/Method.astro";
@@ -17,7 +16,6 @@ const lang = Astro.params.lang as Lang;
 
 <Base lang={lang}>
   <Hero lang={lang} />
-  <Marquee lang={lang} />
   <About lang={lang} />
   <Work lang={lang} />
   <Method lang={lang} />

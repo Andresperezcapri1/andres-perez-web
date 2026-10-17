@@ -58,7 +58,7 @@ Landing de portfolio para **vender servicios musicales** (producción, composici
 
 | Elemento | Escritorio | Móvil |
 |---|---|---|
-| Hero "ANDRÉS" (Oswald) / "Pérez." (serif) | 150 / 170 px | 88 / 100 px |
+| Hero "ANDRÉS PÉREZ" (solo Oswald, tipo cartel) | Una línea a ancho completo (≈14,6 cqw) | Dos líneas a ancho completo (31 / 40,5 cqw) |
 | Título de sección (Oswald / palabra serif) | 72 / 84 px | 48 / 56 px |
 | Titular de Contacto (Oswald / serif) | 130 / 150 px | 72 / 84 px |
 | Etiqueta de sección ("03 — Trabajos") | 15 px, tracking .22em, mayúsculas | 12 px, tracking .2em |
@@ -87,16 +87,17 @@ https://dataconale.com/ — se toma el ritmo y las ideas de interacción: titula
 | # | Sección | Fondo | Notas |
 |---|---|---|---|
 | — | **Header** | `ink` | Nombre en Oswald; nav: Sobre mí, Trabajos, Método, Contacto; selector ES/EN. Móvil: nombre + ES/EN + botón menú (44 px) con menú desplegable. |
-| — | **Hero** | `ink` | Cargos, título, lema, botones, disco. Ver orden abajo. |
-| — | **Cinta** | `accent` | Marquee de servicios. |
+| — | **Hero** | `ink` | Tipo cartel: nombre a ancho completo con el disco en medio y la cinta cruzándolo. Ver orden abajo. |
+| — | **Cinta** | `accent` | Marquee de servicios, dentro del hero, inclinada −3° cruzando el nombre. |
 | 02 | **Sobre mí** | `ink` + `bone/5` | Retrato (420×520) a la izquierda y texto a la derecha; título "Hola, soy *Andrés.*"; tres pills de cargos. Móvil: título, foto, texto, pills. |
 | 03 | **Trabajos** | `bone` | Carrusel de CDs (sección 6) y barra del reproductor. |
 | 04 | **Método de trabajo** | `ink` | Título "Cómo *trabajo.*"; 4 pasos numerados 01-04 en `accent` con línea superior `bone/40`. Escritorio: 4 columnas. Móvil: lista vertical. |
 | 05 | **Contacto** | `accent` | Titular "Hagamos *música.*" (propuesta de copy); email grande con botón **Copiar**; móvil con `tel:` en el teléfono; redes. Sin formulario. |
 | — | **Footer** | `ink` | "© 2026 Andrés Pérez" y "Volver arriba ↑". |
 
-**Hero, orden en escritorio:** columna izquierda (cargos → título → lema → botones "Escuchar trabajos" / "Hablemos"), disco a la derecha.
-**Hero, orden en móvil:** cargos → título → lema → **disco → botones** (botones al final, apilados y a ancho completo).
+**Hero (decisión oct. 2026, inspirado en "Brutalist Billboard"):** el nombre en Oswald llena el ancho; sin serif en el hero (la serif cursiva sigue en los títulos de sección). Sin fila de logos ni tarjetas.
+**Hero, orden en escritorio:** "ANDRÉS (disco) PÉREZ" en una línea → cinta inclinada → abajo cargos + lema a la izquierda y botones "Escuchar trabajos" / "Hablemos" a la derecha.
+**Hero, orden en móvil:** ANDRÉS → disco → PÉREZ → cinta → cargos → lema → botones (apilados y a ancho completo).
 
 **Contenido PENDIENTE (en la maqueta aparece entre `[corchetes]`):** lema del hero; foto y bio (ES/EN); títulos y descripción de los 4 pasos (los de la maqueta — Brief, Producción, Mezcla, Máster y entrega — son una propuesta); email; móvil; enlaces de redes; titular de Contacto.
 
