@@ -1,0 +1,2 @@
+# Redirección permanente de la raíz al español (con wrangler.jsonc propio, Cloudflare ya no la genera sola).
+/  /es/  301

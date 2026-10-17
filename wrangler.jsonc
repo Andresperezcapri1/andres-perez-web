@@ -1,0 +1,11 @@
+// Configuración de Cloudflare Workers (static assets) para la web estática de Astro.
+// Sin este archivo Cloudflare usaba una configuración automática que no servía la página 404 propia.
+{
+  "name": "andres-perez",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./dist",
+    // Rutas que no existen → dist/404.html con código 404.
+    "not_found_handling": "404-page",
+  },
+}
