@@ -6,25 +6,33 @@ const t = ui[lang];
 const sections = ["about", "work", "method", "contact"] as const;
 ---
 
-<header id="top" class="sticky top-0 z-40 bg-ink">
+<!--
+  Header transparente: solo las piezas con texto (monograma, menú, idioma) llevan fondo al bajar.
+  Arriba: monograma + nombre y menú sin píldora. Al hacer scroll (data-scrolled): el nombre se pliega,
+  el monograma y el menú pasan a píldoras oscuras y un indicador naranja se desliza a la sección activa.
+  pointer-events-none en el header para no bloquear clics en la franja vacía.
+-->
+<header data-header class="pointer-events-none sticky top-0 z-40">
   <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-3 md:px-16">
-    <a href={`/${lang}/`} class="font-display text-xl font-semibold uppercase tracking-wide">
-      Andrés Pérez
+    <a href={`/${lang}/`} class="pointer-events-auto flex items-center gap-3" aria-label="Andrés Pérez">
+      <span class="pill badge flex size-11 shrink-0 items-center justify-center border-bone/40! font-display text-sm font-semibold tracking-wide" aria-hidden="true">AP</span>
+      <span class="brand-name font-display text-xl font-semibold uppercase tracking-wide" aria-hidden="true">Andrés Pérez</span>
     </a>
 
     <nav
       id="menu"
       aria-label={t.nav.label}
-      class="absolute inset-x-0 top-full hidden border-b border-bone/40 bg-ink px-6 pb-6 md:static md:ml-auto md:block md:border-0 md:p-0"
+      class="nav-pill pointer-events-auto absolute inset-x-0 top-full hidden border-b border-bone/40 bg-ink px-6 pb-6 md:relative md:ml-auto md:block md:border-0 md:bg-transparent md:p-1"
     >
-      <ul class="flex flex-col font-display font-semibold uppercase tracking-[.08em] md:flex-row md:gap-8">
+      <span data-indicator class="absolute inset-y-1 left-0 hidden rounded-full bg-accent opacity-0 md:block" aria-hidden="true"></span>
+      <ul class="flex flex-col font-display font-semibold uppercase tracking-[.08em] md:flex-row">
         {
           sections.map((id) => (
             <li>
               <a
                 href={`#${id}`}
                 data-section-link={id}
-                class="relative flex min-h-11 items-center text-2xl transition-colors hover:text-accent aria-[current]:text-accent md:text-sm md:after:absolute md:after:inset-x-0 md:after:bottom-2 md:after:h-0.5 md:after:scale-x-0 md:after:bg-accent md:after:transition-transform md:aria-[current]:after:scale-x-100"
+                class="relative z-10 flex min-h-11 items-center text-2xl transition-colors not-aria-[current]:hover:text-accent aria-[current]:text-accent md:min-h-10 md:rounded-full md:px-4 md:text-sm md:aria-[current]:text-ink"
               >
                 {t.nav[id]}
               </a>
@@ -34,8 +42,8 @@ const sections = ["about", "work", "method", "contact"] as const;
       </ul>
     </nav>
 
-    <div class="flex items-center gap-2">
-      <ul aria-label={t.langLabel} class="flex font-display text-sm font-semibold uppercase tracking-[.12em]">
+    <div class="pointer-events-auto flex items-center gap-2">
+      <ul aria-label={t.langLabel} class="pill flex font-display text-sm font-semibold uppercase tracking-[.12em]">
         {
           langs.map((l) => (
             <li>
@@ -45,7 +53,7 @@ const sections = ["about", "work", "method", "contact"] as const;
                 hreflang={l}
                 aria-label={ui[l].langName}
                 aria-current={l === lang ? "page" : undefined}
-                class="flex size-11 items-center justify-center text-bone/80 hover:text-bone aria-[current]:text-accent"
+                class="flex size-11 items-center justify-center rounded-full text-bone/80 hover:text-bone aria-[current]:text-accent"
               >
                 {l}
               </a>
@@ -62,7 +70,7 @@ const sections = ["about", "work", "method", "contact"] as const;
         aria-controls="menu"
         aria-expanded="false"
         aria-label={t.menu.open}
-        class="group flex size-11 items-center justify-center rounded-full border border-bone/40 md:hidden"
+        class="pill group flex size-11 items-center justify-center border-bone/40! md:hidden"
       >
         <svg class="size-5 group-aria-expanded:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M4 7h16M4 12h16M4 17h16" />
@@ -75,14 +83,89 @@ const sections = ["about", "work", "method", "contact"] as const;
   </div>
 </header>
 
+<style>
+  /* Píldora oscura semitransparente: se lee igual sobre fondo ink, bone o accent. */
+  .pill {
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    transition:
+      background-color 0.3s,
+      border-color 0.3s,
+      box-shadow 0.3s;
+  }
+  [data-scrolled] .pill {
+    background-color: color-mix(in srgb, var(--color-ink) 88%, transparent);
+    border-color: color-mix(in srgb, var(--color-bone) 15%, transparent);
+    box-shadow: 0 10px 24px -14px color-mix(in srgb, var(--color-ink) 80%, transparent);
+    backdrop-filter: blur(8px);
+  }
+
+  /* El menú solo es píldora en escritorio; en móvil es el desplegable. */
+  @media (min-width: 768px) {
+    .nav-pill {
+      border: 1px solid transparent;
+      border-radius: 9999px;
+      transition:
+        background-color 0.3s,
+        border-color 0.3s,
+        box-shadow 0.3s;
+    }
+    [data-scrolled] .nav-pill {
+      background-color: color-mix(in srgb, var(--color-ink) 88%, transparent);
+      border-color: color-mix(in srgb, var(--color-bone) 15%, transparent);
+      box-shadow: 0 10px 24px -14px color-mix(in srgb, var(--color-ink) 80%, transparent);
+      backdrop-filter: blur(8px);
+    }
+  }
+
+  /* El nombre se pliega hacia el monograma. */
+  .brand-name {
+    max-width: 16rem;
+    overflow: hidden;
+    white-space: nowrap;
+    transition:
+      max-width 0.4s ease,
+      opacity 0.25s ease;
+  }
+  [data-scrolled] .brand-name {
+    max-width: 0;
+    opacity: 0;
+  }
+
+  [data-indicator] {
+    transition:
+      transform 0.35s cubic-bezier(0.3, 0.7, 0.2, 1),
+      width 0.35s cubic-bezier(0.3, 0.7, 0.2, 1),
+      opacity 0.2s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pill,
+    .nav-pill,
+    .brand-name,
+    [data-indicator] {
+      transition: none;
+    }
+  }
+</style>
+
 <script>
+  const header = document.querySelector<HTMLElement>("[data-header]")!;
   const button = document.querySelector<HTMLButtonElement>("[data-menu-button]")!;
   const menu = document.getElementById("menu")!;
+  const indicator = menu.querySelector<HTMLElement>("[data-indicator]")!;
+
+  // Estado "scrolled" en cuanto se baja un poco.
+  const onScroll = () => header.toggleAttribute("data-scrolled", scrollY > 24);
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 
   function setOpen(open: boolean) {
     button.setAttribute("aria-expanded", String(open));
     button.setAttribute("aria-label", open ? button.dataset.close! : button.dataset.open!);
     menu.classList.toggle("hidden", !open);
+    // Con el desplegable abierto, el header lleva fondo para que no se vea el contenido detrás.
+    header.classList.toggle("bg-ink", open);
   }
 
   button.addEventListener("click", () => setOpen(button.getAttribute("aria-expanded") !== "true"));
@@ -103,6 +186,19 @@ const sections = ["about", "work", "method", "contact"] as const;
   const sections = links.map((a) => document.getElementById(a.dataset.sectionLink!)!).filter(Boolean);
   const visible = new Set<string>();
 
+  // Lleva la píldora naranja bajo el enlace activo (solo escritorio).
+  function moveIndicator() {
+    const active = links.find((a) => a.hasAttribute("aria-current"));
+    if (!active || getComputedStyle(indicator).display === "none") {
+      indicator.style.opacity = "0";
+      return;
+    }
+    const left = active.getBoundingClientRect().left - menu.getBoundingClientRect().left;
+    indicator.style.width = `${active.offsetWidth}px`;
+    indicator.style.transform = `translateX(${left}px)`;
+    indicator.style.opacity = "1";
+  }
+
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((e) => (e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id)));
@@ -110,8 +206,11 @@ const sections = ["about", "work", "method", "contact"] as const;
       links.forEach((a) =>
         a.dataset.sectionLink === current ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"),
       );
+      moveIndicator();
     },
     { rootMargin: "-40% 0px -55% 0px" },
   );
   sections.forEach((s) => observer.observe(s));
+  addEventListener("resize", moveIndicator);
+  document.fonts.ready.then(moveIndicator);
 </script>
