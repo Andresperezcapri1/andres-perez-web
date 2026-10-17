@@ -174,14 +174,13 @@ const sections = ["about", "work", "method", "contact"] as const;
     if (saved !== null) {
       sessionStorage.removeItem(SCROLL_KEY);
       const { index, offset } = JSON.parse(saved);
-      const restore = () => {
-        const section = pageSections()[index];
-        // "instant" ignora el scroll-behavior: smooth del html, para no animar el salto.
-        if (section) scrollTo({ top: section.offsetTop + offset, behavior: "instant" });      };
-      if (document.readyState === "complete") restore();
-      else addEventListener("load", restore, { once: true });
+      // El CSS ya está cargado (va en el <head>), así que la altura de las secciones es la definitiva:
+      // se restaura ya, antes de mostrar la página. "instant" ignora el scroll-behavior: smooth del html.
+      const section = pageSections()[index];
+      if (section) scrollTo({ top: section.offsetTop + offset, behavior: "instant" });
     }
   } catch {}
+  document.documentElement.classList.remove("restoring");
 
   // Estado "scrolled" en cuanto se baja un poco.
   const onScroll = () => header.toggleAttribute("data-scrolled", scrollY > 24);

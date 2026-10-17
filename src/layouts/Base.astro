@@ -14,8 +14,20 @@ const t = ui[lang];
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{t.meta.title}</title>
     <meta name="description" content={t.meta.description} />
-    <!-- Marca que hay JS antes de pintar: solo entonces se ocultan los elementos [data-reveal] (ver global.css). -->
-    <script is:inline>document.documentElement.classList.add("js");</script>
+    <!--
+      Antes de pintar: marca que hay JS (solo entonces se ocultan los [data-reveal], ver global.css) y, si venimos
+      de cambiar de idioma, oculta la página hasta que Header.astro la lleve a la misma posición (sin ver el salto).
+      Por si el JS fallara, se vuelve a mostrar sola a los 1,5 s.
+    -->
+    <script is:inline>
+      document.documentElement.classList.add("js");
+      try {
+        if (sessionStorage.getItem("lang-switch-scroll")) {
+          document.documentElement.classList.add("restoring");
+          setTimeout(() => document.documentElement.classList.remove("restoring"), 1500);
+        }
+      } catch {}
+    </script>
   </head>
   <body>
     <span id="top"></span>

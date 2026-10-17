@@ -65,6 +65,11 @@
     @apply bg-ink text-bone font-body;
   }
 
+  /* Mientras se restaura la posición tras cambiar de idioma (ver Base.astro), no se pinta el contenido. */
+  .restoring body {
+    visibility: hidden;
+  }
+
   /* Header fijo: el foco con Tab no queda debajo de él. */
   html {
     scroll-padding-top: 4.375rem;
