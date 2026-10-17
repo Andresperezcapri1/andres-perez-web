@@ -1,0 +1,31 @@
+---
+import SectionTitle from "./SectionTitle.astro";
+import RolePills from "./RolePills.astro";
+import { ui, type Lang } from "../i18n";
+
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+---
+
+<!-- Móvil: título → foto → texto → pills. Escritorio: foto a la izquierda, título y texto a la derecha. -->
+<section id="about" class="bg-bone/5">
+  <div class="mx-auto grid max-w-7xl gap-10 px-6 py-20 md:px-16 md:py-32 lg:grid-cols-[420px_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-20">
+    <div class="lg:col-start-2 lg:row-start-1">
+      <SectionTitle num="02" label={t.about.label} title={t.about.title} word={t.about.word} />
+    </div>
+
+    <!-- shortcut: hueco provisional hasta tener la foto; entonces <Image> de astro:assets con alt. -->
+    <div class="flex aspect-[420/520] w-full max-w-[420px] items-center justify-center border border-bone/40 text-bone/80 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+      {t.about.photo}
+    </div>
+
+    <div class="lg:col-start-2 lg:row-start-2">
+      <div class="max-w-xl space-y-4 text-base text-bone/80 md:text-[19px] md:leading-relaxed">
+        {t.about.bio.map((p) => <p>{p}</p>)}
+      </div>
+      <div class="mt-8">
+        <RolePills roles={t.roles} />
+      </div>
+    </div>
+  </div>
+</section>

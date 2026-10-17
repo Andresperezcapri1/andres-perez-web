@@ -1,5 +1,6 @@
 ---
 import Disc from "./Disc.astro";
+import RolePills from "./RolePills.astro";
 import { ui, type Lang } from "../i18n";
 
 const { lang } = Astro.props as { lang: Lang };
@@ -11,13 +12,7 @@ const button =
 <!-- Móvil: texto → disco → botones. Escritorio: disco en la columna derecha, ocupando las dos filas. -->
 <section class="mx-auto grid max-w-7xl gap-10 px-6 py-12 md:px-16 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-x-12 lg:py-24">
   <div class="lg:col-start-1 lg:row-start-1">
-    <ul class="flex flex-wrap gap-2">
-      {
-        t.roles.map((role) => (
-          <li class="rounded-full border border-bone px-4 py-1.5 text-xs uppercase tracking-[.12em] md:text-sm">{role}</li>
-        ))
-      }
-    </ul>
+    <RolePills roles={t.roles} />
 
     <h1 class="mt-8 font-display font-semibold uppercase leading-[.85]">
       <span class="block text-[88px] lg:text-[120px] xl:text-[150px]">Andrés</span>

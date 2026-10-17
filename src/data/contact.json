@@ -1,0 +1,8 @@
+{
+  "email": "[email]",
+  "phone": "[+34 000 000 000]",
+  "socials": [
+    { "name": "[Instagram]", "url": "#" },
+    { "name": "[Spotify]", "url": "#" }
+  ]
+}

@@ -1,0 +1,7 @@
+---
+const { roles } = Astro.props as { roles: string[] };
+---
+
+<ul class="flex flex-wrap gap-2">
+  {roles.map((role) => <li class="rounded-full border border-bone px-4 py-1.5 text-xs uppercase tracking-[.12em] md:text-sm">{role}</li>)}
+</ul>

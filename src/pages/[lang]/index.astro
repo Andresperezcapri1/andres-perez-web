@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import Hero from "../../components/Hero.astro";
 import Marquee from "../../components/Marquee.astro";
+import About from "../../components/About.astro";
 import { ui, langs, type Lang } from "../../i18n";
 
 export function getStaticPaths() {
@@ -15,9 +16,10 @@ const t = ui[lang];
 <Base lang={lang}>
   <Hero lang={lang} />
   <Marquee lang={lang} />
-  {/* Secciones provisionales: se rellenan en las fases 4-8. */}
+  <About lang={lang} />
+  {/* Secciones provisionales: se rellenan en las fases 6-8. */}
   {
-    (["about", "work", "method", "contact"] as const).map((id) => (
+    (["work", "method", "contact"] as const).map((id) => (
       <section id={id} class="flex min-h-[60vh] items-center px-6 md:px-16">
         <h2 class="font-display text-5xl font-semibold uppercase md:text-7xl">{t.nav[id]}</h2>
       </section>

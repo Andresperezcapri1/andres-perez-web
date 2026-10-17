@@ -21,5 +21,33 @@
     "listen": "Escuchar trabajos",
     "talk": "Hablemos"
   },
+  "about": {
+    "label": "Sobre mí",
+    "title": "Hola, soy",
+    "word": "Andrés.",
+    "photo": "[Foto]",
+    "bio": ["[Bio, párrafo 1]", "[Bio, párrafo 2]"]
+  },
+  "method": {
+    "label": "Método de trabajo",
+    "title": "Cómo",
+    "word": "trabajo.",
+    "steps": [
+      { "title": "Brief", "text": "[Descripción del paso]" },
+      { "title": "Producción", "text": "[Descripción del paso]" },
+      { "title": "Mezcla", "text": "[Descripción del paso]" },
+      { "title": "Máster y entrega", "text": "[Descripción del paso]" }
+    ]
+  },
+  "contact": {
+    "label": "Contacto",
+    "title": "Hagamos",
+    "word": "música.",
+    "copy": "Copiar",
+    "copied": "Email copiado",
+    "copyError": "No se pudo copiar",
+    "phone": "Teléfono",
+    "social": "Redes"
+  },
   "footer": { "top": "Volver arriba" }
 }
