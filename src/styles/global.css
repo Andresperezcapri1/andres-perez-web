@@ -26,7 +26,8 @@
   }
 }
 
-/* Altura de pantalla menos el header (70 px en móvil, 74 px en escritorio): cada sección llena la vista. */
+/* Altura de pantalla menos el header (70 px en móvil, 74 px en escritorio). Solo para el hero, que va
+   debajo del header al cargar; el resto de secciones usan min-h-svh porque el header flota encima. */
 @utility min-h-section {
   min-height: calc(100svh - 4.375rem);
   @media (width >= 48rem) {
@@ -62,13 +63,21 @@
     @apply bg-ink text-bone font-body;
   }
 
-  /* Header fijo: los saltos a #sección y el foco con Tab quedan justo debajo de él. */
+  /* Header fijo: el foco con Tab no queda debajo de él. */
   html {
     scroll-padding-top: 4.375rem;
+  }
+  /* Pero los saltos a una sección la dejan arriba del todo: el header es transparente y, si no,
+     asomaría el final de la sección anterior por detrás. El margen negativo anula el padding. */
+  main section[id] {
+    scroll-margin-top: -4.375rem;
   }
   @media (width >= 48rem) {
     html {
       scroll-padding-top: 4.625rem;
+    }
+    main section[id] {
+      scroll-margin-top: -4.625rem;
     }
   }
 
