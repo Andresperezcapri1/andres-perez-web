@@ -15,24 +15,23 @@ const button =
 <!--
   Hero tipo cartel a pantalla completa (min-h-section: pantalla menos el header).
   Capas: nombre (abajo) → cinta de servicios inclinada → foto circular (arriba).
-  Escritorio: "ANDRÉS PÉREZ" en una línea; la foto va en el centro de la pantalla, a media altura de las mayúsculas.
-  Móvil: ANDRÉS / PÉREZ en dos líneas; la foto se centra en la unión de ambas.
-  Tamaños en cqw calibrados con el ancho real de Oswald 600: ANDRÉS = 3,19 em, PÉREZ = 2,44 em.
+  Solo "ANDRÉS" a la vista, de borde a borde en cualquier pantalla; "Pérez" va en sr-only para que el h1
+  (lectores de pantalla y SEO) siga diciendo el nombre completo. La foto va en el centro, a media altura de las mayúsculas.
+  Tamaño en cqw calibrado con el ancho real de Oswald 600: ANDRÉS = 3,19 em → 100 / 3,19 ≈ 31,2 cqw.
 -->
 <section class="min-h-section flex flex-col justify-center overflow-hidden py-10">
   <!-- Sin max-width: el nombre va casi de borde a borde de la pantalla. -->
   <div class="w-full px-4 md:px-6">
     <div class="billboard-box relative w-full">
       <h1 class="billboard relative font-display font-semibold uppercase leading-[0.82] text-bone">
-        <span class="word-a block md:inline">Andrés</span>
-        <span class="word-b block md:inline">Pérez</span>
+        <span class="block">Andrés</span><span class="sr-only"> Pérez</span>
         <!-- Foto decorativa (alt vacío y aria-hidden): el nombre ya está en el h1. astro:assets genera WebP en varios tamaños. -->
         <span class="photo absolute left-1/2 z-20 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full border border-bone/30 shadow-[0_12px_40px_-12px] shadow-ink" aria-hidden="true">
           <Image
             src={photo}
             alt=""
             widths={[160, 320, 480, 620]}
-            sizes="(min-width: 768px) 11vw, 33vw"
+            sizes="(min-width: 768px) 19vw, 25vw"
             loading="eager"
             class="size-full object-cover"
           />
@@ -65,23 +64,15 @@ const button =
     (centro en 0,455) y la tilde asoma 0,21 por arriba, de ahí el padding-top de 0,22 em.
   */
 
-  /* Móvil: cada palabra llena el ancho por separado (31 y 40,5 cqw). */
   .billboard {
-    padding-top: calc(0.22 * 31cqw);
-  }
-  .word-a {
-    font-size: 31cqw;
-  }
-  .word-b {
-    font-size: 40.5cqw;
-    /* Espacio para la tilde de la É sin chocar con ANDRÉS. */
-    margin-top: 0.24em;
+    font-size: 31.2cqw;
+    padding-top: 0.22em;
   }
   .photo {
-    width: 34cqw;
-    height: 34cqw;
-    /* Centro entre la base de ANDRÉS (6,8 + 26,7 cqw) y el techo de las mayúsculas de PÉREZ (6,8 + 37,2 cqw). */
-    top: calc(0.22 * 31cqw + 31.9cqw);
+    /* Centrada en la pantalla y en la altura de las mayúsculas. En móvil algo mayor en proporción para que se vea la cara. */
+    width: 0.8em;
+    height: 0.8em;
+    top: calc(0.22em + 0.455em);
     /* Fondo opaco (bone al 15 % sobre ink); la transparencia la da opacity, así también afecta a la foto. */
     background: color-mix(in srgb, var(--color-bone) 15%, var(--color-ink));
     /* Algo transparente: se intuyen el nombre y la cinta detrás. Al pasar el ratón, opaca. */
@@ -96,31 +87,15 @@ const button =
       transition: none;
     }
   }
+  /* La cinta cruza la mitad baja de las letras. */
   .ribbon {
-    top: 50%;
+    top: 58%;
   }
 
-  /* Escritorio: una línea de borde a borde (3,19 + 2,44 + 0,27 de hueco ≈ 5,9 em → 16,9 cqw). */
   @media (min-width: 768px) {
-    .billboard {
-      display: flex;
-      justify-content: space-between;
-      font-size: 16.9cqw;
-      padding-top: 0.22em;
-    }
-    .word-a,
-    .word-b {
-      font-size: 1em;
-      margin-top: 0;
-    }
-    /* Centrada en la pantalla y en la altura de las mayúsculas. 0,6 em (~140 px en 1440) para que se vea parte de la S. */
     .photo {
       width: 0.6em;
       height: 0.6em;
-      top: calc(0.22em + 0.455em);
-    }
-    .ribbon {
-      top: 58%;
     }
   }
 </style>

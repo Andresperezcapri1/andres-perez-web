@@ -58,7 +58,7 @@ Landing de portfolio para **vender servicios musicales** (producción, composici
 
 | Elemento | Escritorio | Móvil |
 |---|---|---|
-| Hero "ANDRÉS PÉREZ" (solo Oswald, tipo cartel) | Una línea a ancho completo (≈14,6 cqw) | Dos líneas a ancho completo (31 / 40,5 cqw) |
+| Hero: solo "ANDRÉS" (Oswald, tipo cartel; "Pérez" en sr-only) | Ancho completo (31,2 cqw ≈ 434 px en 1440) | Ancho completo (31,2 cqw ≈ 112 px en 390) |
 | Título de sección (Oswald / palabra serif) | 72 / 84 px | 48 / 56 px |
 | Titular de Contacto (Oswald / serif) | 130 / 150 px | 72 / 84 px |
 | Etiqueta de sección ("03 — Trabajos") | 15 px, tracking .22em, mayúsculas | 12 px, tracking .2em |
@@ -96,8 +96,8 @@ https://dataconale.com/ — se toma el ritmo y las ideas de interacción: titula
 | — | **Footer** | `ink` | "© 2026 Andrés Pérez" y "Volver arriba ↑". |
 
 **Hero (decisión oct. 2026, inspirado en "Brutalist Billboard"):** ocupa toda la pantalla; el nombre en Oswald llena el ancho; sin serif en el hero (la serif cursiva sigue en los títulos de sección). Sin disco, sin cargos ni lema, sin fila de logos ni tarjetas. Foto circular en medio (de momento un círculo provisional; la foto se sube luego).
-**Hero, orden en escritorio:** "ANDRÉS (foto) PÉREZ" en una línea, centrado en vertical, con la cinta cruzándolo → botones "Escuchar trabajos" / "Hablemos" centrados abajo.
-**Hero, orden en móvil:** ANDRÉS / PÉREZ en dos líneas con la foto en la unión y la cinta cruzándolas → botones abajo (apilados y a ancho completo).
+**Hero, orden en escritorio:** "ANDRÉS" de borde a borde con la foto en el centro y la cinta cruzándolo → botones "Escuchar trabajos" / "Hablemos" (contorno, relleno naranja al pasar el ratón) justo debajo; el conjunto centrado en vertical.
+**Hero, orden en móvil:** igual que en escritorio (ANDRÉS + foto + cinta) → botones apilados y a ancho completo.
 
 **Contenido PENDIENTE (en la maqueta aparece entre `[corchetes]`):** lema del hero; foto y bio (ES/EN); títulos y descripción de los 4 pasos (los de la maqueta — Brief, Producción, Mezcla, Máster y entrega — son una propuesta); email; móvil; enlaces de redes; titular de Contacto.
 
