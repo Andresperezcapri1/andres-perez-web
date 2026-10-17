@@ -84,10 +84,7 @@ const circle = "flex items-center justify-center rounded-full";
           <span data-info-title class="sr-only">{first.title}</span>
           <span data-flap aria-hidden="true">{first.title}</span>
         </h3>
-        <p class="mt-2 text-base text-ink/80">
-          <span data-info-meta class="sr-only">{first.meta}</span>
-          <span data-meta-flap aria-hidden="true">{first.meta}</span>
-        </p>
+        <p data-info-meta class="mt-2 text-base text-ink/80">{first.meta}</p>
       </div>
 
       <div class="mt-6 flex items-center gap-4">
@@ -179,6 +176,9 @@ const circle = "flex items-center justify-center rounded-full";
     }
   }
   /* Celdas del panel de aeropuerto (creadas por JS: :global). */
+  :global(.flap-word) {
+    white-space: nowrap;
+  }
   :global(.flap-cell) {
     display: inline-grid;
   }
@@ -204,8 +204,7 @@ const circle = "flex items-center justify-center rounded-full";
   const dots = [...root.querySelectorAll<HTMLElement>("[data-dot]")];
   const title = root.querySelector<HTMLElement>("[data-info-title]")!;
   const flapEl = root.querySelector<HTMLElement>("[data-flap]")!;
-  const metaText = root.querySelector<HTMLElement>("[data-info-meta]")!;
-  const metaFlap = root.querySelector<HTMLElement>("[data-meta-flap]")!;
+  const meta = root.querySelector<HTMLElement>("[data-info-meta]")!;
   const link = root.querySelector<HTMLAnchorElement>("[data-link]")!;
   const play = root.querySelector<HTMLButtonElement>("[data-main-play]")!;
   const prev = root.querySelector<HTMLButtonElement>("[data-prev]")!;
@@ -332,89 +331,64 @@ const circle = "flex items-center justify-center rounded-full";
   autoToggle.addEventListener("click", () => setAutoPaused(!autoPaused));
   setAutoPaused(autoPaused);
 
-  // Panel de aeropuerto ("split-flap"): parte del texto que se ve ahora y cada posición gira, mostrando
-  // caracteres al azar, hasta la letra nueva; en cascada de izquierda a derecha. Las posiciones que ya
-  // coinciden no giran. Interrumpible: un cambio nuevo arranca desde lo que haya en pantalla en ese momento.
+  // Panel de aeropuerto ("split-flap"): cada letra gira mostrando caracteres al azar hasta la definitiva,
+  // en cascada de izquierda a derecha. Interrumpible: un cambio nuevo cancela el anterior.
   // Ritmo: 50 ms entre letras (máx. 700 ms), un giro cada 90 ms; un título largo tarda ~1,2 s.
   // Cada celda tiene dos capas: la letra final invisible (fija el ancho) y la cara que gira encima.
   const FLAP_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-  const randomFor = (ch: string) => {
-    const c = FLAP_CHARS[Math.floor(Math.random() * FLAP_CHARS.length)];
-    return ch && ch === ch.toLowerCase() && ch !== ch.toUpperCase() ? c.toLowerCase() : c;
-  };
-  const isFlippable = (ch: string) => /[\p{L}\p{N}]/u.test(ch);
-  const flapTimers = new Map<HTMLElement, number[]>();
+  const randomChar = () => FLAP_CHARS[Math.floor(Math.random() * FLAP_CHARS.length)];
+  let flapTimers: number[] = [];
 
-  // Texto visible ahora mismo (si hay una animación a medias, lo que muestran las caras).
-  const NBSP = "\u00a0";
-  const visibleText = (el: HTMLElement) =>
-    el.querySelector(".flap-cell")
-      ? [...el.querySelectorAll(".flap-face")].map((f) => (f.textContent ?? "").replaceAll(NBSP, " ")).join("")
-      : (el.textContent ?? "").trim();
+  function flap(text: string) {
+    flapTimers.forEach(clearTimeout);
+    flapTimers = [];
+    let index = 0;
+    // Por palabras (nowrap) separadas por espacios reales, para que el título pueda partirse en líneas.
+    const words = text.split(" ").map((word) => {
+      const wordEl = document.createElement("span");
+      wordEl.className = "flap-word";
+      for (const ch of word) {
+        const cell = document.createElement("span");
+        cell.className = "flap-cell";
+        const sizer = document.createElement("span");
+        sizer.className = "flap-sizer";
+        sizer.textContent = ch;
+        const face = document.createElement("span");
+        face.className = "flap-face";
+        face.textContent = ch;
+        cell.append(sizer, face);
+        wordEl.append(cell);
 
-  function flap(el: HTMLElement, text: string) {
-    flapTimers.get(el)?.forEach(clearTimeout);
-    const timers: number[] = [];
-    flapTimers.set(el, timers);
-    const from = [...visibleText(el)];
-    const to = [...text];
-    const show = (ch: string) => (ch === " " ? NBSP : ch); // un espacio normal se colapsaría en la celda
-
-    // Una celda por posición, como un panel real (los espacios también son celdas). Va de `startCh` a
-    // `endCh`; si `endCh` es "" la celda desaparece al terminar. Devuelve null si no hay nada que mostrar.
-    const makeCell = (startCh: string, endCh: string, index: number) => {
-      // Giran las letras y números, y cualquier celda que aparece o desaparece (para que el texto no se "apriete").
-      const animated =
-        !reducedMotion.matches &&
-        startCh !== endCh &&
-        (isFlippable(startCh) || isFlippable(endCh) || !startCh || !endCh);
-      if (!endCh && !animated) return null;
-      const cell = document.createElement("span");
-      cell.className = "flap-cell";
-      const sizer = document.createElement("span");
-      sizer.className = "flap-sizer";
-      sizer.textContent = show(endCh || startCh);
-      const face = document.createElement("span");
-      face.className = "flap-face";
-      face.textContent = show(animated ? startCh : endCh);
-      cell.append(sizer, face);
-      if (!animated) return cell;
-
-      const flips = 3 + Math.floor(Math.random() * 3);
-      const start = Math.min(index * 50, 700);
-      for (let f = 1; f <= flips; f++) {
-        timers.push(
-          window.setTimeout(() => {
-            if (f < flips) face.textContent = randomFor(endCh || startCh);
-            else if (endCh) face.textContent = show(endCh);
-            else return cell.remove();
-            face.animate([{ transform: "perspective(400px) rotateX(-80deg)" }, { transform: "none" }], {
-              duration: 100,
-              easing: "ease-out",
-            });
-          }, start + (f - 1) * 90),
-        );
+        // Solo giran letras y números; la puntuación aparece tal cual.
+        if (!reducedMotion.matches && /[\p{L}\p{N}]/u.test(ch)) {
+          face.textContent = randomChar();
+          const flips = 3 + Math.floor(Math.random() * 3);
+          const start = Math.min(index * 50, 700);
+          for (let f = 0; f <= flips; f++) {
+            flapTimers.push(
+              window.setTimeout(() => {
+                face.textContent = f === flips ? ch : randomChar();
+                face.animate([{ transform: "perspective(400px) rotateX(-80deg)" }, { transform: "none" }], {
+                  duration: 100,
+                  easing: "ease-out",
+                });
+              }, start + f * 90),
+            );
+          }
+        }
+        index++;
       }
-      return cell;
-    };
-
-    const nodes: Node[] = [];
-    for (let i = 0; i < Math.max(from.length, to.length); i++) {
-      const cell = makeCell(from[i] ?? "", to[i] ?? "", i);
-      if (cell) nodes.push(cell);
-      // Tras cada espacio del texto nuevo, un punto donde puede partirse la línea.
-      if (to[i] === " ") nodes.push(document.createElement("wbr"));
-    }
-    el.replaceChildren(...nodes);
+      return wordEl;
+    });
+    flapEl.replaceChildren(...words.flatMap((w, i) => (i ? [document.createTextNode(" "), w] : [w])));
   }
 
   function setActive(i: number) {
     active = i;
     const song = slots[i].dataset;
     title.textContent = song.title!;
-    flap(flapEl, song.title!);
-    metaText.textContent = song.meta!;
-    flap(metaFlap, song.meta!);
+    flap(song.title!);
+    meta.textContent = song.meta!;
     link.href = song.url!;
     play.dataset.play = song.uri;
     play.dataset.title = song.title;
