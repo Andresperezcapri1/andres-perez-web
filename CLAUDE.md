@@ -1,0 +1,203 @@
+# BRIEF — Web de Andrés Pérez (productor musical)
+
+> Documento de contexto para Claude Code. Cópialo a la raíz del proyecto como `CLAUDE.md`. Lo marcado como **PENDIENTE** o entre `[corchetes]` no está decidido: pregunta antes de inventarlo.
+> Versión 2: incluye las decisiones de la maqueta visual (escritorio 1440 px y móvil 390 px). Los archivos de `design/` son **referencia de markup y estilos**, no código de producción: se reconstruyen en Astro + Tailwind.
+
+## 1. Objetivo
+
+Landing de portfolio para **vender servicios musicales** (producción, composición, ingeniería de sonido).
+
+- **Público:** artistas que quieren colaborar, sellos y marcas.
+- **Acciones deseadas:** escuchar, seguir en redes y escribir.
+- **Nombre artístico:** Andrés Pérez.
+- **Cargos (los tres, en todas las canciones):** Productor · Compositor · Ingeniero de sonido.
+- **Idiomas:** español e inglés.
+
+## 2. Stack y restricciones técnicas
+
+- **Astro** (sitio estático) + **Tailwind CSS v4**.
+- JS solo donde haga falta (carrusel, reproductor, animaciones). Sin React ni otros frameworks salvo que se pida.
+- **No añadir librerías sin preguntar.** Preferir CSS (`scroll-snap`, transiciones, `@keyframes`) antes que una librería.
+- Fuentes **autoalojadas** con `@fontsource` (no Google Fonts por CDN).
+- Rutas por idioma: `/es/` y `/en/`. Textos en archivos de idioma, no incrustados en componentes.
+- Datos de canciones en `src/data/songs.json`.
+- **Hosting y dominio:** PENDIENTE (estática; compatible con Cloudflare Pages / Netlify / Vercel).
+- Git desde el inicio; un commit por fase.
+
+## 3. Sistema de diseño
+
+### Colores (única fuente de verdad: no inventar otros)
+
+| Token | Hex | Uso |
+|---|---|---|
+| `ink` | `#262423` | Fondo oscuro / texto sobre claro |
+| `bone` | `#f7f3ed` | Fondo claro / texto sobre oscuro |
+| `accent` | `#ed8507` | Acento (botones, números, palabra en cursiva sobre oscuro, fondo de Contacto) |
+
+```css
+@theme {
+  --color-ink: #262423;
+  --color-bone: #f7f3ed;
+  --color-accent: #ed8507;
+  --font-display: "Oswald", sans-serif;
+  --font-serif: "Instrument Serif", serif;
+  --font-body: "Raleway", sans-serif;
+}
+```
+
+- Tonos intermedios solo por **opacidad** de estos tres: texto secundario sobre oscuro `bone/80`, bordes `bone/40`, banda de sección alternativa `bone/5` sobre `ink`, pistas de progreso `bone/25`.
+- **Contraste:** `accent` sobre `bone` es bajo (~2,5:1). Sobre fondo claro, el título en cursiva va en `ink`, no en naranja. Sobre `accent` el texto es `ink`. En el icono de reproducir sobre `ink`, el triángulo es `accent`.
+
+### Tipografías
+
+- **Títulos:** Oswald semibold 600, mayúsculas.
+- **Contraste dentro de títulos:** Instrument Serif *italic*, minúsculas (una palabra clave por título; en oscuro, naranja; en claro, `ink`).
+- **Cuerpo:** Raleway regular 400.
+
+### Escala (escritorio / móvil)
+
+| Elemento | Escritorio | Móvil |
+|---|---|---|
+| Hero "ANDRÉS" (Oswald) / "Pérez." (serif) | 150 / 170 px | 88 / 100 px |
+| Título de sección (Oswald / palabra serif) | 72 / 84 px | 48 / 56 px |
+| Titular de Contacto (Oswald / serif) | 130 / 150 px | 72 / 84 px |
+| Etiqueta de sección ("03 — Trabajos") | 15 px, tracking .22em, mayúsculas | 12 px, tracking .2em |
+| Cuerpo | 19 px (hero 19, otros 16-19) | 16 px |
+| Número del método | 80 px | 56 px |
+
+### Componentes
+
+- **Botón primario:** píldora `accent`, texto `ink`, Oswald 600 mayúsculas, tracking .08em, padding 16×30 (móvil: ancho completo).
+- **Botón secundario:** píldora con borde `bone`, mismo texto. En fondo naranja: botón `ink` con texto `accent`.
+- **Etiqueta/pill:** borde `bone`, mayúsculas, tracking .12em (los tres cargos).
+- **Cinta (marquee):** banda `accent`, texto `ink`, Oswald 600 mayúsculas con "Producción / Composición / Ingeniería de sonido" repetido; scroll horizontal continuo en CSS (pausa con `prefers-reduced-motion`).
+- **Disco decorativo:** círculo con anillos concéntricos (`repeating-radial-gradient` de `ink` y `bone/10`), centro `accent`, agujero `ink` con borde `bone`, reflejo cónico. Escritorio 440 px, móvil 240 px. Propuesta: rotación lenta.
+- **Caja de CD (jewel case):** 240×240 px, borde fino `ink/35`, lomo izquierdo de 16 px (`bone/22`), brillo diagonal (`linear-gradient` 115° blanco .38 → 0 → .14), sombra suave inferior, radio 3 px. Portada dentro, a la derecha del lomo.
+
+### Estética y movimiento
+
+Retro, con animaciones. Propuestas a confirmar: cinta en movimiento, rotación lenta del disco, aparición suave al hacer scroll, y brillo que se desplaza al pasar el ratón por una caja. Respetar siempre `prefers-reduced-motion`.
+
+## 4. Referencia visual (inspiración, NO clonar)
+
+https://dataconale.com/ — se toma el ritmo y las ideas de interacción: titular grande con una palabra en cursiva serif, secciones numeradas, cinta de texto, contacto con titular enorme y botón de copiar email, enlace "saltar al contenido", metadatos OG. No se toman textos, estructura exacta, colores ni código.
+
+## 5. Estructura de la página (orden y ritmo de color)
+
+| # | Sección | Fondo | Notas |
+|---|---|---|---|
+| — | **Header** | `ink` | Nombre en Oswald; nav: Sobre mí, Trabajos, Método, Contacto; selector ES/EN. Móvil: nombre + ES/EN + botón menú (44 px) con menú desplegable. |
+| — | **Hero** | `ink` | Cargos, título, lema, botones, disco. Ver orden abajo. |
+| — | **Cinta** | `accent` | Marquee de servicios. |
+| 02 | **Sobre mí** | `ink` + `bone/5` | Retrato (420×520) a la izquierda y texto a la derecha; título "Hola, soy *Andrés.*"; tres pills de cargos. Móvil: título, foto, texto, pills. |
+| 03 | **Trabajos** | `bone` | Carrusel de CDs (sección 6) y barra del reproductor. |
+| 04 | **Método de trabajo** | `ink` | Título "Cómo *trabajo.*"; 4 pasos numerados 01-04 en `accent` con línea superior `bone/40`. Escritorio: 4 columnas. Móvil: lista vertical. |
+| 05 | **Contacto** | `accent` | Titular "Hagamos *música.*" (propuesta de copy); email grande con botón **Copiar**; móvil con `tel:` en el teléfono; redes. Sin formulario. |
+| — | **Footer** | `ink` | "© 2026 Andrés Pérez" y "Volver arriba ↑". |
+
+**Hero, orden en escritorio:** columna izquierda (cargos → título → lema → botones "Escuchar trabajos" / "Hablemos"), disco a la derecha.
+**Hero, orden en móvil:** cargos → título → lema → **disco → botones** (botones al final, apilados y a ancho completo).
+
+**Contenido PENDIENTE (en la maqueta aparece entre `[corchetes]`):** lema del hero; foto y bio (ES/EN); títulos y descripción de los 4 pasos (los de la maqueta — Brief, Producción, Mezcla, Máster y entrega — son una propuesta); email; móvil; enlaces de redes; titular de Contacto.
+
+## 6. Carrusel de canciones (componente clave)
+
+**Fuente:** playlist de Spotify "By Parapé" (11 canciones): https://open.spotify.com/playlist/2o0YKw0G4LQTkgBxKHfLgb
+
+**Datos por canción** (`src/data/songs.json`):
+
+```json
+{
+  "id": "slug-de-la-cancion",
+  "title": "Título",
+  "year": 2026,
+  "roles": { "es": ["Producción", "Composición", "Ingeniería de sonido"], "en": ["Production", "Songwriting", "Sound engineering"] },
+  "collaborators": [],
+  "spotifyUri": "spotify:track:XXXXXXXX",
+  "spotifyUrl": "https://open.spotify.com/track/XXXXXXXX",
+  "cover": "/covers/slug.jpg"
+}
+```
+
+Todas las canciones: productor, compositor e ingeniero de sonido. Título, año y colaboradores: **PENDIENTE** (sacarlos de Spotify y confirmarlos). Colaboradores: solo nombrar a quien haya dado permiso.
+
+### Escritorio
+- 5 cajas visibles en perspectiva (~1500 px). **Central:** escala 1.3, con un **disco asomando por su derecha**. **Vecinas:** `rotateY(±36°)`, escala .82, opacidad .85. **Exteriores:** `rotateY(±48°)`, escala .62, opacidad .55.
+- Bajo el carrusel: título (Oswald 38 px), año y roles, flechas ←/→ (48 px), botón reproducir (64 px, `ink` con triángulo `accent`) y enlace "Abrir en Spotify".
+- **Hover** sobre una caja: se levanta/gira y aparece su información y el botón de reproducir.
+
+### Móvil
+- Una caja central (240 px) con las vecinas asomando por los lados (`rotateY(±40°)`, escala .66, opacidad .8). Se avanza deslizando (`scroll-snap`) o con las flechas.
+- **Sin hover:** la información de la canción activa está **siempre visible** bajo la caja, con puntos de posición (el activo es una píldora de `ink`). El toque en una vecina la centra; el botón reproducir (64 px) inicia el audio.
+- Todos los objetivos táctiles ≥ 44 px.
+
+### Portadas
+Descargar una vez con un script (API de Spotify, Client Credentials; claves en variables de entorno, nunca en el repositorio), guardarlas en el proyecto y dejar que Astro las optimice. La web no depende de Spotify para mostrarlas. Las portadas de la maqueta son composiciones provisionales, no las reales.
+
+## 7. Reproductor (Spotify embebido)
+
+- **iFrame API de Spotify** con **un único reproductor** reutilizado (`loadUri`), nunca un iframe por canción.
+- **Barra de reproductor** bajo el carrusel: píldora `ink` con miniatura, título, barra de progreso en `accent` y texto "Spotify · fragmento 0:30". En móvil se compacta.
+- El audio solo empieza con un clic/toque. El script de Spotify se carga **tras la primera interacción** (rendimiento y cookies).
+- Avisar de forma breve que sin sesión de Spotify solo se oyen fragmentos de 30 s; incluir "Abrir en Spotify".
+- No depender de `preview_url` de la API de Spotify.
+
+## 8. Requisitos transversales
+
+- **Mobile-first**, probar en móvil de gama media.
+- **Accesibilidad:** HTML semántico, `<button>` y `<a>` reales, `aria-label` en botones de icono, foco visible, `alt` en imágenes, teclado en el carrusel (`←` `→`), `prefers-reduced-motion`, enlace "saltar al contenido".
+- **SEO:** `title`, `description`, Open Graph (1200×630), `theme-color`, `hreflang` ES/EN, `sitemap.xml`.
+- **Rendimiento:** imágenes con `astro:assets`, `font-display: swap`, JS mínimo.
+- **Cookies/RGPD:** el reproductor de Spotify usa cookies de terceros; cargarlo solo tras clic ayuda. **Analítica: PENDIENTE.**
+- **Derechos:** portadas y canciones de terceros con enlace y crédito; confirmar permisos con colaboradores.
+
+## 9. Fases de trabajo
+
+1. Proyecto Astro + Tailwind + tokens de diseño + fuentes (página de prueba).
+2. Layout base: header, footer, menú móvil, i18n ES/EN.
+3. Hero (escritorio y móvil) + cinta.
+4. Sobre mí.
+5. Datos de canciones + script de portadas.
+6. Carrusel de CDs (CSS) y comportamiento hover/táctil.
+7. Reproductor Spotify.
+8. Método de trabajo y Contacto.
+9. Animaciones (con `prefers-reduced-motion`).
+10. Revisión: móvil, accesibilidad, rendimiento, SEO.
+11. Despliegue (hosting y dominio).
+
+## 10. Reglas para Claude Code
+
+- Un cambio concreto por vez; no hacer "toda la web" de golpe.
+- Explicar el código solo cuando el autor lo pida (viene de Java y está aprendiendo el ecosistema JS).
+- Usar solo los tokens de color y tipografía definidos arriba; nada de colores o fuentes nuevos.
+- Preguntar antes de añadir dependencias o decidir algo marcado como PENDIENTE.
+- Los archivos de `design/` guían la apariencia: respetar medidas, orden y jerarquía; no copiarlos tal cual.
+- Commit al terminar cada fase.
+
+### Skills principales: `caveman` y `ponytail`
+
+- Usar **caveman** (respuestas breves) y **ponytail** (el cambio más pequeño que resuelve la tarea) por defecto en este proyecto. Para revisar: `ponytail-review`; para cambios acotados: `surgical-patch`, `lean-build`, `verify-and-stop`.
+- **Colores y fuentes:** solo los de la sección 3. Ninguna skill (`frontend-design`, `theme-factory`, `ui-ux-pro-max`…) puede proponer ni aplicar otros. Si cambian, el autor lo comunicará.
+
+### Skill `ui-ux-pro-max`
+
+Instalada en `.claude/skills/ui-ux-pro-max` (https://github.com/nextlevelbuilder/ui-ux-pro-max-skill). Usarla en todo trabajo de interfaz (componentes, layout, animación, accesibilidad, revisión), con estas reglas:
+
+- **Este brief manda sobre la skill.** No usar `--design-system` para elegir estilo, colores ni fuentes: ya están decididos (sección 3). Si la skill propone otra paleta, tipografía o patrón de landing, se ignora.
+- **Para qué sí:** guías de stack (`--stack astro`, `--stack html-tailwind`), buenas prácticas de UX (`--domain ux`: carrusel, foco, `prefers-reduced-motion`, objetivos táctiles…) y la checklist de Quick Reference §1–§3 como revisión antes de cerrar cada fase.
+- **Iconos:** la skill recomienda Phosphor/Heroicons para React. Aquí no hay React: SVG inline. No añadir paquetes de iconos sin preguntar.
+- **Animación:** la skill sugiere GSAP (`--motion`, `--domain gsap`). No usarlo sin preguntar; priorizar CSS como dice la sección 2.
+- Consulta: `python3 .claude/skills/ui-ux-pro-max/scripts/search.py "<consulta>" --stack astro` (o `--domain ux`).
+
+## 11. Pendientes
+
+- [ ] Lema del hero
+- [ ] Foto y bio (ES/EN)
+- [ ] Títulos y descripciones de los 4 pasos del método
+- [ ] Email y número de móvil
+- [ ] Enlaces de redes
+- [ ] Lista final de canciones: título, año, colaboradores
+- [ ] Titular definitivo de Contacto
+- [ ] Dominio y hosting
+- [ ] ¿Analítica? ¿Aviso de cookies?
+- [ ] ¿Logo? (si no, el nombre en Oswald)
