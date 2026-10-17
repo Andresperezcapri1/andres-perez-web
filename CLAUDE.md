@@ -87,17 +87,17 @@ https://dataconale.com/ — se toma el ritmo y las ideas de interacción: titula
 | # | Sección | Fondo | Notas |
 |---|---|---|---|
 | — | **Header** | `ink` | Nombre en Oswald; nav: Sobre mí, Trabajos, Método, Contacto; selector ES/EN. Móvil: nombre + ES/EN + botón menú (44 px) con menú desplegable. |
-| — | **Hero** | `ink` | Tipo cartel: nombre a ancho completo con el disco en medio y la cinta cruzándolo. Ver orden abajo. |
-| — | **Cinta** | `accent` | Marquee de servicios, dentro del hero, inclinada −3° cruzando el nombre. |
+| — | **Hero** | `ink` | Tipo cartel a pantalla completa: nombre a ancho completo, foto circular en medio y la cinta cruzándolo. Ver orden abajo. |
+| — | **Cinta** | `accent` | Marquee de servicios fina (12-14 px), dentro del hero, inclinada −3°: por encima del nombre y por debajo de la foto. |
 | 02 | **Sobre mí** | `ink` + `bone/5` | Retrato (420×520) a la izquierda y texto a la derecha; título "Hola, soy *Andrés.*"; tres pills de cargos. Móvil: título, foto, texto, pills. |
 | 03 | **Trabajos** | `bone` | Carrusel de CDs (sección 6) y barra del reproductor. |
 | 04 | **Método de trabajo** | `ink` | Título "Cómo *trabajo.*"; 4 pasos numerados 01-04 en `accent` con línea superior `bone/40`. Escritorio: 4 columnas. Móvil: lista vertical. |
 | 05 | **Contacto** | `accent` | Titular "Hagamos *música.*" (propuesta de copy); email grande con botón **Copiar**; móvil con `tel:` en el teléfono; redes. Sin formulario. |
 | — | **Footer** | `ink` | "© 2026 Andrés Pérez" y "Volver arriba ↑". |
 
-**Hero (decisión oct. 2026, inspirado en "Brutalist Billboard"):** el nombre en Oswald llena el ancho; sin serif en el hero (la serif cursiva sigue en los títulos de sección). Sin fila de logos ni tarjetas.
-**Hero, orden en escritorio:** "ANDRÉS (disco) PÉREZ" en una línea → cinta inclinada → abajo cargos + lema a la izquierda y botones "Escuchar trabajos" / "Hablemos" a la derecha.
-**Hero, orden en móvil:** ANDRÉS → disco → PÉREZ → cinta → cargos → lema → botones (apilados y a ancho completo).
+**Hero (decisión oct. 2026, inspirado en "Brutalist Billboard"):** ocupa toda la pantalla; el nombre en Oswald llena el ancho; sin serif en el hero (la serif cursiva sigue en los títulos de sección). Sin disco, sin cargos ni lema, sin fila de logos ni tarjetas. Foto circular en medio (de momento un círculo provisional; la foto se sube luego).
+**Hero, orden en escritorio:** "ANDRÉS (foto) PÉREZ" en una línea, centrado en vertical, con la cinta cruzándolo → botones "Escuchar trabajos" / "Hablemos" centrados abajo.
+**Hero, orden en móvil:** ANDRÉS / PÉREZ en dos líneas con la foto en la unión y la cinta cruzándolas → botones abajo (apilados y a ancho completo).
 
 **Contenido PENDIENTE (en la maqueta aparece entre `[corchetes]`):** lema del hero; foto y bio (ES/EN); títulos y descripción de los 4 pasos (los de la maqueta — Brief, Producción, Mezcla, Máster y entrega — son una propuesta); email; móvil; enlaces de redes; titular de Contacto.
 
@@ -192,7 +192,8 @@ Instalada en `.claude/skills/ui-ux-pro-max` (https://github.com/nextlevelbuilder
 
 ## 11. Pendientes
 
-- [ ] Lema del hero
+- [x] Lema del hero: eliminado del diseño (oct. 2026)
+- [ ] Foto circular del hero
 - [ ] Foto y bio (ES/EN)
 - [ ] Títulos y descripciones de los 4 pasos del método
 - [ ] Email y número de móvil
