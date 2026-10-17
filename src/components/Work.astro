@@ -276,13 +276,31 @@ const circle = "flex items-center justify-center rounded-full";
     autoLabel.textContent = value ? autoToggle.dataset.resumeLabel! : autoToggle.dataset.pauseLabel!;
   }
 
+  // Hover = navegar con el cursor, no hacer scroll de la página. Al hacer scroll las portadas pasan
+  // bajo un cursor quieto y el navegador lanza eventos de ratón; esos no cuentan. Solo cuenta mover
+  // el ratón de verdad (movementX/Y) y no justo después de un scroll de página (150 ms).
+  let lastPageScroll = 0;
+  const isPageScrolling = () => performance.now() - lastPageScroll < 150;
+  addEventListener(
+    "scroll",
+    () => {
+      lastPageScroll = performance.now();
+      hovering = false; // Si haces scroll con el cursor encima, el carrusel sigue moviéndose.
+    },
+    { passive: true },
+  );
+  const isRealMouseMove = (e: PointerEvent) => e.pointerType === "mouse" && (e.movementX || e.movementY) && !isPageScrolling();
+
   // Solo la pista: el embed de Spotify queda fuera (al hacer clic dentro del iframe el foco se quedaría allí).
-  track.addEventListener("pointerenter", (e) => (hovering = e.pointerType === "mouse"));
+  track.addEventListener("pointermove", (e) => {
+    if (isRealMouseMove(e)) hovering = true;
+  });
   track.addEventListener("pointerleave", () => (hovering = false));
   track.addEventListener("focus", () => (focused = track.matches(":focus-visible")));
   track.addEventListener("blur", () => (focused = false));
   track.addEventListener("touchstart", hold, { passive: true });
-  track.addEventListener("wheel", hold, { passive: true });
+  // Solo la rueda horizontal (trackpad) mueve el carrusel; la vertical es scroll de página.
+  track.addEventListener("wheel", (e) => Math.abs(e.deltaX) > Math.abs(e.deltaY) && hold(), { passive: true });
   // El reproductor avisa al empezar a sonar y al pausar o acabar la canción.
   document.addEventListener("player:state", (e) => (songPlaying = (e as CustomEvent<boolean>).detail));
   autoToggle.addEventListener("click", () => setAutoPaused(!autoPaused));
@@ -365,7 +383,7 @@ const circle = "flex items-center justify-center rounded-full";
   let hoverTimer: number | undefined;
   slots.forEach((slot, i) => {
     slot.addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse" || (!e.movementX && !e.movementY)) return;
+      if (!isRealMouseMove(e)) return;
       clearTimeout(hoverTimer);
       // También la activa: el avance continuo puede haberla dejado a medio camino.
       if (Math.abs(track.scrollLeft - centerOf(i)) > 1) hoverTimer = window.setTimeout(() => go(i), 250);
