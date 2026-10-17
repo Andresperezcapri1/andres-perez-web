@@ -14,7 +14,8 @@ const sections = ["about", "work", "method", "contact"] as const;
 -->
 <header data-header class="pointer-events-none sticky top-0 z-40">
   <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-3 md:px-16">
-    <a href={`/${lang}/`} class="pointer-events-auto flex items-center gap-3" aria-label="Andrés Pérez">
+    <!-- #top en la misma página: sube con el scroll suave del html en vez de recargar. -->
+    <a href={`/${lang}/#top`} class="pointer-events-auto flex items-center gap-3" aria-label="Andrés Pérez">
       <span class="pill badge flex size-11 shrink-0 items-center justify-center border-bone/40! font-display text-sm font-semibold tracking-wide" aria-hidden="true">AP</span>
       <span class="brand-name font-display text-xl font-semibold uppercase tracking-wide" aria-hidden="true">Andrés Pérez</span>
     </a>
