@@ -74,8 +74,19 @@ const button =
     height: 34cqw;
     /* Centro entre la base de ANDRÉS (6,8 + 26,7 cqw) y el techo de las mayúsculas de PÉREZ (6,8 + 37,2 cqw). */
     top: calc(0.22 * 31cqw + 31.9cqw);
-    /* Opaco (tapa nombre y cinta): bone al 15 % mezclado sobre ink. */
+    /* Fondo opaco (bone al 15 % sobre ink); la transparencia la da opacity, así también afecta a la foto. */
     background: color-mix(in srgb, var(--color-bone) 15%, var(--color-ink));
+    /* Algo transparente: se intuyen el nombre y la cinta detrás. Al pasar el ratón, opaca. */
+    opacity: 0.7;
+    transition: opacity 0.4s ease;
+  }
+  .photo:hover {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .photo {
+      transition: none;
+    }
   }
   .ribbon {
     top: 50%;
