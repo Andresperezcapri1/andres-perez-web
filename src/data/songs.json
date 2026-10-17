@@ -1,0 +1,233 @@
+[
+  {
+    "id": "inminente-remix",
+    "title": "Inminente - Remix",
+    "year": 2026,
+    "roles": {
+      "es": [
+        "Producción",
+        "Composición",
+        "Ingeniería de sonido"
+      ],
+      "en": [
+        "Production",
+        "Songwriting",
+        "Sound engineering"
+      ]
+    },
+    "collaborators": [],
+    "spotifyUri": "spotify:track:7Cqapl7R9A6QuW0rCaFPXF",
+    "spotifyUrl": "https://open.spotify.com/track/7Cqapl7R9A6QuW0rCaFPXF",
+    "cover": "covers/inminente-remix.jpg"
+  },
+  {
+    "id": "brillan",
+    "title": "BRILLAN",
+    "year": 2026,
+    "roles": {
+      "es": [
+        "Producción",
+        "Composición",
+        "Ingeniería de sonido"
+      ],
+      "en": [
+        "Production",
+        "Songwriting",
+        "Sound engineering"
+      ]
+    },
+    "collaborators": [],
+    "spotifyUri": "spotify:track:6ql764NHcuVMMcryX2p506",
+    "spotifyUrl": "https://open.spotify.com/track/6ql764NHcuVMMcryX2p506",
+    "cover": "covers/brillan.jpg"
+  },
+  {
+    "id": "sin-avisar",
+    "title": "SIN AVISAR",
+    "year": 2026,
+    "roles": {
+      "es": [
+        "Producción",
+        "Composición",
+        "Ingeniería de sonido"
+      ],
+      "en": [
+        "Production",
+        "Songwriting",
+        "Sound engineering"
+      ]
+    },
+    "collaborators": [],
+    "spotifyUri": "spotify:track:6hUtaE0oKQTxq4mNyCIKxh",
+    "spotifyUrl": "https://open.spotify.com/track/6hUtaE0oKQTxq4mNyCIKxh",
+    "cover": "covers/sin-avisar.jpg"
+  },
+  {
+    "id": "piensas-en-nosotros-remix",
+    "title": "PIENSAS EN NOSOTROS? - Remix",
+    "year": 2026,
+    "roles": {
+      "es": [
+        "Producción",
+        "Composición",
+        "Ingeniería de sonido"
+      ],
+      "en": [
+        "Production",
+        "Songwriting",
+        "Sound engineering"
+      ]
+    },
+    "collaborators": [],
+    "spotifyUri": "spotify:track:6mii64HgzGxTURabyHjrr2",
+    "spotifyUrl": "https://open.spotify.com/track/6mii64HgzGxTURabyHjrr2",
+    "cover": "covers/piensas-en-nosotros-remix.jpg"
+  },
+  {
+    "id": "te-vas",
+    "title": "TE VAS",
+    "year": 2026,
+    "roles": {
+      "es": [
+        "Producción",
+        "Composición",
+        "Ingeniería de sonido"
+      ],
+      "en": [
+        "Production",
+        "Songwriting",
+        "Sound engineering"
+      ]
+    },
+    "collaborators": [],
+    "spotifyUri": "spotify:track:3xxjMlE6cfTv4r9mhLD9W8",
+    "spotifyUrl": "https://open.spotify.com/track/3xxjMlE6cfTv4r9mhLD9W8",
+    "cover": "covers/te-vas.jpg"
+  },
+  {
+    "id": "piensas-en-nosotros",
+    "title": "PIENSAS EN NOSOTROS?",
+    "year": 2023,
+    "roles": {
+      "es": [
+        "Producción",
+        "Composición",
+        "Ingeniería de sonido"
+      ],
+      "en": [
+        "Production",
+        "Songwriting",
+        "Sound engineering"
+      ]
+    },
+    "collaborators": [],
+    "spotifyUri": "spotify:track:2VOVz4ZpOrq3pHQYC3LZeF",
+    "spotifyUrl": "https://open.spotify.com/track/2VOVz4ZpOrq3pHQYC3LZeF",
+    "cover": "covers/piensas-en-nosotros.jpg"
+  },
+  {
+    "id": "fuera-de-lugar",
+    "title": "Fuera de lugar",
+    "year": 2026,
+    "roles": {
+      "es": [
+        "Producción",
+        "Composición",
+        "Ingeniería de sonido"
+      ],
+      "en": [
+        "Production",
+        "Songwriting",
+        "Sound engineering"
+      ]
+    },
+    "collaborators": [],
+    "spotifyUri": "spotify:track:35oGa3OA2CAr1EpAnkbrLl",
+    "spotifyUrl": "https://open.spotify.com/track/35oGa3OA2CAr1EpAnkbrLl",
+    "cover": "covers/fuera-de-lugar.jpg"
+  },
+  {
+    "id": "limbo",
+    "title": "Limbo",
+    "year": 2025,
+    "roles": {
+      "es": [
+        "Producción",
+        "Composición",
+        "Ingeniería de sonido"
+      ],
+      "en": [
+        "Production",
+        "Songwriting",
+        "Sound engineering"
+      ]
+    },
+    "collaborators": [],
+    "spotifyUri": "spotify:track:07BVYYs5dJ2XGx1dyaYLal",
+    "spotifyUrl": "https://open.spotify.com/track/07BVYYs5dJ2XGx1dyaYLal",
+    "cover": "covers/limbo.jpg"
+  },
+  {
+    "id": "symmetry",
+    "title": "Symmetry",
+    "year": 2025,
+    "roles": {
+      "es": [
+        "Producción",
+        "Composición",
+        "Ingeniería de sonido"
+      ],
+      "en": [
+        "Production",
+        "Songwriting",
+        "Sound engineering"
+      ]
+    },
+    "collaborators": [],
+    "spotifyUri": "spotify:track:0IsVnOIeJuuqJuzKPKl76X",
+    "spotifyUrl": "https://open.spotify.com/track/0IsVnOIeJuuqJuzKPKl76X",
+    "cover": "covers/symmetry.jpg"
+  },
+  {
+    "id": "it-s-not-that-bad",
+    "title": "It's Not That Bad",
+    "year": 2025,
+    "roles": {
+      "es": [
+        "Producción",
+        "Composición",
+        "Ingeniería de sonido"
+      ],
+      "en": [
+        "Production",
+        "Songwriting",
+        "Sound engineering"
+      ]
+    },
+    "collaborators": [],
+    "spotifyUri": "spotify:track:5E6d8bmIAfXg4Axg5QtaEK",
+    "spotifyUrl": "https://open.spotify.com/track/5E6d8bmIAfXg4Axg5QtaEK",
+    "cover": "covers/it-s-not-that-bad.jpg"
+  },
+  {
+    "id": "california-waiting-session",
+    "title": "California Waiting - Session",
+    "year": 2023,
+    "roles": {
+      "es": [
+        "Producción",
+        "Composición",
+        "Ingeniería de sonido"
+      ],
+      "en": [
+        "Production",
+        "Songwriting",
+        "Sound engineering"
+      ]
+    },
+    "collaborators": [],
+    "spotifyUri": "spotify:track:1HrmZxYJUBdGJJyymPXTZc",
+    "spotifyUrl": "https://open.spotify.com/track/1HrmZxYJUBdGJJyymPXTZc",
+    "cover": "covers/california-waiting-session.jpg"
+  }
+]

@@ -132,7 +132,7 @@ Todas las canciones: productor, compositor e ingeniero de sonido. Título, año 
 - Todos los objetivos táctiles ≥ 44 px.
 
 ### Portadas
-Descargar una vez con un script (API de Spotify, Client Credentials; claves en variables de entorno, nunca en el repositorio), guardarlas en el proyecto y dejar que Astro las optimice. La web no depende de Spotify para mostrarlas. Las portadas de la maqueta son composiciones provisionales, no las reales.
+Se descargan una vez con `npm run songs` (`scripts/fetch-songs.mjs`), que genera `src/data/songs.json` y guarda las portadas (640 px) en `src/assets/covers/` para que Astro las optimice. El script lee la página pública de embed de Spotify, sin claves. **Decisión de octubre de 2026:** no se usa la API oficial porque desde febrero de 2026 exige Premium y no devuelve las canciones de una playlist con Client Credentials. Al volver a ejecutarlo se conservan los `collaborators` ya escritos. La web no depende de Spotify para mostrarlas. Las portadas de la maqueta son composiciones provisionales, no las reales.
 
 ## 7. Reproductor (Spotify embebido)
 
