@@ -200,4 +200,4 @@ Instalada en `.claude/skills/ui-ux-pro-max` (https://github.com/nextlevelbuilder
 - [ ] Titular definitivo de Contacto
 - [ ] Dominio y hosting
 - [ ] ¿Analítica? ¿Aviso de cookies?
-- [ ] ¿Logo? (si no, el nombre en Oswald)
+- [x] Logo: monograma "AP" en círculo (Oswald) + nombre; al hacer scroll queda solo el monograma (decidido oct. 2026)
