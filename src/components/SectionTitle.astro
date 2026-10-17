@@ -1,10 +1,13 @@
 ---
 // Etiqueta "02 — Sobre mí" + título con una palabra en serif cursiva.
 // tone="light" (fondo bone): la palabra va en ink, no en accent, por contraste.
+// Etiqueta y título aparecen juntos al hacer scroll (data-reveal en el contenedor: así no pisa el opacity-80 de la etiqueta).
 const { num, label, title, word, tone = "dark" } = Astro.props;
 ---
 
-<p class="reveal text-xs uppercase tracking-[.2em] opacity-80 md:text-[15px] md:tracking-[.22em]">{num} — {label}</p>
-<h2 class="reveal mt-4 font-display text-5xl font-semibold uppercase leading-none md:text-[72px]">
-  {title}{" "}<span class:list={["font-serif text-[56px] normal-case italic md:text-[84px]", tone === "dark" && "text-accent"]}>{word}</span>
-</h2>
+<div data-reveal>
+  <p class="text-xs uppercase tracking-[.2em] opacity-80 md:text-[15px] md:tracking-[.22em]">{num} — {label}</p>
+  <h2 class="mt-4 font-display text-5xl font-semibold uppercase leading-none md:text-[72px]">
+    {title}{" "}<span class:list={["font-serif text-[56px] normal-case italic md:text-[84px]", tone === "dark" && "text-accent"]}>{word}</span>
+  </h2>
+</div>

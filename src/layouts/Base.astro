@@ -14,6 +14,8 @@ const t = ui[lang];
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{t.meta.title}</title>
     <meta name="description" content={t.meta.description} />
+    <!-- Marca que hay JS antes de pintar: solo entonces se ocultan los elementos [data-reveal] (ver global.css). -->
+    <script is:inline>document.documentElement.classList.add("js");</script>
   </head>
   <body>
     <span id="top"></span>
@@ -28,5 +30,21 @@ const t = ui[lang];
       <slot />
     </main>
     <Footer lang={lang} />
+
+    <script>
+      // Aparición al hacer scroll: cuando un [data-reveal] asoma (10 % por encima del borde inferior),
+      // se le pone data-in y el CSS hace la transición. Una sola vez por elemento.
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.setAttribute("data-in", "");
+            observer.unobserve(entry.target);
+          }
+        },
+        { rootMargin: "0px 0px -10% 0px" },
+      );
+      document.querySelectorAll("[data-reveal]").forEach((el) => observer.observe(el));
+    </script>
   </body>
 </html>

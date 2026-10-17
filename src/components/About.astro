@@ -15,11 +15,11 @@ const t = ui[lang];
     </div>
 
     <!-- shortcut: hueco provisional hasta tener la foto; entonces <Image> de astro:assets con alt. -->
-    <div class="reveal flex aspect-[420/520] w-full max-w-[420px] items-center justify-center border border-bone/40 text-bone/80 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+    <div data-reveal style="--i:0" class="flex aspect-[420/520] w-full max-w-[420px] items-center justify-center border border-bone/40 text-bone/80 lg:col-start-1 lg:row-span-2 lg:row-start-1">
       {t.about.photo}
     </div>
 
-    <div class="reveal lg:col-start-2 lg:row-start-2">
+    <div data-reveal style="--i:2" class="lg:col-start-2 lg:row-start-2">
       <div class="max-w-xl space-y-4 text-base text-bone/80 md:text-[19px] md:leading-relaxed">
         {t.about.bio.map((p) => <p>{p}</p>)}
       </div>
