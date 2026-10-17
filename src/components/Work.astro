@@ -202,14 +202,16 @@ const circle = "flex items-center justify-center rounded-full";
     track.scrollTo({ left: centerOf(target), behavior: reducedMotion.matches ? "auto" : "smooth" });
   }
 
-  // Movimiento continuo: la pista avanza sola (una canción cada 4 s) con requestAnimationFrame.
-  // Se para con el cursor encima de la pista, con foco de teclado en ella, con el botón de pausa
-  // o si el usuario pidió reducir movimiento. Tras tocarla, deslizarla o usar las flechas, espera 3 s y sigue.
+  // Movimiento continuo: la pista avanza sola (una canción cada 6 s) con requestAnimationFrame.
+  // Se para con el cursor encima de la pista, con foco de teclado en ella, mientras suena una canción,
+  // con el botón de pausa o si el usuario pidió reducir movimiento. Tras tocarla, deslizarla o usar
+  // las flechas, espera 3 s y sigue.
   const autoToggle = root.querySelector<HTMLButtonElement>("[data-auto-toggle]")!;
   const autoLabel = autoToggle.querySelector<HTMLElement>("[data-auto-label]")!;
-  const SECONDS_PER_SONG = 4;
+  const SECONDS_PER_SONG = 6;
   let hovering = false;
   let focused = false;
+  let songPlaying = false;
   let autoPaused = reducedMotion.matches;
   let holdUntil = 0;
   let running = false;
@@ -223,7 +225,7 @@ const circle = "flex items-center justify-center rounded-full";
   }
 
   function loop(now: number) {
-    const shouldRun = !hovering && !focused && !autoPaused && now > holdUntil;
+    const shouldRun = !hovering && !focused && !songPlaying && !autoPaused && now > holdUntil;
     if (shouldRun && !running) {
       // Al arrancar: sin snap (frenaría el avance) y partiendo de donde esté la pista.
       track.style.scrollSnapType = "none";
@@ -256,6 +258,8 @@ const circle = "flex items-center justify-center rounded-full";
   track.addEventListener("pointerdown", hold);
   track.addEventListener("touchstart", hold, { passive: true });
   track.addEventListener("wheel", hold, { passive: true });
+  // El reproductor avisa al empezar a sonar y al pausar o acabar la canción.
+  document.addEventListener("player:state", (e) => (songPlaying = (e as CustomEvent<boolean>).detail));
   autoToggle.addEventListener("click", () => setAutoPaused(!autoPaused));
   setAutoPaused(autoPaused);
 
