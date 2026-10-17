@@ -37,7 +37,9 @@
     "prev": "Previous song",
     "next": "Next song",
     "play": "Play",
-    "spotify": "Open in Spotify"
+    "spotify": "Open in Spotify",
+    "pauseAuto": "Pause carousel",
+    "resumeAuto": "Resume carousel"
   },
   "player": {
     "label": "Player",

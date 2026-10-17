@@ -37,7 +37,9 @@
     "prev": "Canción anterior",
     "next": "Canción siguiente",
     "play": "Reproducir",
-    "spotify": "Abrir en Spotify"
+    "spotify": "Abrir en Spotify",
+    "pauseAuto": "Pausar carrusel",
+    "resumeAuto": "Reanudar carrusel"
   },
   "player": {
     "label": "Reproductor",

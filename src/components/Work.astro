@@ -104,6 +104,19 @@ const circle = "flex items-center justify-center rounded-full";
         {t.work.spotify}
       </a>
 
+      <!-- Pausa explícita del avance automático (necesaria para teclado y móvil, donde no hay hover). -->
+      <button
+        type="button"
+        data-auto-toggle
+        data-pause-label={t.work.pauseAuto}
+        data-resume-label={t.work.resumeAuto}
+        class="group inline-flex min-h-11 items-center gap-2 text-sm text-ink/80 hover:text-ink"
+      >
+        <svg class="size-3 group-data-paused:hidden" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2h3v12H4zM9 2h3v12H9z" /></svg>
+        <svg class="hidden size-3 group-data-paused:block" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13L14 8z" /></svg>
+        <span data-auto-label>{t.work.pauseAuto}</span>
+      </button>
+
       <Player lang={lang} />
     </div>
   </div>
@@ -183,7 +196,47 @@ const circle = "flex items-center justify-center rounded-full";
   function go(i: number) {
     const target = Math.max(0, Math.min(slots.length - 1, i));
     track.scrollTo({ left: centerOf(target), behavior: reducedMotion.matches ? "auto" : "smooth" });
+    schedule();
   }
+
+  // Avance automático cada 4 s. Se para con el cursor encima, con el foco dentro, con el botón de pausa
+  // o si el usuario pidió reducir movimiento. Cualquier movimiento manual reinicia la cuenta.
+  const autoToggle = root.querySelector<HTMLButtonElement>("[data-auto-toggle]")!;
+  const autoLabel = autoToggle.querySelector<HTMLElement>("[data-auto-label]")!;
+  let hovering = false;
+  let focused = false;
+  let autoPaused = reducedMotion.matches;
+  let autoTimer: number | undefined;
+
+  function schedule() {
+    clearTimeout(autoTimer);
+    autoTimer = window.setTimeout(() => {
+      if (!hovering && !focused && !autoPaused) go(active + 1);
+      else schedule();
+    }, 4000);
+  }
+
+  function setAutoPaused(value: boolean) {
+    autoPaused = value;
+    autoToggle.toggleAttribute("data-paused", value);
+    autoLabel.textContent = value ? autoToggle.dataset.resumeLabel! : autoToggle.dataset.pauseLabel!;
+    schedule();
+  }
+
+  root.addEventListener("pointerenter", (e) => (hovering = e.pointerType === "mouse"));
+  root.addEventListener("pointerleave", () => {
+    hovering = false;
+    schedule();
+  });
+  // Solo foco de teclado (:focus-visible); un clic con el ratón no debe parar el avance.
+  root.addEventListener("focusin", (e) => {
+    const target = e.target as Element;
+    focused = target !== autoToggle && target.matches(":focus-visible");
+  });
+  root.addEventListener("focusout", () => (focused = false));
+  track.addEventListener("pointerdown", schedule);
+  autoToggle.addEventListener("click", () => setAutoPaused(!autoPaused));
+  setAutoPaused(autoPaused);
 
   function setActive(i: number) {
     active = i;
