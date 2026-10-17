@@ -50,7 +50,7 @@ Landing de portfolio para **vender servicios musicales** (producción, composici
 
 ### Tipografías
 
-- **Títulos:** Oswald semibold 600, mayúsculas.
+- **Títulos:** Oswald semibold 600. Los títulos de sección (h2) van en tipo frase, no en mayúsculas (decisión oct. 2026); el hero, la navegación, los botones y las etiquetas siguen en mayúsculas.
 - **Contraste dentro de títulos:** Instrument Serif *italic*, minúsculas (una palabra clave por título; en oscuro, naranja; en claro, `ink`).
 - **Cuerpo:** Raleway regular 400.
 
