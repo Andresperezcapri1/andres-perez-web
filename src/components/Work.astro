@@ -57,11 +57,13 @@ const circle = "flex items-center justify-center rounded-full";
                   <button
                     type="button"
                     data-play={song.spotifyUri}
+                    data-title={song.title}
                     aria-label={`${t.work.play} ${song.title}`}
                     tabindex={clone ? -1 : undefined}
-                    class:list={[circle, "size-11 bg-ink"]}
+                    class:list={[circle, "group size-11 bg-ink text-accent"]}
                   >
-                    <svg class="size-4 translate-x-px text-accent" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13L14 8z" /></svg>
+                    <svg class="size-4 translate-x-px group-data-playing:hidden" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13L14 8z" /></svg>
+                    <svg class="hidden size-4 group-data-playing:block" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2h3v12H4zM9 2h3v12H9z" /></svg>
                   </button>
                 </div>
               </div>
@@ -89,11 +91,12 @@ const circle = "flex items-center justify-center rounded-full";
           type="button"
           data-play={first.spotifyUri}
           data-main-play
-          data-label={t.work.play}
+          data-title={first.title}
           aria-label={`${t.work.play} ${first.title}`}
-          class:list={[circle, "size-16 bg-ink"]}
+          class:list={[circle, "group size-16 bg-ink text-accent"]}
         >
-          <svg class="size-6 translate-x-0.5 text-accent" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13L14 8z" /></svg>
+          <svg class="size-6 translate-x-0.5 group-data-playing:hidden" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13L14 8z" /></svg>
+          <svg class="hidden size-6 group-data-playing:block" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2h3v12H4zM9 2h3v12H9z" /></svg>
         </button>
         <button type="button" data-next aria-label={t.work.next} class:list={[circle, "size-12 border border-ink disabled:opacity-30"]}>
           <span aria-hidden="true">→</span>
@@ -245,7 +248,9 @@ const circle = "flex items-center justify-center rounded-full";
     meta.textContent = song.meta!;
     link.href = song.url!;
     play.dataset.play = song.uri;
-    play.setAttribute("aria-label", `${play.dataset.label} ${song.title}`);
+    play.dataset.title = song.title;
+    // El reproductor actualiza icono y etiqueta (play/pausa) del botón principal.
+    document.dispatchEvent(new Event("player:sync"));
     dots.forEach((dot, j) => dot.toggleAttribute("data-active", j === i % n));
   }
 

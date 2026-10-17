@@ -51,6 +51,7 @@
     "prev": "Canción anterior",
     "next": "Canción siguiente",
     "play": "Reproducir",
+    "pause": "Pausar",
     "spotify": "Abrir en Spotify",
     "pauseAuto": "Pausar carrusel",
     "resumeAuto": "Reanudar carrusel"
