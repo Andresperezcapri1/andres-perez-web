@@ -73,10 +73,8 @@ const button =
     width: 0.6em;
     height: 0.6em;
     top: calc(0.22em + 0.455em);
-    /* Fondo opaco (bone al 15 % sobre ink); la transparencia la da opacity, así también afecta a la foto. */
+    /* Fondo mientras carga la foto: bone al 15 % sobre ink. */
     background: color-mix(in srgb, var(--color-bone) 15%, var(--color-ink));
-    /* Algo transparente: se intuyen el nombre y la cinta detrás. */
-    opacity: 0.7;
   }
   /* La cinta cruza la mitad baja de las letras. */
   .ribbon {
