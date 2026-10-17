@@ -155,6 +155,34 @@ const sections = ["about", "work", "method", "contact"] as const;
   const menu = document.getElementById("menu")!;
   const indicator = menu.querySelector<HTMLElement>("[data-indicator]")!;
 
+  // Cambio de idioma sin perder el sitio: al pulsar ES/EN se guarda en qué sección estás y cuánto has
+  // bajado dentro de ella; la otra versión (misma estructura, textos de distinta longitud) vuelve ahí
+  // cuando termina de cargar (antes la altura aún no es la definitiva). sessionStorage puede fallar: try/catch.
+  const SCROLL_KEY = "lang-switch-scroll";
+  const pageSections = () => [...document.querySelectorAll<HTMLElement>("main > section")];
+  document.querySelectorAll<HTMLAnchorElement>("a[hreflang]").forEach((link) =>
+    link.addEventListener("click", () => {
+      const all = pageSections();
+      const index = Math.max(0, all.findLastIndex((s) => s.offsetTop <= scrollY + 1));
+      try {
+        sessionStorage.setItem(SCROLL_KEY, JSON.stringify({ index, offset: scrollY - all[index].offsetTop }));
+      } catch {}
+    }),
+  );
+  try {
+    const saved = sessionStorage.getItem(SCROLL_KEY);
+    if (saved !== null) {
+      sessionStorage.removeItem(SCROLL_KEY);
+      const { index, offset } = JSON.parse(saved);
+      const restore = () => {
+        const section = pageSections()[index];
+        // "instant" ignora el scroll-behavior: smooth del html, para no animar el salto.
+        if (section) scrollTo({ top: section.offsetTop + offset, behavior: "instant" });      };
+      if (document.readyState === "complete") restore();
+      else addEventListener("load", restore, { once: true });
+    }
+  } catch {}
+
   // Estado "scrolled" en cuanto se baja un poco.
   const onScroll = () => header.toggleAttribute("data-scrolled", scrollY > 24);
   addEventListener("scroll", onScroll, { passive: true });
