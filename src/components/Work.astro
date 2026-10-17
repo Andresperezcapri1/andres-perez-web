@@ -161,13 +161,13 @@ const circle = "flex items-center justify-center rounded-full";
     transition: transform 0.3s ease-out;
   }
   @media (hover: hover) and (min-width: 1024px) {
-    .slot:hover .lift {
+    .cd:hover .lift {
       transform: translateY(-12px) rotate(-2deg);
     }
-    .slot:hover .hover-info {
+    .cd:hover .hover-info {
       display: flex;
     }
-    .slot:hover :global(.jewel-shine) {
+    .cd:hover :global(.jewel-shine) {
       background-position: 100% 100%;
     }
   }
@@ -292,8 +292,13 @@ const circle = "flex items-center justify-center rounded-full";
   const isRealMouseMove = (e: PointerEvent) => e.pointerType === "mouse" && (e.movementX || e.movementY) && !isPageScrolling();
 
   // Solo la pista: el embed de Spotify queda fuera (al hacer clic dentro del iframe el foco se quedaría allí).
+  // Portada visible bajo el cursor (o null): los huecos de la pista y las cajas casi transparentes de los extremos no cuentan.
+  const coverAt = (e: Event) => {
+    const cd = (e.target as Element).closest<HTMLElement>(".cd");
+    return cd && parseFloat(getComputedStyle(cd).opacity) > 0.1 ? cd : null;
+  };
   track.addEventListener("pointermove", (e) => {
-    if (isRealMouseMove(e)) hovering = true;
+    if (isRealMouseMove(e)) hovering = coverAt(e) !== null;
   });
   track.addEventListener("pointerleave", () => (hovering = false));
   track.addEventListener("focus", () => (focused = track.matches(":focus-visible")));
@@ -366,7 +371,7 @@ const circle = "flex items-center justify-center rounded-full";
     go(active + (e.key === "ArrowRight" ? 1 : -1));
   });
   // Tocar o pulsar una caja que no es la central la centra.
-  slots.forEach((slot, i) => slot.addEventListener("click", () => go(i)));
+  slots.forEach((slot, i) => slot.addEventListener("click", (e) => coverAt(e) && go(i)));
 
   // Al dar play, la canción se desliza al centro igual que con el ratón (el avance continuo
   // puede haberla dejado a medio camino). Botón de una caja: esa caja; botón principal: la activa.
@@ -385,6 +390,7 @@ const circle = "flex items-center justify-center rounded-full";
     slot.addEventListener("pointermove", (e) => {
       if (!isRealMouseMove(e)) return;
       clearTimeout(hoverTimer);
+      if (!coverAt(e)) return;
       // También la activa: el avance continuo puede haberla dejado a medio camino.
       if (Math.abs(track.scrollLeft - centerOf(i)) > 1) hoverTimer = window.setTimeout(() => go(i), 250);
     });
