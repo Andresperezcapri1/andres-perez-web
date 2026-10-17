@@ -193,7 +193,7 @@ Instalada en `.claude/skills/ui-ux-pro-max` (https://github.com/nextlevelbuilder
 ## 11. Pendientes
 
 - [x] Lema del hero: eliminado del diseño (oct. 2026)
-- [x] Foto circular del hero (src/assets/hero/andres.jpg, recorte cuadrado 620 px)
+- [x] Foto circular del hero (src/assets/hero/andres.jpg: versión en blanco y negro con contorno naranja, recorte cuadrado 680 px)
 - [ ] Foto y bio (ES/EN)
 - [ ] Títulos y descripciones de los 4 pasos del método
 - [ ] Email y número de móvil
