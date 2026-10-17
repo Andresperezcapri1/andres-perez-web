@@ -6,7 +6,7 @@ const t = ui[lang];
 const sections = ["about", "work", "method", "contact"] as const;
 ---
 
-<header id="top" class="relative z-40 bg-ink">
+<header id="top" class="sticky top-0 z-40 bg-ink">
   <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-3 md:px-16">
     <a href={`/${lang}/`} class="font-display text-xl font-semibold uppercase tracking-wide">
       Andrés Pérez
@@ -21,7 +21,11 @@ const sections = ["about", "work", "method", "contact"] as const;
         {
           sections.map((id) => (
             <li>
-              <a href={`#${id}`} class="flex min-h-11 items-center text-2xl hover:text-accent md:text-sm">
+              <a
+                href={`#${id}`}
+                data-section-link={id}
+                class="relative flex min-h-11 items-center text-2xl transition-colors hover:text-accent aria-[current]:text-accent md:text-sm md:after:absolute md:after:inset-x-0 md:after:bottom-2 md:after:h-0.5 md:after:scale-x-0 md:after:bg-accent md:after:transition-transform md:aria-[current]:after:scale-x-100"
+              >
                 {t.nav[id]}
               </a>
             </li>
@@ -92,4 +96,22 @@ const sections = ["about", "work", "method", "contact"] as const;
       button.focus();
     }
   });
+
+  // Resalta en el menú la sección que ocupa la franja central de la pantalla (40 %–45 % desde arriba).
+  // En el hero no hay ninguna marcada.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-section-link]")];
+  const sections = links.map((a) => document.getElementById(a.dataset.sectionLink!)!).filter(Boolean);
+  const visible = new Set<string>();
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => (e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id)));
+      const current = sections.find((s) => visible.has(s.id))?.id;
+      links.forEach((a) =>
+        a.dataset.sectionLink === current ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"),
+      );
+    },
+    { rootMargin: "-40% 0px -55% 0px" },
+  );
+  sections.forEach((s) => observer.observe(s));
 </script>

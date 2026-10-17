@@ -54,6 +54,11 @@
     @apply bg-ink text-bone font-body;
   }
 
+  /* Header fijo (~68 px): los saltos a #sección y el foco con Tab no quedan tapados por él. */
+  html {
+    scroll-padding-top: 80px;
+  }
+
   /* currentColor contrasta con cualquiera de los tres fondos */
   :focus-visible {
     outline: 2px solid currentColor;
