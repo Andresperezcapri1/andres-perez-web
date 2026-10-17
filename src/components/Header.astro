@@ -1,0 +1,95 @@
+---
+import { ui, langs, type Lang } from "../i18n";
+
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const sections = ["about", "work", "method", "contact"] as const;
+---
+
+<header id="top" class="relative z-40 bg-ink">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-3 md:px-16">
+    <a href={`/${lang}/`} class="font-display text-xl font-semibold uppercase tracking-wide">
+      Andrés Pérez
+    </a>
+
+    <nav
+      id="menu"
+      aria-label={t.nav.label}
+      class="absolute inset-x-0 top-full hidden border-b border-bone/40 bg-ink px-6 pb-6 md:static md:ml-auto md:block md:border-0 md:p-0"
+    >
+      <ul class="flex flex-col font-display font-semibold uppercase tracking-[.08em] md:flex-row md:gap-8">
+        {
+          sections.map((id) => (
+            <li>
+              <a href={`#${id}`} class="flex min-h-11 items-center text-2xl hover:text-accent md:text-sm">
+                {t.nav[id]}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <ul aria-label={t.langLabel} class="flex font-display text-sm font-semibold uppercase tracking-[.12em]">
+        {
+          langs.map((l) => (
+            <li>
+              <a
+                href={`/${l}/`}
+                lang={l}
+                hreflang={l}
+                aria-label={ui[l].langName}
+                aria-current={l === lang ? "page" : undefined}
+                class="flex size-11 items-center justify-center text-bone/80 hover:text-bone aria-[current]:text-accent"
+              >
+                {l}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <button
+        type="button"
+        data-menu-button
+        data-open={t.menu.open}
+        data-close={t.menu.close}
+        aria-controls="menu"
+        aria-expanded="false"
+        aria-label={t.menu.open}
+        class="group flex size-11 items-center justify-center rounded-full border border-bone/40 md:hidden"
+      >
+        <svg class="size-5 group-aria-expanded:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg class="hidden size-5 group-aria-expanded:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>("[data-menu-button]")!;
+  const menu = document.getElementById("menu")!;
+
+  function setOpen(open: boolean) {
+    button.setAttribute("aria-expanded", String(open));
+    button.setAttribute("aria-label", open ? button.dataset.close! : button.dataset.open!);
+    menu.classList.toggle("hidden", !open);
+  }
+
+  button.addEventListener("click", () => setOpen(button.getAttribute("aria-expanded") !== "true"));
+  // Al elegir una sección, cerrar el menú.
+  menu.addEventListener("click", (e) => {
+    if ((e.target as Element).closest("a")) setOpen(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+      setOpen(false);
+      button.focus();
+    }
+  });
+</script>

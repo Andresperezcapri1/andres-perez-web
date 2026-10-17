@@ -1,0 +1,18 @@
+{
+  "langName": "Español",
+  "meta": {
+    "title": "Andrés Pérez — Productor musical",
+    "description": "Productor, compositor e ingeniero de sonido."
+  },
+  "skip": "Saltar al contenido",
+  "nav": {
+    "label": "Principal",
+    "about": "Sobre mí",
+    "work": "Trabajos",
+    "method": "Método",
+    "contact": "Contacto"
+  },
+  "menu": { "open": "Abrir menú", "close": "Cerrar menú" },
+  "langLabel": "Idioma",
+  "footer": { "top": "Volver arriba" }
+}

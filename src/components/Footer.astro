@@ -1,0 +1,15 @@
+---
+import { ui, type Lang } from "../i18n";
+
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+---
+
+<footer class="bg-ink">
+  <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 border-t border-bone/40 px-6 py-6 text-sm text-bone/80 md:px-16">
+    <p>© {new Date().getFullYear()} Andrés Pérez</p>
+    <a href="#top" class="flex min-h-11 items-center hover:text-bone">
+      {t.footer.top} <span aria-hidden="true">&nbsp;↑</span>
+    </a>
+  </div>
+</footer>

@@ -1,0 +1,18 @@
+{
+  "langName": "English",
+  "meta": {
+    "title": "Andrés Pérez — Music producer",
+    "description": "Producer, songwriter and sound engineer."
+  },
+  "skip": "Skip to content",
+  "nav": {
+    "label": "Main",
+    "about": "About",
+    "work": "Work",
+    "method": "Method",
+    "contact": "Contact"
+  },
+  "menu": { "open": "Open menu", "close": "Close menu" },
+  "langLabel": "Language",
+  "footer": { "top": "Back to top" }
+}
