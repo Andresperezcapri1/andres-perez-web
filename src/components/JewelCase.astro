@@ -29,5 +29,14 @@ const { cover, alt } = Astro.props as { cover: ImageMetadata; alt: string };
       transparent 45%,
       color-mix(in srgb, var(--color-bone) 14%, transparent) 100%
     );
+    /* El degradado ocupa el doble de la caja: moverlo hace que el brillo la recorra (ver Work.astro). */
+    background-size: 200% 200%;
+    background-position: 0 0;
+    transition: background-position 0.8s ease-out;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .jewel-shine {
+      transition: none;
+    }
   }
 </style>

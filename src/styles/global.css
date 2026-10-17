@@ -17,6 +17,36 @@
       transform: translateX(-50%);
     }
   }
+
+  --animate-spin-slow: spin-slow 24s linear infinite;
+  @keyframes spin-slow {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+/* Animaciones solo si el usuario no ha pedido reducir movimiento. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Aparición al entrar en pantalla, sin JS. Navegadores sin animation-timeline lo muestran tal cual. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
 }
 
 @layer base {

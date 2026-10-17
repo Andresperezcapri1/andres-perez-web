@@ -10,11 +10,11 @@ const tel = contact.phone.replace(/[^\d+]/g, "");
 <section id="contact" class="bg-accent text-ink">
   <div class="mx-auto max-w-7xl px-6 py-20 md:px-16 md:py-32">
     <p class="text-xs uppercase tracking-[.2em] opacity-80 md:text-[15px] md:tracking-[.22em]">05 — {t.contact.label}</p>
-    <h2 class="mt-4 font-display text-[72px] font-semibold uppercase leading-[.9] md:text-[130px]">
+    <h2 class="reveal mt-4 font-display text-[72px] font-semibold uppercase leading-[.9] md:text-[130px]">
       {t.contact.title}{" "}<span class="font-serif text-[84px] normal-case italic md:text-[150px]">{t.contact.word}</span>
     </h2>
 
-    <div class="mt-12 flex flex-wrap items-center gap-x-6 gap-y-4">
+    <div class="reveal mt-12 flex flex-wrap items-center gap-x-6 gap-y-4">
       <a href={`mailto:${contact.email}`} class="font-display text-3xl font-semibold [overflow-wrap:anywhere] md:text-5xl">
         {contact.email}
       </a>
@@ -30,7 +30,7 @@ const tel = contact.phone.replace(/[^\d+]/g, "");
       <span data-copy-status role="status" class="text-base"></span>
     </div>
 
-    <dl class="mt-12 grid gap-8 sm:grid-cols-2 md:mt-16">
+    <dl class="reveal mt-12 grid gap-8 sm:grid-cols-2 md:mt-16">
       <div>
         <dt class="text-xs uppercase tracking-[.2em] opacity-80">{t.contact.phone}</dt>
         <dd class="mt-2">

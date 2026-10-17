@@ -22,7 +22,7 @@ const button =
     <p class="mt-6 max-w-xl text-base text-bone/80 lg:text-[19px]">{t.hero.tagline}</p>
   </div>
 
-  <Disc class="mx-auto size-60 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:size-[340px] xl:size-[440px]" />
+  <Disc class="mx-auto size-60 motion-safe:animate-spin-slow lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:size-[340px] xl:size-[440px]" />
 
   <div class="flex flex-col gap-3 sm:flex-row lg:col-start-1 lg:row-start-2 lg:self-start">
     <a href="#work" class:list={[button, "border-accent bg-accent text-ink"]}>{t.hero.listen}</a>
