@@ -125,7 +125,8 @@ Todas las canciones: productor, compositor e ingeniero de sonido. Título, año 
 ### Diseño V3 (oct. 2026, estilo parape-web; sustituye al carrusel de CDs)
 - **Escenario** (izquierda en escritorio, 5/12): portada grande de la canción seleccionada, botón reproducir (64 px, `ink` con triángulo `accent`) y barra de progreso `accent` sobre la portada; debajo, número, año y roles, "Abrir en Spotify" y título (Oswald 38 px).
 - **Lista** (derecha, 7/12): filas numeradas 01-11 con título y créditos; la activa con fondo `accent`. Hace scroll dentro de una caja tan alta como el escenario (unas cinco filas en móvil). Tocar una fila la selecciona y la reproduce.
-- **Móvil:** escenario arriba y lista debajo. Sin avance automático ni panel de aeropuerto.
+- **Móvil:** escenario arriba y lista debajo. Sin avance automático.
+- **Al cambiar de canción:** la portada entra con fundido y leve zoom; el título, con el panel de aeropuerto (split-flap, ~1,2 s).
 - Todos los objetivos táctiles ≥ 44 px.
 
 ### Portadas

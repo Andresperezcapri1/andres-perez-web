@@ -73,8 +73,10 @@ const playIcon = "M3 1.5v13L14 8z";
             {t.work.spotify}
           </a>
         </div>
-        <h3 data-stage-title aria-live="polite" class="font-display text-3xl font-semibold uppercase leading-tight lg:text-[38px]">
-          {first.title}
+        <h3 class="font-display text-3xl font-semibold uppercase leading-tight lg:text-[38px]">
+          <!-- Texto real para lectores de pantalla; el panel de aeropuerto es solo visual. -->
+          <span data-stage-title aria-live="polite" class="sr-only">{first.title}</span>
+          <span data-flap aria-hidden="true">{first.title}</span>
         </h3>
       </div>
 
@@ -122,6 +124,20 @@ const playIcon = "M3 1.5v13L14 8z";
   .track-list {
     scrollbar-width: thin;
     scrollbar-color: color-mix(in srgb, var(--color-ink) 40%, transparent) transparent;
+  }
+  /* Celdas del panel de aeropuerto (creadas por JS: :global). */
+  :global(.flap-word) {
+    white-space: nowrap;
+  }
+  :global(.flap-cell) {
+    display: inline-grid;
+  }
+  :global(.flap-cell > span) {
+    grid-area: 1 / 1;
+    text-align: center;
+  }
+  :global(.flap-sizer) {
+    visibility: hidden;
   }
 </style>
 
@@ -196,17 +212,71 @@ const playIcon = "M3 1.5v13L14 8z";
     sync();
   }
 
+  // Panel de aeropuerto ("split-flap"): cada letra gira mostrando caracteres al azar hasta la definitiva,
+  // en cascada de izquierda a derecha. Interrumpible: un cambio nuevo cancela el anterior.
+  // Ritmo: 50 ms entre letras (máx. 700 ms), un giro cada 90 ms; un título largo tarda ~1,2 s.
+  // Cada celda tiene dos capas: la letra final invisible (fija el ancho) y la cara que gira encima.
+  const flapEl = root.querySelector<HTMLElement>("[data-flap]")!;
+  const FLAP_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  const randomChar = () => FLAP_CHARS[Math.floor(Math.random() * FLAP_CHARS.length)];
+  let flapTimers: number[] = [];
+
+  function flap(text: string) {
+    flapTimers.forEach(clearTimeout);
+    flapTimers = [];
+    let index = 0;
+    // Por palabras (nowrap) separadas por espacios reales, para que el título pueda partirse en líneas.
+    const words = text.split(" ").map((word) => {
+      const wordEl = document.createElement("span");
+      wordEl.className = "flap-word";
+      for (const ch of word) {
+        const cell = document.createElement("span");
+        cell.className = "flap-cell";
+        const sizer = document.createElement("span");
+        sizer.className = "flap-sizer";
+        sizer.textContent = ch;
+        const face = document.createElement("span");
+        face.textContent = ch;
+        cell.append(sizer, face);
+        wordEl.append(cell);
+
+        // Solo giran letras y números; la puntuación aparece tal cual.
+        if (!reducedMotion.matches && /[\p{L}\p{N}]/u.test(ch)) {
+          face.textContent = randomChar();
+          const flips = 3 + Math.floor(Math.random() * 3);
+          const start = Math.min(index * 50, 700);
+          for (let f = 0; f <= flips; f++) {
+            flapTimers.push(
+              window.setTimeout(() => {
+                face.textContent = f === flips ? ch : randomChar();
+                face.animate([{ transform: "perspective(400px) rotateX(-80deg)" }, { transform: "none" }], {
+                  duration: 100,
+                  easing: "ease-out",
+                });
+              }, start + f * 90),
+            );
+          }
+        }
+        index++;
+      }
+      return wordEl;
+    });
+    flapEl.replaceChildren(...words.flatMap((w, i) => (i ? [document.createTextNode(" "), w] : [w])));
+  }
+
   function select(index: number) {
     selected = index;
     const row = rows[index];
     rows.forEach((r) => (r === row ? r.setAttribute("aria-current", "true") : r.removeAttribute("aria-current")));
     covers.forEach((c) => c.classList.toggle("hidden", Number(c.dataset.cover) !== index));
     title.textContent = row.dataset.title!;
-    // Cambio de canción: la portada nueva aparece con un leve zoom hacia atrás y el título sube desde abajo.
+    flap(row.dataset.title!);
+    // Cambio de canción: la portada nueva aparece con un leve zoom hacia atrás.
     if (!reducedMotion.matches) {
-      const ease = "cubic-bezier(.2,.7,.2,1)";
-      covers[index].animate([{ opacity: 0, transform: "scale(1.06)" }, { opacity: 1, transform: "none" }], { duration: 450, easing: ease });
-      title.animate([{ opacity: 0, transform: "translateY(.5em)" }, { opacity: 1, transform: "none" }], { duration: 350, easing: ease });
+      covers[index].animate([{ opacity: 0, transform: "scale(1.06)" }, { opacity: 1, transform: "none" }], {
+        duration: 450,
+        easing: "cubic-bezier(.2,.7,.2,1)",
+      });
     }
     meta.textContent = row.dataset.meta!;
     link.href = row.dataset.url!;
