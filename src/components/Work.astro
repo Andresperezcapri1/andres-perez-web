@@ -154,6 +154,7 @@ const playIcon = "M3 1.5v13L14 8z";
   const rows = [...root.querySelectorAll<HTMLButtonElement>("[data-row]")];
   const covers = [...stage.querySelectorAll<HTMLElement>("[data-cover]")];
   const { playWord, pauseWord, loadingWord } = root.dataset;
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const PLAY = "M3 1.5v13L14 8z";
   const PAUSE = "M4 2h3v12H4zM9 2h3v12H9z";
 
@@ -201,6 +202,12 @@ const playIcon = "M3 1.5v13L14 8z";
     rows.forEach((r) => (r === row ? r.setAttribute("aria-current", "true") : r.removeAttribute("aria-current")));
     covers.forEach((c) => c.classList.toggle("hidden", Number(c.dataset.cover) !== index));
     title.textContent = row.dataset.title!;
+    // Cambio de canción: la portada nueva aparece con un leve zoom hacia atrás y el título sube desde abajo.
+    if (!reducedMotion.matches) {
+      const ease = "cubic-bezier(.2,.7,.2,1)";
+      covers[index].animate([{ opacity: 0, transform: "scale(1.06)" }, { opacity: 1, transform: "none" }], { duration: 450, easing: ease });
+      title.animate([{ opacity: 0, transform: "translateY(.5em)" }, { opacity: 1, transform: "none" }], { duration: 350, easing: ease });
+    }
     meta.textContent = row.dataset.meta!;
     link.href = row.dataset.url!;
     progress.style.width = "0%";
