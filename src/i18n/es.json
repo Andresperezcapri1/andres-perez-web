@@ -47,18 +47,12 @@
     "label": "Trabajos",
     "title": "Mis",
     "word": "trabajos.",
-    "carousel": "Canciones (usa ← y → para cambiar)",
     "coverAlt": "Portada de",
-    "prev": "Canción anterior",
-    "next": "Canción siguiente",
     "play": "Reproducir",
     "pause": "Pausar",
     "spotify": "Abrir en Spotify",
-    "pauseAuto": "Pausar carrusel",
-    "resumeAuto": "Reanudar carrusel"
-  },
-  "player": {
-    "label": "Reproductor"
+    "list": "Lista de canciones",
+    "loading": "Cargando"
   },
   "method": {
     "label": "Método de trabajo",

@@ -71,8 +71,8 @@ Landing de portfolio para **vender servicios musicales** (producción, composici
 - **Botón secundario:** píldora con borde `bone`, mismo texto. En fondo naranja: botón `ink` con texto `accent`.
 - **Etiqueta/pill:** borde `bone`, mayúsculas, tracking .12em (los tres cargos).
 - **Cinta (marquee):** banda `accent`, texto `ink`, Oswald 600 mayúsculas con "Producción / Composición / Ingeniería de sonido" repetido; scroll horizontal continuo en CSS (pausa con `prefers-reduced-motion`).
-- **Disco decorativo:** círculo con anillos concéntricos (`repeating-radial-gradient` de `ink` y `bone/10`), centro `accent`, agujero `ink` con borde `bone`, reflejo cónico. Escritorio 440 px, móvil 240 px. Propuesta: rotación lenta.
-- **Caja de CD (jewel case):** 240×240 px, borde fino `ink/35`, lomo izquierdo de 16 px (`bone/22`), brillo diagonal (`linear-gradient` 115° blanco .38 → 0 → .14), sombra suave inferior, radio 3 px. Portada dentro, a la derecha del lomo.
+- **Disco decorativo:** *(sin uso desde la V3 de Trabajos)* círculo con anillos concéntricos (`repeating-radial-gradient` de `ink` y `bone/10`), centro `accent`, agujero `ink` con borde `bone`, reflejo cónico. Escritorio 440 px, móvil 240 px. Propuesta: rotación lenta.
+- **Caja de CD (jewel case):** *(sin uso desde la V3 de Trabajos)* 240×240 px, borde fino `ink/35`, lomo izquierdo de 16 px (`bone/22`), brillo diagonal (`linear-gradient` 115° blanco .38 → 0 → .14), sombra suave inferior, radio 3 px. Portada dentro, a la derecha del lomo.
 
 ### Estética y movimiento
 
@@ -90,7 +90,7 @@ https://dataconale.com/ — se toma el ritmo y las ideas de interacción: titula
 | — | **Hero** | `ink` | Tipo cartel a pantalla completa: nombre a ancho completo, foto circular en medio y la cinta cruzándolo. Ver orden abajo. |
 | — | **Cinta** | `accent` | Marquee de servicios fina (12-14 px), dentro del hero, inclinada −3°: por encima del nombre y por debajo de la foto. |
 | 02 | **Sobre mí** | `ink` + `bone/5` | Retrato (420×520) a la izquierda y texto a la derecha; título "Hola, soy *Andrés.*"; tres pills de cargos. Móvil: título, foto, texto, pills. |
-| 03 | **Trabajos** | `bone` | Carrusel de CDs (sección 6) y barra del reproductor. |
+| 03 | **Trabajos** | `bone` | Portada seleccionada con reproductor propio + lista de canciones (sección 6). |
 | 04 | **Método de trabajo** | `ink` | Título "Cómo *trabajo.*"; 4 pasos numerados 01-04 en `accent` con línea superior `bone/40`. Escritorio: 4 columnas. Móvil: lista vertical. |
 | 05 | **Contacto** | `accent` | Titular "Hagamos *música.*" (propuesta de copy); email grande con botón **Copiar**; móvil con `tel:` en el teléfono; redes. Sin formulario. |
 | — | **Footer** | `ink` | "© 2026 Andrés Pérez" y "Volver arriba ↑". |
@@ -101,7 +101,7 @@ https://dataconale.com/ — se toma el ritmo y las ideas de interacción: titula
 
 **Contenido PENDIENTE (en la maqueta aparece entre `[corchetes]`):** lema del hero; foto y bio (ES/EN); títulos y descripción de los 4 pasos (los de la maqueta — Brief, Producción, Mezcla, Máster y entrega — son una propuesta); email; móvil; enlaces de redes; titular de Contacto.
 
-## 6. Carrusel de canciones (componente clave)
+## 6. Trabajos: canciones (componente clave)
 
 **Fuente:** playlist de Spotify "By Parapé" (11 canciones): https://open.spotify.com/playlist/2o0YKw0G4LQTkgBxKHfLgb
 
@@ -122,14 +122,11 @@ https://dataconale.com/ — se toma el ritmo y las ideas de interacción: titula
 
 Todas las canciones: productor, compositor e ingeniero de sonido. Título, año y colaboradores: **PENDIENTE** (sacarlos de Spotify y confirmarlos). Colaboradores: solo nombrar a quien haya dado permiso.
 
-### Escritorio
-- 5 cajas visibles en perspectiva (~1500 px). **Central:** escala 1.3, con un **disco asomando por su derecha**. **Vecinas:** `rotateY(±36°)`, escala .82, opacidad .85. **Exteriores:** `rotateY(±48°)`, escala .62, opacidad .55.
-- Bajo el carrusel: título (Oswald 38 px), año y roles, flechas ←/→ (48 px), botón reproducir (64 px, `ink` con triángulo `accent`) y enlace "Abrir en Spotify".
-- **Hover** sobre una caja: se levanta/gira y aparece su información y el botón de reproducir.
-
-### Móvil
-- Una caja central (240 px) con las vecinas asomando por los lados (`rotateY(±40°)`, escala .66, opacidad .8). Se avanza deslizando (`scroll-snap`) o con las flechas.
-- **Sin hover:** la información de la canción activa está **siempre visible** bajo la caja, con puntos de posición (el activo es una píldora de `ink`). El toque en una vecina la centra; el botón reproducir (64 px) inicia el audio.
+### Diseño V3 (oct. 2026, estilo parape-web; sustituye al carrusel de CDs)
+- **Escenario** (izquierda en escritorio, 5/12): portada grande de la canción seleccionada, botón reproducir (64 px, `ink` con triángulo `accent`) y barra de progreso `accent` sobre la portada; debajo, número, año y roles, "Abrir en Spotify" y título (Oswald 38 px).
+- **Lista** (derecha, 7/12): filas numeradas 01-11 con título y créditos; la activa con fondo `accent`. Hace scroll dentro de una caja tan alta como el escenario (unas cinco filas en móvil). Tocar una fila la selecciona y la reproduce.
+- **Móvil:** escenario arriba y lista debajo. Sin avance automático.
+- **Al cambiar de canción:** la portada entra con fundido y leve zoom; el título, con el panel de aeropuerto (split-flap, ~1,2 s).
 - Todos los objetivos táctiles ≥ 44 px.
 
 ### Portadas
@@ -138,7 +135,7 @@ Se descargan una vez con `npm run songs` (`scripts/fetch-songs.mjs`), que genera
 ## 7. Reproductor (Spotify embebido)
 
 - **iFrame API de Spotify** con **un único reproductor** reutilizado (`loadUri`), nunca un iframe por canción.
-- **Sin barra propia** (decisión del autor, oct. 2026): bajo el carrusel solo se muestra el embed oficial de Spotify (152 px de alto), que aparece tras el primer clic en reproducir.
+- **Controles propios** (V3, oct. 2026; sustituye a "sin barra propia"): botón, barra de progreso y spinner de carga sobre la portada; el embed de Spotify suena oculto (inerte, detrás de la portada).
 - El audio solo empieza con un clic/toque. El script de Spotify se carga **tras la primera interacción** (rendimiento y cookies).
 - Sin aviso de fragmentos de 30 s (quitado por decisión del autor, oct. 2026); se mantiene "Abrir en Spotify".
 - No depender de `preview_url` de la API de Spotify.
