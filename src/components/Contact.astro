@@ -15,7 +15,8 @@ const tel = contact.phone.replace(/[^\d+]/g, "");
     </h2>
 
     <div class="mt-12 flex flex-wrap items-center gap-x-6 gap-y-4">
-      <a href={`mailto:${contact.email}`} class="font-display text-3xl font-semibold [overflow-wrap:anywhere] md:text-5xl">
+      <!-- Móvil: tamaño según el ancho de pantalla para que el email quepa en una línea (mide ~11,9 em; 3rem = márgenes). -->
+      <a href={`mailto:${contact.email}`} class="font-display text-[min(1.875rem,calc((100vw-3rem)/12.3))] font-semibold [overflow-wrap:anywhere] md:text-5xl">
         {contact.email}
       </a>
       <button
