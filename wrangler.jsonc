@@ -8,4 +8,6 @@
     // Rutas que no existen → dist/404.html con código 404.
     "not_found_handling": "404-page",
   },
+  // Vistas previas de las ramas que no son main (`wrangler preview`): exige el bloque, aunque vaya vacío.
+  "previews": {},
 }
