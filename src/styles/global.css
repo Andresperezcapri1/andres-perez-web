@@ -17,13 +17,6 @@
       transform: translateX(-50%);
     }
   }
-
-  --animate-spin-slow: spin-slow 24s linear infinite;
-  @keyframes spin-slow {
-    to {
-      transform: rotate(360deg);
-    }
-  }
 }
 
 /* Altura de pantalla menos el header (70 px en móvil, 74 px en escritorio). Solo para el hero, que va
