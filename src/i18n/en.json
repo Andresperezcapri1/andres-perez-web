@@ -47,13 +47,14 @@
     "label": "Work",
     "title": "My",
     "word": "work.",
-    "carousel": "Songs (use ← and → to switch)",
+    "carousel": "Songs (← and → to switch, Enter for details)",
     "coverAlt": "Cover of",
     "prev": "Previous song",
     "next": "Next song",
     "play": "Play",
     "pause": "Pause",
-    "spotify": "Open in Spotify"
+    "spotify": "Open in Spotify",
+    "back": "Back to songs"
   },
   "player": {
     "label": "Player"
