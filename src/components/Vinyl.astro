@@ -1,0 +1,36 @@
+---
+// Vinilo con la portada impresa: borde negro con surcos, portada recortada en círculo, surcos y
+// brillo encima, y agujero central. El tamaño llega por `class` (p. ej. "size-56 lg:size-80").
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+const { cover, alt, class: className = "" } = Astro.props as { cover: ImageMetadata; alt: string; class?: string };
+---
+
+<div class:list={["vinyl relative aspect-square shrink-0 overflow-hidden rounded-full", className]}>
+  <Image
+    src={cover}
+    alt={alt}
+    widths={[320, 640]}
+    sizes="(min-width: 1024px) 320px, 224px"
+    class="absolute inset-[5%] size-[90%] rounded-full object-cover"
+  />
+  <div class="vinyl-grooves pointer-events-none absolute inset-0 rounded-full" aria-hidden="true"></div>
+  <div class="absolute inset-[46%] rounded-full border border-bone/60 bg-ink" aria-hidden="true"></div>
+</div>
+
+<style>
+  .vinyl {
+    background-color: var(--color-ink);
+    background-image: repeating-radial-gradient(circle, var(--color-ink) 0 2px, color-mix(in srgb, var(--color-bone) 10%, transparent) 2px 3px);
+    box-shadow: 0 24px 40px -18px color-mix(in srgb, var(--color-ink) 70%, transparent);
+  }
+  /* Surcos finos sobre la portada + reflejo cónico, para que se lea como disco y no como foto redonda. */
+  .vinyl-grooves {
+    --shine: color-mix(in srgb, var(--color-bone) 16%, transparent);
+    background-image:
+      conic-gradient(from 30deg, transparent 0 8%, var(--shine) 14%, transparent 22% 50%, var(--shine) 64%, transparent 72%),
+      radial-gradient(circle, transparent 0 17%, color-mix(in srgb, var(--color-ink) 35%, transparent) 17.5% 18.5%, transparent 19%),
+      repeating-radial-gradient(circle, transparent 0 5px, color-mix(in srgb, var(--color-ink) 7%, transparent) 5px 6px);
+  }
+</style>
