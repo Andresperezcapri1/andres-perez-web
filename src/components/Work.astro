@@ -234,8 +234,9 @@ const circle = "flex items-center justify-center rounded-full";
   :global(.flap-word) {
     white-space: nowrap;
   }
+  /* !important: splitText pone display:inline-block en línea; aquí la letra fija y la que gira van apiladas. */
   :global(.flap-cell) {
-    display: inline-grid;
+    display: inline-grid !important;
     perspective: 400px;
   }
   :global(.flap-cell > span) {
@@ -249,7 +250,7 @@ const circle = "flex items-center justify-center rounded-full";
 </style>
 
 <script>
-  import { animate, spring } from "animejs";
+  import { animate, spring, splitText, type TextSplitter } from "animejs";
   const root = document.querySelector<HTMLElement>("[data-carousel]")!;
   const track = root.querySelector<HTMLElement>("[data-track]")!;
   const slots = [...track.children] as HTMLElement[];
@@ -325,32 +326,29 @@ const circle = "flex items-center justify-center rounded-full";
   const flipSpring = spring({ bounce: 0.45, duration: 450 });
   const accent = getComputedStyle(document.documentElement).getPropertyValue("--color-accent");
   let flapTimers: number[] = [];
+  let splitter: TextSplitter | undefined;
 
   // dir: 1 si se avanza, -1 si se retrocede, 0 sin dirección. El título entra desde ese lado.
   function flap(text: string, dir = 0) {
     flapTimers.forEach(clearTimeout);
     flapTimers = [];
     const faces: [HTMLElement, string][] = [];
-    // Por palabras (nowrap) separadas por espacios reales, para que el título pueda partirse en líneas.
-    const words = text.split(" ").map((word) => {
-      const wordEl = document.createElement("span");
-      wordEl.className = "flap-word";
-      for (const ch of word) {
-        const cell = document.createElement("span");
-        cell.className = "flap-cell";
-        const sizer = document.createElement("span");
-        sizer.className = "flap-sizer";
-        sizer.textContent = ch;
-        const face = document.createElement("span");
-        face.textContent = ch;
-        cell.append(sizer, face);
-        wordEl.append(cell);
-        // Solo giran letras y números; la puntuación aparece tal cual.
-        if (/[\p{L}\p{N}]/u.test(ch)) faces.push([face, ch]);
-      }
-      return wordEl;
-    });
-    flapEl.replaceChildren(...words.flatMap((w, i) => (i ? [document.createTextNode(" "), w] : [w])));
+    // splitText de anime.js trocea el título en palabras (no se parten) y letras. En cada letra se apilan
+    // la definitiva invisible (fija el ancho) y la cara que gira encima.
+    splitter?.revert();
+    flapEl.textContent = text;
+    splitter = splitText(flapEl, { words: { class: "flap-word" }, chars: { class: "flap-cell" }, accessible: false });
+    for (const cell of splitter.chars as HTMLElement[]) {
+      const ch = cell.textContent!;
+      const sizer = document.createElement("span");
+      sizer.className = "flap-sizer";
+      sizer.textContent = ch;
+      const face = document.createElement("span");
+      face.textContent = ch;
+      cell.replaceChildren(sizer, face);
+      // Solo giran letras y números; la puntuación aparece tal cual.
+      if (/[\p{L}\p{N}]/u.test(ch)) faces.push([face, ch]);
+    }
     if (reducedMotion.matches) return;
 
     if (dir) animate(flapEl, { x: [`${dir * 0.6}em`, 0], opacity: [0.3, 1], duration: 350, ease: "outQuart" });
