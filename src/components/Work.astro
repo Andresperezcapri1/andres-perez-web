@@ -231,6 +231,21 @@ const circle = "flex items-center justify-center rounded-full";
     }
   }
 
+  /* Celdas del panel de aeropuerto (creadas por JS: :global). */
+  :global(.flap-word) {
+    white-space: nowrap;
+  }
+  :global(.flap-cell) {
+    display: inline-grid;
+    perspective: 400px;
+  }
+  :global(.flap-cell > span) {
+    grid-area: 1 / 1;
+    text-align: center;
+  }
+  :global(.flap-sizer) {
+    visibility: hidden;
+  }
 </style>
 
 <script>
@@ -299,23 +314,70 @@ const circle = "flex items-center justify-center rounded-full";
   // Solo la rueda horizontal (trackpad) mueve el carrusel; la vertical es scroll de página.
   track.addEventListener("wheel", (e) => Math.abs(e.deltaX) > Math.abs(e.deltaY) && hold(), { passive: true });
 
-  // Cambio de título tipo scroll: el viejo sube y sale por arriba mientras el nuevo entra por debajo.
-  // Interrumpible: si llega otro cambio, el título que se estaba yendo se quita al momento.
+  // Cambio de título: scroll + panel de aeropuerto. El viejo sube y sale por arriba mientras el nuevo entra
+  // por debajo, y en el nuevo cada letra gira mostrando caracteres al azar hasta la definitiva (cascada de
+  // izquierda a derecha, 50 ms entre letras, máx. 700 ms; un giro cada 90 ms), con un destello naranja al
+  // quedarse fija. Interrumpible: un cambio nuevo quita el título que se iba y cancela los giros pendientes.
+  const FLAP_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  const randomChar = () => FLAP_CHARS[Math.floor(Math.random() * FLAP_CHARS.length)];
+  const accent = getComputedStyle(document.documentElement).getPropertyValue("--color-accent");
+  let flapTimers: number[] = [];
+
   function rollTitle(text: string) {
+    flapTimers.forEach(clearTimeout);
+    flapTimers = [];
     titleVisual.querySelectorAll("[data-leaving]").forEach((el) => el.remove());
     const old = titleVisual.lastElementChild as HTMLElement | null;
     const next = document.createElement("span");
-    next.textContent = text;
     if (!old || reducedMotion.matches) {
+      next.textContent = text;
       titleVisual.replaceChildren(next);
       return;
     }
+    // Por palabras (nowrap) separadas por espacios reales, para que el título pueda partirse en líneas. Cada
+    // letra apila la definitiva invisible (fija el ancho) y la cara que gira encima.
+    let index = 0;
+    text.split(" ").forEach((word, w) => {
+      if (w) next.append(" ");
+      const wordEl = document.createElement("span");
+      wordEl.className = "flap-word";
+      for (const ch of word) {
+        const cell = document.createElement("span");
+        cell.className = "flap-cell";
+        const sizer = document.createElement("span");
+        sizer.className = "flap-sizer";
+        sizer.textContent = ch;
+        const face = document.createElement("span");
+        face.textContent = ch;
+        cell.append(sizer, face);
+        wordEl.append(cell);
+        // Solo giran letras y números; la puntuación aparece tal cual.
+        if (/[\p{L}\p{N}]/u.test(ch)) {
+          face.textContent = randomChar();
+          const flips = 3 + Math.floor(Math.random() * 3);
+          const start = Math.min(index * 50, 700);
+          for (let f = 0; f <= flips; f++) {
+            flapTimers.push(
+              window.setTimeout(() => {
+                face.textContent = f === flips ? ch : randomChar();
+                face.animate([{ transform: "rotateX(-80deg)" }, { transform: "none" }], { duration: 100, easing: "ease-out" });
+                if (f === flips) face.animate([{ color: accent, offset: 0 }], { duration: 400, easing: "ease-out" });
+              }, start + f * 90),
+            );
+          }
+        }
+        index++;
+      }
+      next.append(wordEl);
+    });
+
     old.setAttribute("data-leaving", "");
     titleVisual.append(next);
     const timing = { duration: 450, easing: "cubic-bezier(.2,.7,.2,1)" };
     old.animate([{ transform: "none", opacity: 1 }, { transform: "translateY(-100%)", opacity: 0 }], timing).finished.then(() => old.remove(), () => {});
     next.animate([{ transform: "translateY(100%)", opacity: 0 }, { transform: "none", opacity: 1 }], timing);
   }
+
 
   function setActive(i: number) {
     // Mismo título (salto entre copias de la pista): sin animación.
