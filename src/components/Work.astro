@@ -267,11 +267,11 @@ const circle = "flex items-center justify-center rounded-full";
   // scrollLeft que deja el slot i en el centro de la pista.
   const centerOf = (i: number) => slots[i].offsetLeft + slots[i].offsetWidth / 2 - track.clientWidth / 2;
 
-  // Centra la canción i con una animación propia: lenta y con aceleración/frenada suaves (ease-in-out),
+  // Centra la canción i con una animación propia: arranca rápido y frena suave (ease-out), para que responda al clic,
   // sin scroll-snap (el snap peleaba con el scroll suave del navegador y daba tirones).
   let glide = 0;
   let gliding = false;
-  const easeInOut = (p: number) => (p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2);
+  const easeOut = (p: number) => 1 - (1 - p) ** 3;
 
   function go(i: number) {
     cancelAnimationFrame(glide);
@@ -284,13 +284,13 @@ const circle = "flex items-center justify-center rounded-full";
       track.scrollLeft = from + distance;
       return;
     }
-    // 0,8 s para la vecina; algo más si está más lejos (máx. 1,6 s).
-    const duration = Math.min(1600, 500 + (Math.abs(distance) / slots[0].offsetWidth) * 300);
+    // 0,45 s para la vecina; algo más si está más lejos (máx. 0,9 s).
+    const duration = Math.min(900, 300 + (Math.abs(distance) / slots[0].offsetWidth) * 150);
     const start = performance.now();
     gliding = true;
     const step = (now: number) => {
       const p = Math.min(1, (now - start) / duration);
-      track.scrollLeft = from + distance * easeInOut(p);
+      track.scrollLeft = from + distance * easeOut(p);
       if (p < 1) glide = requestAnimationFrame(step);
       else gliding = false;
     };
@@ -316,7 +316,7 @@ const circle = "flex items-center justify-center rounded-full";
 
   // Cambio de título: scroll + panel de aeropuerto. El viejo sube y sale por arriba mientras el nuevo entra
   // por debajo, y en el nuevo cada letra gira mostrando caracteres al azar hasta la definitiva (cascada de
-  // izquierda a derecha, 50 ms entre letras, máx. 700 ms; un giro cada 90 ms), con un destello naranja al
+  // izquierda a derecha, 30 ms entre letras, máx. 400 ms; 2-3 giros de 60 ms), con un destello naranja al
   // quedarse fija. Interrumpible: un cambio nuevo quita el título que se iba y cancela los giros pendientes.
   const FLAP_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
   const randomChar = () => FLAP_CHARS[Math.floor(Math.random() * FLAP_CHARS.length)];
@@ -354,15 +354,15 @@ const circle = "flex items-center justify-center rounded-full";
         // Solo giran letras y números; la puntuación aparece tal cual.
         if (/[\p{L}\p{N}]/u.test(ch)) {
           face.textContent = randomChar();
-          const flips = 3 + Math.floor(Math.random() * 3);
-          const start = Math.min(index * 50, 700);
+          const flips = 2 + Math.floor(Math.random() * 2);
+          const start = Math.min(index * 30, 400);
           for (let f = 0; f <= flips; f++) {
             flapTimers.push(
               window.setTimeout(() => {
                 face.textContent = f === flips ? ch : randomChar();
-                face.animate([{ transform: "rotateX(-80deg)" }, { transform: "none" }], { duration: 100, easing: "ease-out" });
+                face.animate([{ transform: "rotateX(-80deg)" }, { transform: "none" }], { duration: 70, easing: "ease-out" });
                 if (f === flips) face.animate([{ color: accent, offset: 0 }], { duration: 400, easing: "ease-out" });
-              }, start + f * 90),
+              }, start + f * 60),
             );
           }
         }
@@ -373,7 +373,7 @@ const circle = "flex items-center justify-center rounded-full";
 
     old.setAttribute("data-leaving", "");
     titleVisual.append(next);
-    const timing = { duration: 450, easing: "cubic-bezier(.2,.7,.2,1)" };
+    const timing = { duration: 350, easing: "cubic-bezier(.2,.7,.2,1)" };
     old.animate([{ transform: "none", opacity: 1 }, { transform: "translateY(-100%)", opacity: 0 }], timing).finished.then(() => old.remove(), () => {});
     next.animate([{ transform: "translateY(100%)", opacity: 0 }, { transform: "none", opacity: 1 }], timing);
   }
