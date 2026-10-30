@@ -21,7 +21,8 @@ const slots = [0, 1, 2].flatMap((copy) => items.map((song) => ({ song, clone: co
 const circle = "flex items-center justify-center rounded-full";
 ---
 
-<section id="work" class="overflow-hidden bg-bone text-ink">
+<!-- data-tone: el fondo alterna entre accent e ink según la canción activa (lo cambia el JS). -->
+<section id="work" data-tone="accent" class="work overflow-hidden">
   <div class="mx-auto max-w-7xl px-6 pt-20 md:px-16 md:pt-32">
     <SectionTitle num="03" label={t.work.label} title={t.work.title} word={t.work.word} tone="light" />
   </div>
@@ -34,7 +35,7 @@ const circle = "flex items-center justify-center rounded-full";
         <span data-info-title class="sr-only">{first.title}</span>
         <span data-flap aria-hidden="true">{first.title}</span>
       </h3>
-      <p data-info-meta class="text-base text-ink/80 md:max-w-xs md:pt-2 md:text-right">{first.meta}</p>
+      <p data-info-meta class="text-base opacity-80 md:max-w-xs md:pt-2 md:text-right">{first.meta}</p>
     </div>
 
     <!-- Pista con scroll-snap: se desliza con el dedo; el JS solo calcula escala y opacidad según la posición. -->
@@ -65,11 +66,11 @@ const circle = "flex items-center justify-center rounded-full";
 
     <div class="mx-auto flex max-w-7xl flex-col items-center px-6 pb-20 text-center md:px-16 md:pb-32">
       <ol class="flex gap-1.5 lg:hidden" aria-hidden="true">
-        {items.map((_, i) => <li data-dot class="h-2 w-2 rounded-full bg-ink/25 transition-all data-active:w-6 data-active:bg-ink" data-active={i === 0 ? "" : undefined} />)}
+        {items.map((_, i) => <li data-dot class="h-2 w-2 rounded-full bg-current/25 transition-all data-active:w-6 data-active:bg-current" data-active={i === 0 ? "" : undefined} />)}
       </ol>
 
       <div class="mt-6 flex items-center gap-4">
-        <button type="button" data-prev aria-label={t.work.prev} class:list={[circle, "size-12 border border-ink disabled:opacity-30"]}>
+        <button type="button" data-prev aria-label={t.work.prev} class:list={[circle, "size-12 border border-current disabled:opacity-30"]}>
           <span aria-hidden="true">←</span>
         </button>
         <button
@@ -78,12 +79,12 @@ const circle = "flex items-center justify-center rounded-full";
           data-main-play
           data-title={first.title}
           aria-label={`${t.work.play} ${first.title}`}
-          class:list={[circle, "group size-16 bg-ink text-accent"]}
+          class:list={[circle, "group size-16 bg-(--fg) text-(--bg)"]}
         >
           <svg class="size-6 translate-x-0.5 group-data-playing:hidden" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13L14 8z" /></svg>
           <svg class="hidden size-6 group-data-playing:block" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2h3v12H4zM9 2h3v12H9z" /></svg>
         </button>
-        <button type="button" data-next aria-label={t.work.next} class:list={[circle, "size-12 border border-ink disabled:opacity-30"]}>
+        <button type="button" data-next aria-label={t.work.next} class:list={[circle, "size-12 border border-current disabled:opacity-30"]}>
           <span aria-hidden="true">→</span>
         </button>
       </div>
@@ -98,6 +99,32 @@ const circle = "flex items-center justify-center rounded-full";
 </section>
 
 <style>
+  /* Fondo por canción: solo los colores del brief. Sobre accent, texto ink; sobre ink, texto bone y palabra en accent. */
+  .work {
+    --bg: var(--color-accent);
+    --fg: var(--color-ink);
+    --word: var(--color-ink);
+    background-color: var(--bg);
+    color: var(--fg);
+    transition:
+      background-color 0.6s ease,
+      color 0.6s ease;
+  }
+  .work[data-tone="ink"] {
+    --bg: var(--color-ink);
+    --fg: var(--color-bone);
+    --word: var(--color-accent);
+  }
+  .work :global(h2 .font-serif) {
+    color: var(--word);
+    transition: color 0.6s ease;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .work,
+    .work :global(h2 .font-serif) {
+      transition: none;
+    }
+  }
   /* Medio slot de margen a cada lado para que la primera y la última canción puedan quedar centradas. */
   .track {
     padding-inline: calc(50% - 90px);
@@ -140,7 +167,8 @@ const circle = "flex items-center justify-center rounded-full";
 </style>
 
 <script>
-  const root = document.querySelector<HTMLElement>("[data-carousel]")!;
+  const section = document.querySelector<HTMLElement>("#work")!;
+  const root = section.querySelector<HTMLElement>("[data-carousel]")!;
   const track = root.querySelector<HTMLElement>("[data-track]")!;
   const slots = [...track.children] as HTMLElement[];
   const dots = [...root.querySelectorAll<HTMLElement>("[data-dot]")];
@@ -267,6 +295,7 @@ const circle = "flex items-center justify-center rounded-full";
     // El reproductor actualiza icono y etiqueta (play/pausa) del botón principal.
     document.dispatchEvent(new Event("player:sync"));
     dots.forEach((dot, j) => dot.toggleAttribute("data-active", j === i % n));
+    section.dataset.tone = (i % n) % 2 ? "ink" : "accent";
   }
 
   // Si al parar quedamos en la primera o la tercera copia, salta a la misma canción de la copia central.
