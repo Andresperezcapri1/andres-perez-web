@@ -61,8 +61,8 @@ const t = ui[lang];
             if (now !== playing) {
               playing = now;
               sync();
-              // El carrusel se para mientras suena algo (ver Work.astro).
-              document.dispatchEvent(new CustomEvent("player:state", { detail: playing !== "" }));
+              // Avisa con la URI que suena ("" en pausa o al acabar): Work.astro hace girar ese disco.
+              document.dispatchEvent(new CustomEvent("player:state", { detail: playing }));
             }
           });
           resolve(c);

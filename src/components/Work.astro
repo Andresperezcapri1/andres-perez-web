@@ -233,7 +233,19 @@ const circle = "flex items-center justify-center rounded-full";
     transition-duration: 0.4s;
     transition-delay: 0.6s;
   }
+  /* Disco sonando: gira (unos 3 s por vuelta, más lento que un vinilo real para que se vea la portada). */
+  [data-spinning] :global(.vinyl) {
+    animation: spin-record 3s linear infinite;
+  }
+  @keyframes spin-record {
+    to {
+      transform: rotate(360deg);
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
+    [data-spinning] :global(.vinyl) {
+      animation: none;
+    }
     .browse,
     .detail,
     .sleeve,
@@ -466,6 +478,7 @@ const circle = "flex items-center justify-center rounded-full";
     detailLink.href = song.url!;
     detailPlay.dataset.play = song.uri;
     detailPlay.dataset.title = song.title;
+    detail.toggleAttribute("data-spinning", playingUri !== "" && playingUri === song.uri);
     document.dispatchEvent(new Event("player:sync"));
     root.toggleAttribute("data-open", true);
     browse.inert = true;
@@ -482,6 +495,14 @@ const circle = "flex items-center justify-center rounded-full";
   closeButton.addEventListener("click", closeDetail);
   detail.addEventListener("keydown", (e) => e.key === "Escape" && closeDetail());
   track.addEventListener("keydown", (e) => e.key === "Enter" && openDetail());
+
+  // El disco que suena gira (en el carrusel y en el detalle).
+  let playingUri = "";
+  document.addEventListener("player:state", (e) => {
+    playingUri = (e as CustomEvent<string>).detail;
+    slots.forEach((slot) => slot.toggleAttribute("data-spinning", playingUri !== "" && slot.dataset.uri === playingUri));
+    detail.toggleAttribute("data-spinning", playingUri !== "" && detailPlay.dataset.play === playingUri);
+  });
 
   // Al dar play, la canción activa termina de centrarse (el deslizamiento puede haberla dejado a medio camino).
   play.addEventListener("click", () => go(active));
