@@ -18,7 +18,7 @@ Landing de portfolio para **vender servicios musicales** (producción, composici
 - **Astro** (sitio estático) + **Tailwind CSS v4**.
 - JS solo donde haga falta (carrusel, reproductor, animaciones). Sin React ni otros frameworks salvo que se pida.
 - **No añadir librerías sin preguntar.** Preferir CSS (`scroll-snap`, transiciones, `@keyframes`) antes que una librería.
-- **Librerías aprobadas:** `animejs` 4 (oct. 2026), solo para el título de las canciones en Trabajos (fundido cruzado). Importar solo lo necesario (`animate`).
+- **Librerías aprobadas:** `animejs` 4 (oct. 2026), solo para el título de las canciones en Trabajos (panel de aeropuerto con muelle). Importar solo lo necesario (`animate`, `spring`).
 - Fuentes **autoalojadas** con `@fontsource` (no Google Fonts por CDN).
 - Rutas por idioma: `/es/` y `/en/`. Textos en archivos de idioma, no incrustados en componentes.
 - Datos de canciones en `src/data/songs.json`.
@@ -125,7 +125,7 @@ Todas las canciones: productor, compositor e ingeniero de sonido. Título, año 
 
 ### Diseño V4 (oct. 2026, carrusel de vinilos; sustituye al carrusel de CDs)
 - **Vinilo** (`Vinyl.astro`): portada impresa en círculo, borde con surcos, anillo de etiqueta, agujero y brillo.
-- **Carrusel:** disco central grande y vecinos más pequeños (sin giro 3D); los extremos se desvanecen. Encima, título (Oswald 38 px) a la izquierda y año/roles a la derecha. Título y año/roles cambian con un fundido cruzado (anime.js: el viejo se desvanece y el nuevo aparece con un leve deslizamiento desde el lado hacia el que avanzas; se probaron el panel de aeropuerto con muelle y el destello y se descartaron). Debajo, flechas ←/→, reproducir (64 px) y "Abrir en Spotify". Móvil: un disco central (224 px) con los vecinos asomando y puntos de posición. Sin avance automático.
+- **Carrusel:** disco central grande y vecinos más pequeños (sin giro 3D); los extremos se desvanecen. Encima, título (Oswald 38 px; al cambiar: panel de aeropuerto con muelle de anime.js, destello naranja al asentarse cada letra y entrada desde el lado hacia el que avanzas) a la izquierda y año/roles a la derecha. Debajo, flechas ←/→, reproducir (64 px) y "Abrir en Spotify". Móvil: un disco central (224 px) con los vecinos asomando y puntos de posición. Sin avance automático.
 - **Fondo:** `ink` fijo, texto `bone`, palabra serif en `accent`; botón reproducir `accent` con triángulo `ink` (se probó alternar `accent`/`ink` por canción y se descartó, oct. 2026).
 - **Detalle:** tocar el disco central (o Enter en la pista) desvanece el carrusel; entra la funda por la izquierda y el disco sale rodando hasta la mitad; al lado, título, año/roles, reproducir y "Abrir en Spotify". "←" o Escape vuelven y el foco regresa a la pista.
 - **Sonando:** el disco de la canción que suena gira (3 s por vuelta). **Modo DJ:** si suena una canción y cambias de disco, se para la actual y empieza la nueva (con flechas, teclado o clic se pide al instante y Spotify carga mientras el disco se desliza; deslizando, al parar); si no sonaba nada, no empieza nada.
