@@ -403,7 +403,15 @@ const circle = "flex items-center justify-center rounded-full";
     document.dispatchEvent(new Event("player:sync"));
     dots.forEach((dot, j) => dot.toggleAttribute("data-active", j === i % n));
     section.dataset.tone = (i % n) % 2 ? "ink" : "accent";
+    // Modo DJ: si ya sonaba otra canción, al quedarse 0,6 s en este disco cambia a la suya.
+    // Si no sonaba nada, no empieza nada (el audio solo arranca con un clic en reproducir).
+    // La espera evita cargar en Spotify cada disco que pasa al deslizar o con las flechas.
+    clearTimeout(djTimer);
+    djTimer = window.setTimeout(() => {
+      if (playingUri && playingUri !== slots[active].dataset.uri) play.click();
+    }, 600);
   }
+  let djTimer: number | undefined;
 
   // Si al parar quedamos en la primera o la tercera copia, salta a la misma canción de la copia central.
   // Las copias son idénticas, así que el salto no se ve y siempre queda pista a ambos lados.

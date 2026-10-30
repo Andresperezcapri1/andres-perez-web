@@ -127,7 +127,7 @@ Todas las canciones: productor, compositor e ingeniero de sonido. Título, año 
 - **Carrusel:** disco central grande y vecinos más pequeños (sin giro 3D); los extremos se desvanecen. Encima, título (Oswald 38 px, panel de aeropuerto) a la izquierda y año/roles a la derecha. Debajo, flechas ←/→, reproducir (64 px) y "Abrir en Spotify". Móvil: un disco central (224 px) con los vecinos asomando y puntos de posición. Sin avance automático.
 - **Fondo por canción:** alterna `accent` (texto `ink`) e `ink` (texto `bone`, palabra serif en `accent`), con fundido de 0,6 s.
 - **Detalle:** tocar el disco central (o Enter en la pista) desvanece el carrusel; entra la funda por la izquierda y el disco sale rodando hasta la mitad; al lado, título, año/roles, reproducir y "Abrir en Spotify". "←" o Escape vuelven y el foco regresa a la pista.
-- **Sonando:** el disco de la canción que suena gira (3 s por vuelta).
+- **Sonando:** el disco de la canción que suena gira (3 s por vuelta). **Modo DJ:** si suena una canción y cambias de disco, al quedarte 0,6 s en el nuevo se para la actual y empieza la nueva; si no sonaba nada, no empieza nada.
 - Todo respeta `prefers-reduced-motion` (sin transiciones ni giro). Objetivos táctiles ≥ 44 px.
 
 ### Portadas
