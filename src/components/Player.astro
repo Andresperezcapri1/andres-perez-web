@@ -61,8 +61,8 @@ const t = ui[lang];
             if (now !== playing) {
               playing = now;
               sync();
-              // El carrusel se para mientras suena algo (ver Work.astro).
-              document.dispatchEvent(new CustomEvent("player:state", { detail: playing !== "" }));
+              // Avisa con la URI que suena ("" en pausa o al acabar): Work.astro hace girar ese disco.
+              document.dispatchEvent(new CustomEvent("player:state", { detail: playing }));
             }
           });
           resolve(c);
@@ -91,5 +91,10 @@ const t = ui[lang];
   document.addEventListener("click", (e) => {
     const button = (e.target as Element).closest<HTMLElement>("[data-play]");
     if (button) play(button.dataset.play!);
+  });
+  // Cambio pedido por el carrusel (modo DJ): solo cambia de canción, nunca pausa la que ya está cargada.
+  document.addEventListener("player:play", (e) => {
+    const uri = (e as CustomEvent<string>).detail;
+    if (uri !== current) play(uri);
   });
 </script>

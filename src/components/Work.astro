@@ -1,8 +1,7 @@
 ---
 import type { ImageMetadata } from "astro";
 import SectionTitle from "./SectionTitle.astro";
-import JewelCase from "./JewelCase.astro";
-import Disc from "./Disc.astro";
+import Vinyl from "./Vinyl.astro";
 import Player from "./Player.astro";
 import songs from "../data/songs.json";
 import { ui, type Lang } from "../i18n";
@@ -14,6 +13,7 @@ const items = songs.map((s) => ({
   ...s,
   image: covers[`../assets/${s.cover}`].default,
   meta: [s.year, ...s.roles[lang]].filter(Boolean).join(" · "),
+  roleText: s.roles[lang].join(" · "),
 }));
 const first = items[0];
 // Carrusel infinito: tres copias seguidas; se empieza en la central y el JS salta de copia sin que se note.
@@ -22,13 +22,32 @@ const slots = [0, 1, 2].flatMap((copy) => items.map((song) => ({ song, clone: co
 const circle = "flex items-center justify-center rounded-full";
 ---
 
-<section id="work" class="overflow-hidden bg-bone text-ink">
+<section id="work" class="overflow-hidden bg-ink text-bone">
   <div class="mx-auto max-w-7xl px-6 pt-20 md:px-16 md:pt-32">
-    <SectionTitle num="03" label={t.work.label} title={t.work.title} word={t.work.word} tone="light" />
+    <SectionTitle num="03" label={t.work.label} title={t.work.title} word={t.work.word} />
   </div>
 
-  <div data-carousel class="mt-10 md:mt-16">
-    <!-- Pista con scroll-snap: se desliza con el dedo; el JS solo calcula la perspectiva según la posición. -->
+  <div data-carousel class="relative mt-10 md:mt-16">
+    <!-- Vista de lista (carrusel). Al abrir el detalle se desvanece y queda inerte. -->
+    <div data-browse class="browse">
+    <!-- Canción activa: título a la izquierda y año y roles a la derecha, como en el ejemplo. -->
+    <!-- Altura reservada (título: 2 líneas hasta 1280 px; año y cargos: 3 líneas en móvil, 2 en tableta) para que los discos no
+         suban ni bajen al cambiar de canción. Hasta 1024 px van apilados; desde ahí, en fila. -->
+    <div aria-live="polite" class="mx-auto flex max-w-7xl flex-col gap-2 px-6 md:px-16 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
+      <h3 class="min-h-[2.5em] font-display text-3xl font-semibold uppercase leading-tight lg:text-[38px] xl:min-h-0">
+        <!-- Texto real para lectores de pantalla; la copia visible es la que hace el scroll. El título viejo y el
+             nuevo se apilan en la misma celda ([&>*]:[grid-area:1/1]) y overflow-hidden recorta lo que sale. -->
+        <span data-info-title class="sr-only">{first.title}</span>
+        <span data-title-visual aria-hidden="true" class="grid overflow-hidden [&>*]:[grid-area:1/1]"><span>{first.title}</span></span>
+      </h3>
+      <!-- Año y cargos: en móvil y tableta, el año en una línea y los cargos en otra (nunca queda una palabra suelta);
+           en escritorio, todo en una línea. -->
+      <p data-info-meta class="min-h-[4.5em] text-base opacity-80 md:min-h-[3em] lg:min-h-0 lg:shrink-0 lg:whitespace-nowrap lg:pt-2 lg:text-right">
+        <span data-info-year class="block lg:inline">{first.year}</span><span class="hidden lg:inline"> · </span><span data-info-roles class="block lg:inline">{first.roleText.split(" · ").map((r, i, all) => <><span class="whitespace-nowrap">{i < all.length - 1 ? `${r} ·` : r}</span>{" "}</>)}</span>
+      </p>
+    </div>
+
+    <!-- Pista con scroll-snap: se desliza con el dedo; el JS solo calcula escala y opacidad según la posición. -->
     <ul
       data-track
       tabindex="0"
@@ -38,57 +57,31 @@ const circle = "flex items-center justify-center rounded-full";
       {
         slots.map(({ song, clone }, i) => (
           <li
-            class="slot flex h-[290px] w-[150px] shrink-0 snap-center items-center justify-center lg:h-[380px] lg:w-[200px]"
-            style={`--abs:${Math.abs(i - n)};--dir:${Math.sign(i - n)};z-index:${100 - Math.abs(i - n) * 10}`}
+            class="slot flex h-[260px] w-[180px] shrink-0 snap-center items-center justify-center lg:h-[400px] lg:w-[360px]"
+            style={`--abs:${Math.abs(i - n)};z-index:${100 - Math.abs(i - n) * 10}`}
             aria-hidden={clone ? "true" : undefined}
             data-title={song.title}
             data-meta={song.meta}
+            data-year={song.year}
+            data-roles={song.roleText}
             data-url={song.spotifyUrl}
             data-uri={song.spotifyUri}
           >
-            <div class="cd relative size-60 shrink-0">
-              <div class="disc-peek absolute left-2 top-2">
-                <Disc class="size-56" />
-              </div>
-              <div class="lift relative">
-                <JewelCase cover={song.image} alt={`${t.work.coverAlt} ${song.title}`} />
-                <div class="hover-info absolute inset-0 hidden flex-col items-start justify-end gap-3 bg-ink/70 p-4 pl-8 text-left text-bone">
-                  <p class="font-display text-lg font-semibold uppercase leading-tight">{song.title}</p>
-                  <button
-                    type="button"
-                    data-play={song.spotifyUri}
-                    data-title={song.title}
-                    aria-label={`${t.work.play} ${song.title}`}
-                    tabindex={clone ? -1 : undefined}
-                    class:list={[circle, "group size-11 bg-ink text-accent"]}
-                  >
-                    <svg class="size-4 translate-x-px group-data-playing:hidden" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13L14 8z" /></svg>
-                    <svg class="hidden size-4 group-data-playing:block" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2h3v12H4zM9 2h3v12H9z" /></svg>
-                  </button>
-                </div>
-              </div>
+            <div class="cd shrink-0">
+              <Vinyl cover={song.image} alt={`${t.work.coverAlt} ${song.title}`} class="size-56 lg:size-[300px]" />
             </div>
           </li>
         ))
       }
     </ul>
 
-    <div class="mx-auto flex max-w-7xl flex-col items-center px-6 pb-20 text-center md:px-16 md:pb-32">
+    <div class="mx-auto flex max-w-7xl flex-col items-center px-6 text-center md:px-16">
       <ol class="flex gap-1.5 lg:hidden" aria-hidden="true">
-        {items.map((_, i) => <li data-dot class="h-2 w-2 rounded-full bg-ink/25 transition-all data-active:w-6 data-active:bg-ink" data-active={i === 0 ? "" : undefined} />)}
+        {items.map((_, i) => <li data-dot class="h-2 w-2 rounded-full bg-current/25 transition-all data-active:w-6 data-active:bg-current" data-active={i === 0 ? "" : undefined} />)}
       </ol>
 
-      <div aria-live="polite" class="mt-6">
-        <h3 class="font-display text-3xl font-semibold uppercase lg:text-[38px]">
-          <!-- Texto real para lectores de pantalla; el panel de aeropuerto es solo visual. -->
-          <span data-info-title class="sr-only">{first.title}</span>
-          <span data-flap aria-hidden="true">{first.title}</span>
-        </h3>
-        <p data-info-meta class="mt-2 text-base text-ink/80">{first.meta}</p>
-      </div>
-
       <div class="mt-6 flex items-center gap-4">
-        <button type="button" data-prev aria-label={t.work.prev} class:list={[circle, "size-12 border border-ink disabled:opacity-30"]}>
+        <button type="button" data-prev aria-label={t.work.prev} class:list={[circle, "size-12 border border-current disabled:opacity-30"]}>
           <span aria-hidden="true">←</span>
         </button>
         <button
@@ -97,12 +90,12 @@ const circle = "flex items-center justify-center rounded-full";
           data-main-play
           data-title={first.title}
           aria-label={`${t.work.play} ${first.title}`}
-          class:list={[circle, "group size-16 bg-ink text-accent"]}
+          class:list={[circle, "group size-16 bg-accent text-ink"]}
         >
           <svg class="size-6 translate-x-0.5 group-data-playing:hidden" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13L14 8z" /></svg>
           <svg class="hidden size-6 group-data-playing:block" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2h3v12H4zM9 2h3v12H9z" /></svg>
         </button>
-        <button type="button" data-next aria-label={t.work.next} class:list={[circle, "size-12 border border-ink disabled:opacity-30"]}>
+        <button type="button" data-next aria-label={t.work.next} class:list={[circle, "size-12 border border-current disabled:opacity-30"]}>
           <span aria-hidden="true">→</span>
         </button>
       </div>
@@ -110,77 +103,149 @@ const circle = "flex items-center justify-center rounded-full";
       <a data-link href={first.spotifyUrl} target="_blank" rel="noopener" class="mt-4 inline-flex min-h-11 items-center underline underline-offset-4">
         {t.work.spotify}
       </a>
-
-      <!-- Pausa explícita del avance automático (necesaria para teclado y móvil, donde no hay hover). -->
-      <button
-        type="button"
-        data-auto-toggle
-        data-pause-label={t.work.pauseAuto}
-        data-resume-label={t.work.resumeAuto}
-        class="group inline-flex min-h-11 items-center gap-2 text-sm text-ink/80 hover:text-ink"
-      >
-        <svg class="size-3 group-data-paused:hidden" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2h3v12H4zM9 2h3v12H9z" /></svg>
-        <svg class="hidden size-3 group-data-paused:block" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13L14 8z" /></svg>
-        <span data-auto-label>{t.work.pauseAuto}</span>
-      </button>
-
-      <Player lang={lang} />
     </div>
+    </div>
+
+    <!-- Detalle: al pulsar el disco central (o Enter en la pista) entra la funda y el disco sale de ella
+         hasta la mitad, con el título y los botones al lado. ← o Escape vuelven al carrusel.
+         El JS copia el disco y la portada de la canción activa. -->
+    <div data-detail inert role="group" aria-labelledby="work-detail-title" class="detail absolute inset-0 mx-auto flex max-w-7xl flex-col justify-center px-6 md:px-16">
+      <button type="button" data-close aria-label={t.work.back} class:list={[circle, "absolute left-6 top-0 size-12 border border-current md:left-16"]}>
+        <span aria-hidden="true">←</span>
+      </button>
+      <!-- El margen derecho de la funda reserva el hueco del disco que asoma (la mitad de su tamaño), así no tapa el texto. -->
+      <div class="grid items-center gap-8 lg:grid-cols-[auto_1fr] lg:gap-12">
+        <div class="relative mr-24 size-48 md:mr-32 md:size-64 lg:mr-40 lg:size-[320px]">
+          <div data-detail-disc class="detail-disc absolute inset-0"></div>
+          <img data-sleeve alt="" class="sleeve absolute inset-0 size-full rounded-[3px] object-cover" />
+        </div>
+        <div class="detail-text">
+          <h3 id="work-detail-title" data-detail-title class="font-display text-4xl font-semibold uppercase leading-none md:text-6xl"></h3>
+          <p data-detail-meta class="mt-3 text-base opacity-80"></p>
+          <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+            <button type="button" data-play data-detail-play class:list={[circle, "group size-16 bg-accent text-ink"]}>
+              <svg class="size-6 translate-x-0.5 group-data-playing:hidden" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13L14 8z" /></svg>
+              <svg class="hidden size-6 group-data-playing:block" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2h3v12H4zM9 2h3v12H9z" /></svg>
+            </button>
+            <a data-detail-link target="_blank" rel="noopener" class="inline-flex min-h-11 items-center underline underline-offset-4">{t.work.spotify}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mx-auto flex max-w-7xl justify-center px-6 pb-20 md:px-16 md:pb-32">
+    <Player lang={lang} />
   </div>
 </section>
 
 <style>
   /* Medio slot de margen a cada lado para que la primera y la última canción puedan quedar centradas. */
   .track {
-    padding-inline: calc(50% - 75px);
+    padding-inline: calc(50% - 90px);
   }
   .track::-webkit-scrollbar {
     display: none;
   }
 
-  /* --abs = distancia (en slots) al centro y --dir = lado (-1, 0, 1). Los pone el JS al hacer scroll. */
+  /* --abs = distancia (en slots) al centro; la pone el JS al hacer scroll. Disco central grande, vecinos
+     más pequeños y los de los extremos desvaneciéndose. Sin giro 3D, como en el ejemplo. */
   .cd {
-    --angle: min(calc(var(--abs) * 40deg), 40deg);
-    --scale: max(calc(1 - var(--abs) * 0.34), 0.66);
-    opacity: clamp(0, min(calc(1 - var(--abs) * 0.2), calc((2 - var(--abs)) * 0.8)), 1);
-    transform: perspective(1500px) rotateY(calc(var(--dir) * -1 * var(--angle))) scale(var(--scale));
+    opacity: clamp(0, calc((2.2 - var(--abs)) * 1.2), 1);
+    transform: scale(max(calc(1 - var(--abs) * 0.4), 0.6));
   }
   @media (min-width: 1024px) {
     .track {
-      padding-inline: calc(50% - 100px);
+      padding-inline: calc(50% - 180px);
     }
     .cd {
-      --angle: min(calc(var(--abs) * 36deg), calc(24deg + var(--abs) * 12deg), 48deg);
-      --scale: max(calc(1.3 - var(--abs) * 0.48), calc(1.02 - var(--abs) * 0.2), 0.62);
-      opacity: clamp(0, min(calc(1 - var(--abs) * 0.15), calc(1.15 - var(--abs) * 0.3), calc((3 - var(--abs)) * 0.55)), 1);
+      opacity: clamp(0, calc((2.6 - var(--abs)) * 1.5), 1);
+      transform: scale(max(calc(1.1 - var(--abs) * 0.32), 0.6));
     }
   }
 
-  /* El disco asoma por la derecha solo en la caja central. */
-  .disc-peek {
-    transform: translateX(calc(max(0, 1 - var(--abs) * 2) * 46%));
+  /* Detalle. Al abrir: la lista se desvanece, entra la funda, el disco sale rodando hasta la mitad y
+     aparece el texto. Al cerrar, al revés: el disco vuelve a la funda y luego se va la funda. */
+  .browse {
+    transition: opacity 0.35s ease;
+  }
+  [data-open] .browse {
+    opacity: 0;
+  }
+  .detail {
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity 0.3s ease 0.5s,
+      visibility 0s 0.8s;
+  }
+  [data-open] .detail {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+  }
+  .sleeve {
+    box-shadow: 0 24px 40px -18px color-mix(in srgb, var(--color-ink) 70%, transparent);
+    transform: translateX(-60vw);
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.35s;
+  }
+  [data-open] .sleeve {
+    transform: none;
+    transition-delay: 0s;
+  }
+  .detail-disc {
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  [data-open] .detail-disc {
+    transform: translateX(50%) rotate(140deg);
+    transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.45s;
+  }
+  .detail-disc :global(.vinyl) {
+    width: 100%;
+    height: 100%;
+  }
+  .detail-text {
+    opacity: 0;
+    transform: translateY(1rem);
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease;
+  }
+  [data-open] .detail-text {
+    opacity: 1;
+    transform: none;
+    transition-duration: 0.4s;
+    transition-delay: 0.6s;
+  }
+  /* Disco sonando: gira (unos 3 s por vuelta, más lento que un vinilo real para que se vea la portada). */
+  [data-spinning] :global(.vinyl) {
+    animation: spin-record 3s linear infinite;
+  }
+  @keyframes spin-record {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-spinning] :global(.vinyl) {
+      animation: none;
+    }
+    .browse,
+    .detail,
+    .sleeve,
+    .detail-disc,
+    .detail-text {
+      transition: none !important;
+    }
   }
 
-  .lift {
-    transition: transform 0.3s ease-out;
-  }
-  @media (hover: hover) and (min-width: 1024px) {
-    .cd:hover .lift {
-      transform: translateY(-12px) rotate(-2deg);
-    }
-    .cd:hover .hover-info {
-      display: flex;
-    }
-    .cd:hover :global(.jewel-shine) {
-      background-position: 100% 100%;
-    }
-  }
   /* Celdas del panel de aeropuerto (creadas por JS: :global). */
   :global(.flap-word) {
     white-space: nowrap;
   }
   :global(.flap-cell) {
     display: inline-grid;
+    perspective: 400px;
   }
   :global(.flap-cell > span) {
     grid-area: 1 / 1;
@@ -188,12 +253,6 @@ const circle = "flex items-center justify-center rounded-full";
   }
   :global(.flap-sizer) {
     visibility: hidden;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .lift {
-      transition: none;
-    }
   }
 </style>
 
@@ -203,8 +262,9 @@ const circle = "flex items-center justify-center rounded-full";
   const slots = [...track.children] as HTMLElement[];
   const dots = [...root.querySelectorAll<HTMLElement>("[data-dot]")];
   const title = root.querySelector<HTMLElement>("[data-info-title]")!;
-  const flapEl = root.querySelector<HTMLElement>("[data-flap]")!;
-  const meta = root.querySelector<HTMLElement>("[data-info-meta]")!;
+  const titleVisual = root.querySelector<HTMLElement>("[data-title-visual]")!;
+  const year = root.querySelector<HTMLElement>("[data-info-year]")!;
+  const roles = root.querySelector<HTMLElement>("[data-info-roles]")!;
   const link = root.querySelector<HTMLAnchorElement>("[data-link]")!;
   const play = root.querySelector<HTMLButtonElement>("[data-main-play]")!;
   const prev = root.querySelector<HTMLButtonElement>("[data-prev]")!;
@@ -216,135 +276,78 @@ const circle = "flex items-center justify-center rounded-full";
   // scrollLeft que deja el slot i en el centro de la pista.
   const centerOf = (i: number) => slots[i].offsetLeft + slots[i].offsetWidth / 2 - track.clientWidth / 2;
 
-  // Centra la canción i con una animación propia: lenta y con aceleración/frenada suaves (ease-in-out),
+  // Centra la canción i con una animación propia: arranca rápido y frena suave (ease-out), para que responda al clic,
   // sin scroll-snap (el snap peleaba con el scroll suave del navegador y daba tirones).
   let glide = 0;
   let gliding = false;
-  const easeInOut = (p: number) => (p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2);
+  const easeOut = (p: number) => 1 - (1 - p) ** 3;
 
   function go(i: number) {
     cancelAnimationFrame(glide);
-    holdUntil = performance.now() + 3000;
     track.style.scrollSnapType = "none";
+    const target = Math.max(0, Math.min(slots.length - 1, i));
+    djTo(target, 250);
     const from = track.scrollLeft;
-    const distance = centerOf(Math.max(0, Math.min(slots.length - 1, i))) - from;
+    const distance = centerOf(target) - from;
     if (reducedMotion.matches) {
       track.scrollLeft = from + distance;
       return;
     }
-    // 0,8 s para la vecina; algo más si está más lejos (máx. 1,6 s).
-    const duration = Math.min(1600, 500 + (Math.abs(distance) / slots[0].offsetWidth) * 300);
+    // 0,45 s para la vecina; algo más si está más lejos (máx. 0,9 s).
+    const duration = Math.min(900, 300 + (Math.abs(distance) / slots[0].offsetWidth) * 150);
     const start = performance.now();
     gliding = true;
     const step = (now: number) => {
       const p = Math.min(1, (now - start) / duration);
-      track.scrollLeft = from + distance * easeInOut(p);
+      track.scrollLeft = from + distance * easeOut(p);
       if (p < 1) glide = requestAnimationFrame(step);
       else gliding = false;
     };
     glide = requestAnimationFrame(step);
   }
 
-  // Movimiento continuo: la pista avanza sola (una canción cada 6 s) con requestAnimationFrame.
-  // Se para con el cursor encima de la pista, con foco de teclado en ella, mientras suena una canción,
-  // con el botón de pausa o si el usuario pidió reducir movimiento. Tras tocarla, deslizarla o usar
-  // las flechas, espera 3 s y sigue.
-  const autoToggle = root.querySelector<HTMLButtonElement>("[data-auto-toggle]")!;
-  const autoLabel = autoToggle.querySelector<HTMLElement>("[data-auto-label]")!;
-  const SECONDS_PER_SONG = 6;
-  let hovering = false;
-  let focused = false;
-  let songPlaying = false;
-  let autoPaused = reducedMotion.matches;
-  let holdUntil = 0;
-  let running = false;
-  let position = 0; // scrollLeft con decimales (el navegador puede redondear)
-  let last = 0;
-
-  // Pausa temporal al deslizar con el dedo o la rueda: corta la animación y vuelve el scroll-snap
-  // para que el gesto termine con una caja centrada.
+  // Al deslizar con el dedo o la rueda: corta la animación y vuelve el scroll-snap
+  // para que el gesto termine con un disco centrado.
   function hold() {
     cancelAnimationFrame(glide);
     gliding = false;
-    holdUntil = performance.now() + 3000;
     track.style.scrollSnapType = "";
   }
 
-  function loop(now: number) {
-    const shouldRun = !hovering && !focused && !songPlaying && !gliding && !autoPaused && now > holdUntil;
-    if (shouldRun && !running) {
-      // Al arrancar: sin snap (frenaría el avance) y partiendo de donde esté la pista.
-      track.style.scrollSnapType = "none";
-      position = track.scrollLeft;
-    }
-    running = shouldRun;
-    if (running) {
-      const dt = Math.min((now - last) / 1000, 0.1);
-      position += (slots[0].offsetWidth / SECONDS_PER_SONG) * dt;
-      // Bucle infinito: al llegar a la tercera copia, vuelve una copia atrás (mismo aspecto, no se nota).
-      const period = centerOf(n) - centerOf(0);
-      if (position > centerOf(2 * n)) position -= period;
-      track.scrollLeft = position;
-    }
-    last = now;
-    requestAnimationFrame(loop);
-  }
-
-  function setAutoPaused(value: boolean) {
-    autoPaused = value;
-    autoToggle.toggleAttribute("data-paused", value);
-    autoLabel.textContent = value ? autoToggle.dataset.resumeLabel! : autoToggle.dataset.pauseLabel!;
-  }
-
-  // Hover = navegar con el cursor, no hacer scroll de la página. Al hacer scroll las portadas pasan
-  // bajo un cursor quieto y el navegador lanza eventos de ratón; esos no cuentan. Solo cuenta mover
-  // el ratón de verdad (movementX/Y) y no justo después de un scroll de página (150 ms).
-  let lastPageScroll = 0;
-  const isPageScrolling = () => performance.now() - lastPageScroll < 150;
-  addEventListener(
-    "scroll",
-    () => {
-      lastPageScroll = performance.now();
-      hovering = false; // Si haces scroll con el cursor encima, el carrusel sigue moviéndose.
-    },
-    { passive: true },
-  );
-  const isRealMouseMove = (e: PointerEvent) => e.pointerType === "mouse" && (e.movementX || e.movementY) && !isPageScrolling();
-
-  // Solo la pista: el embed de Spotify queda fuera (al hacer clic dentro del iframe el foco se quedaría allí).
-  // Portada visible bajo el cursor (o null): los huecos de la pista y las cajas casi transparentes de los extremos no cuentan.
+  // Disco visible bajo el cursor (o null): los huecos de la pista y los discos casi transparentes de los extremos no cuentan.
   const coverAt = (e: Event) => {
     const cd = (e.target as Element).closest<HTMLElement>(".cd");
     return cd && parseFloat(getComputedStyle(cd).opacity) > 0.1 ? cd : null;
   };
-  track.addEventListener("pointermove", (e) => {
-    if (isRealMouseMove(e)) hovering = coverAt(e) !== null;
-  });
-  track.addEventListener("pointerleave", () => (hovering = false));
-  track.addEventListener("focus", () => (focused = track.matches(":focus-visible")));
-  track.addEventListener("blur", () => (focused = false));
   track.addEventListener("touchstart", hold, { passive: true });
   // Solo la rueda horizontal (trackpad) mueve el carrusel; la vertical es scroll de página.
   track.addEventListener("wheel", (e) => Math.abs(e.deltaX) > Math.abs(e.deltaY) && hold(), { passive: true });
-  // El reproductor avisa al empezar a sonar y al pausar o acabar la canción.
-  document.addEventListener("player:state", (e) => (songPlaying = (e as CustomEvent<boolean>).detail));
-  autoToggle.addEventListener("click", () => setAutoPaused(!autoPaused));
-  setAutoPaused(autoPaused);
 
-  // Panel de aeropuerto ("split-flap"): cada letra gira mostrando caracteres al azar hasta la definitiva,
-  // en cascada de izquierda a derecha. Interrumpible: un cambio nuevo cancela el anterior.
-  // Ritmo: 50 ms entre letras (máx. 700 ms), un giro cada 90 ms; un título largo tarda ~1,2 s.
-  // Cada celda tiene dos capas: la letra final invisible (fija el ancho) y la cara que gira encima.
+  // Cambio de título: scroll + panel de aeropuerto. El viejo sube y sale por arriba mientras el nuevo entra
+  // por debajo, y en el nuevo cada letra gira mostrando caracteres al azar hasta la definitiva (cascada de
+  // izquierda a derecha, 30 ms entre letras, máx. 400 ms; 2-3 giros de 60 ms), con un destello naranja al
+  // quedarse fija. Interrumpible: un cambio nuevo quita el título que se iba y cancela los giros pendientes.
   const FLAP_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
   const randomChar = () => FLAP_CHARS[Math.floor(Math.random() * FLAP_CHARS.length)];
+  const accent = getComputedStyle(document.documentElement).getPropertyValue("--color-accent");
   let flapTimers: number[] = [];
 
-  function flap(text: string) {
+  function rollTitle(text: string) {
     flapTimers.forEach(clearTimeout);
     flapTimers = [];
+    titleVisual.querySelectorAll("[data-leaving]").forEach((el) => el.remove());
+    const old = titleVisual.lastElementChild as HTMLElement | null;
+    const next = document.createElement("span");
+    if (!old || reducedMotion.matches) {
+      next.textContent = text;
+      titleVisual.replaceChildren(next);
+      return;
+    }
+    // Por palabras (nowrap) separadas por espacios reales, para que el título pueda partirse en líneas. Cada
+    // letra apila la definitiva invisible (fija el ancho) y la cara que gira encima.
     let index = 0;
-    // Por palabras (nowrap) separadas por espacios reales, para que el título pueda partirse en líneas.
-    const words = text.split(" ").map((word) => {
+    text.split(" ").forEach((word, w) => {
+      if (w) next.append(" ");
       const wordEl = document.createElement("span");
       wordEl.className = "flap-word";
       for (const ch of word) {
@@ -354,41 +357,54 @@ const circle = "flex items-center justify-center rounded-full";
         sizer.className = "flap-sizer";
         sizer.textContent = ch;
         const face = document.createElement("span");
-        face.className = "flap-face";
         face.textContent = ch;
         cell.append(sizer, face);
         wordEl.append(cell);
-
         // Solo giran letras y números; la puntuación aparece tal cual.
-        if (!reducedMotion.matches && /[\p{L}\p{N}]/u.test(ch)) {
+        if (/[\p{L}\p{N}]/u.test(ch)) {
           face.textContent = randomChar();
-          const flips = 3 + Math.floor(Math.random() * 3);
-          const start = Math.min(index * 50, 700);
+          const flips = 2 + Math.floor(Math.random() * 2);
+          const start = Math.min(index * 30, 400);
           for (let f = 0; f <= flips; f++) {
             flapTimers.push(
               window.setTimeout(() => {
                 face.textContent = f === flips ? ch : randomChar();
-                face.animate([{ transform: "perspective(400px) rotateX(-80deg)" }, { transform: "none" }], {
-                  duration: 100,
-                  easing: "ease-out",
-                });
-              }, start + f * 90),
+                face.animate([{ transform: "rotateX(-80deg)" }, { transform: "none" }], { duration: 70, easing: "ease-out" });
+                if (f === flips) face.animate([{ color: accent, offset: 0 }], { duration: 400, easing: "ease-out" });
+              }, start + f * 60),
             );
           }
         }
         index++;
       }
-      return wordEl;
+      next.append(wordEl);
     });
-    flapEl.replaceChildren(...words.flatMap((w, i) => (i ? [document.createTextNode(" "), w] : [w])));
+
+    old.setAttribute("data-leaving", "");
+    titleVisual.append(next);
+    const timing = { duration: 350, easing: "cubic-bezier(.2,.7,.2,1)" };
+    old.animate([{ transform: "none", opacity: 1 }, { transform: "translateY(-100%)", opacity: 0 }], timing).finished.then(() => old.remove(), () => {});
+    next.animate([{ transform: "translateY(100%)", opacity: 0 }, { transform: "none", opacity: 1 }], timing);
   }
 
+
   function setActive(i: number) {
+    // Mismo título (salto entre copias de la pista): sin animación.
+    const changed = i % n !== active % n;
     active = i;
     const song = slots[i].dataset;
     title.textContent = song.title!;
-    flap(song.title!);
-    meta.textContent = song.meta!;
+    if (changed) rollTitle(song.title!);
+    year.textContent = song.year!;
+    // Cada cargo es indivisible: la línea solo se corta entre cargos.
+    roles.replaceChildren(
+      ...song.roles!.split(" · ").flatMap((r, j, all) => {
+        const part = document.createElement("span");
+        part.className = "whitespace-nowrap";
+        part.textContent = j < all.length - 1 ? `${r} ·` : r;
+        return [part, " "];
+      }),
+    );
     link.href = song.url!;
     play.dataset.play = song.uri;
     play.dataset.title = song.title;
@@ -397,16 +413,29 @@ const circle = "flex items-center justify-center rounded-full";
     dots.forEach((dot, j) => dot.toggleAttribute("data-active", j === i % n));
   }
 
+  // Modo DJ: si ya sonaba otra canción, cambia a la del disco i. Si no sonaba nada, no empieza nada
+  // (el audio solo arranca con un clic en reproducir). Con flechas, teclado o clic se pide al instante
+  // (250 ms tras el último clic), así Spotify carga mientras el disco se desliza; al deslizar con el
+  // dedo, cuando el scroll se para.
+  let djTimer: number | undefined;
+  function djTo(i: number, delay: number) {
+    clearTimeout(djTimer);
+    const uri = slots[i].dataset.uri!;
+    djTimer = window.setTimeout(() => {
+      if (playingUri && playingUri !== uri) document.dispatchEvent(new CustomEvent("player:play", { detail: uri }));
+    }, delay);
+  }
+
   // Si al parar quedamos en la primera o la tercera copia, salta a la misma canción de la copia central.
   // Las copias son idénticas, así que el salto no se ve y siempre queda pista a ambos lados.
   function recenter() {
-    if (running || (active >= n && active < 2 * n)) return;
+    if (gliding || (active >= n && active < 2 * n)) return;
     const shift = active < n ? n : -n;
     track.scrollLeft += centerOf(active + shift) - centerOf(active);
     update();
   }
 
-  // Calcula la distancia de cada caja al centro y actualiza las variables CSS de la perspectiva.
+  // Calcula la distancia de cada disco al centro (--abs) para la escala y la opacidad del CSS.
   function update() {
     const middle = track.scrollLeft + track.clientWidth / 2;
     let nearest = 0;
@@ -415,7 +444,6 @@ const circle = "flex items-center justify-center rounded-full";
       const offset = (slot.offsetLeft + slot.offsetWidth / 2 - middle) / slot.offsetWidth;
       const abs = Math.abs(offset);
       slot.style.setProperty("--abs", abs.toFixed(3));
-      slot.style.setProperty("--dir", String(Math.sign(offset)));
       slot.style.zIndex = String(100 - Math.round(abs * 10));
       if (abs < best) [best, nearest] = [abs, i];
     });
@@ -429,7 +457,10 @@ const circle = "flex items-center justify-center rounded-full";
     frame = requestAnimationFrame(update);
     // Sin eventos de scroll durante 150 ms = el desplazamiento (dedo, inercia o flechas) ha terminado.
     clearTimeout(settle);
-    settle = window.setTimeout(recenter, 150);
+    settle = window.setTimeout(() => {
+      recenter();
+      if (!gliding) djTo(active, 0);
+    }, 150);
   }, { passive: true });
   addEventListener("resize", () => {
     track.scrollLeft = centerOf(active);
@@ -443,37 +474,64 @@ const circle = "flex items-center justify-center rounded-full";
     e.preventDefault();
     go(active + (e.key === "ArrowRight" ? 1 : -1));
   });
-  // Tocar o pulsar una caja que no es la central la centra.
-  slots.forEach((slot, i) => slot.addEventListener("click", (e) => coverAt(e) && go(i)));
-
-  // Al dar play, la canción se desliza al centro igual que con el ratón (el avance continuo
-  // puede haberla dejado a medio camino). Botón de una caja: esa caja; botón principal: la activa.
-  root.addEventListener("click", (e) => {
-    const button = (e.target as Element).closest("[data-play]");
-    if (!button) return;
-    const slot = button.closest<HTMLElement>(".slot");
-    go(slot ? slots.indexOf(slot) : active);
-  });
-
-  // Con ratón: dejar el cursor 250 ms sobre una caja la lleva al centro.
-  // Solo cuenta movimiento real del ratón (movementX/Y), no las cajas que pasan bajo un cursor quieto,
-  // para que al centrar no se encadene con la siguiente caja que queda debajo.
-  let hoverTimer: number | undefined;
-  slots.forEach((slot, i) => {
-    slot.addEventListener("pointermove", (e) => {
-      if (!isRealMouseMove(e)) return;
-      clearTimeout(hoverTimer);
+  // Tocar un disco lateral lo centra; tocar el central abre su detalle.
+  slots.forEach((slot, i) =>
+    slot.addEventListener("click", (e) => {
       if (!coverAt(e)) return;
-      // También la activa: el avance continuo puede haberla dejado a medio camino.
-      if (Math.abs(track.scrollLeft - centerOf(i)) > 1) hoverTimer = window.setTimeout(() => go(i), 250);
-    });
-    slot.addEventListener("pointerleave", () => clearTimeout(hoverTimer));
+      if (i === active) openDetail();
+      go(i);
+    }),
+  );
+
+  // Detalle de la canción activa: copia su disco y su portada, y mueve el foco al botón de volver.
+  const browse = root.querySelector<HTMLElement>("[data-browse]")!;
+  const detail = root.querySelector<HTMLElement>("[data-detail]")!;
+  const closeButton = detail.querySelector<HTMLButtonElement>("[data-close]")!;
+  const detailPlay = detail.querySelector<HTMLButtonElement>("[data-detail-play]")!;
+  const detailLink = detail.querySelector<HTMLAnchorElement>("[data-detail-link]")!;
+  const sleeve = detail.querySelector<HTMLImageElement>("[data-sleeve]")!;
+
+  function openDetail() {
+    const slot = slots[active];
+    const song = slot.dataset;
+    const vinyl = slot.querySelector<HTMLElement>(".vinyl")!;
+    const img = vinyl.querySelector("img")!;
+    detail.querySelector("[data-detail-disc]")!.replaceChildren(vinyl.cloneNode(true));
+    sleeve.src = img.currentSrc || img.src;
+    detail.querySelector("[data-detail-title]")!.textContent = song.title!;
+    detail.querySelector("[data-detail-meta]")!.textContent = song.meta!;
+    detailLink.href = song.url!;
+    detailPlay.dataset.play = song.uri;
+    detailPlay.dataset.title = song.title;
+    detail.toggleAttribute("data-spinning", playingUri !== "" && playingUri === song.uri);
+    document.dispatchEvent(new Event("player:sync"));
+    root.toggleAttribute("data-open", true);
+    browse.inert = true;
+    detail.inert = false;
+    closeButton.focus({ preventScroll: true });
+  }
+
+  function closeDetail() {
+    root.removeAttribute("data-open");
+    detail.inert = true;
+    browse.inert = false;
+    track.focus({ preventScroll: true });
+  }
+  closeButton.addEventListener("click", closeDetail);
+  detail.addEventListener("keydown", (e) => e.key === "Escape" && closeDetail());
+  track.addEventListener("keydown", (e) => e.key === "Enter" && openDetail());
+
+  // El disco que suena gira (en el carrusel y en el detalle).
+  let playingUri = "";
+  document.addEventListener("player:state", (e) => {
+    playingUri = (e as CustomEvent<string>).detail;
+    slots.forEach((slot) => slot.toggleAttribute("data-spinning", playingUri !== "" && slot.dataset.uri === playingUri));
+    detail.toggleAttribute("data-spinning", playingUri !== "" && detailPlay.dataset.play === playingUri);
   });
+
+  // Al dar play, la canción activa termina de centrarse (el deslizamiento puede haberla dejado a medio camino).
+  play.addEventListener("click", () => go(active));
 
   track.scrollLeft = centerOf(active);
   update();
-  requestAnimationFrame((now) => {
-    last = now;
-    loop(now);
-  });
 </script>
