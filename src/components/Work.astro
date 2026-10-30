@@ -35,7 +35,7 @@ const circle = "flex items-center justify-center rounded-full";
       <h3 class="min-h-[2.5em] font-display text-3xl font-semibold uppercase leading-tight lg:min-h-0 lg:text-[38px]">
         <!-- Texto real para lectores de pantalla; el panel de aeropuerto es solo visual. -->
         <span data-info-title class="sr-only">{first.title}</span>
-        <span data-flap aria-hidden="true">{first.title}</span>
+        <span data-flap aria-hidden="true" class="inline-block">{first.title}</span>
       </h3>
       <p data-info-meta class="min-h-[3em] text-base opacity-80 md:min-h-[calc(3em+0.5rem)] md:max-w-xs md:pt-2 md:text-right">{first.meta}</p>
     </div>
@@ -321,9 +321,18 @@ const circle = "flex items-center justify-center rounded-full";
   const randomChar = () => FLAP_CHARS[Math.floor(Math.random() * FLAP_CHARS.length)];
   let flapTimers: number[] = [];
 
-  function flap(text: string) {
+  const accent = getComputedStyle(document.documentElement).getPropertyValue("--color-accent");
+
+  // dir: 1 si se avanza, -1 si se retrocede, 0 sin dirección. El título entra desde ese lado.
+  function flap(text: string, dir = 0) {
     flapTimers.forEach(clearTimeout);
     flapTimers = [];
+    if (dir && !reducedMotion.matches) {
+      flapEl.animate([{ transform: `translateX(${dir * 0.6}em)`, opacity: 0.3 }, { transform: "none", opacity: 1 }], {
+        duration: 350,
+        easing: "cubic-bezier(.2,.7,.2,1)",
+      });
+    }
     let index = 0;
     // Por palabras (nowrap) separadas por espacios reales, para que el título pueda partirse en líneas.
     const words = text.split(" ").map((word) => {
@@ -354,6 +363,8 @@ const circle = "flex items-center justify-center rounded-full";
                   duration: 100,
                   easing: "ease-out",
                 });
+                // Destello: al quedarse fija, la letra se enciende en naranja y vuelve a su color.
+                if (f === flips) face.animate([{ color: accent, offset: 0 }], { duration: 400, easing: "ease-out" });
               }, start + f * 90),
             );
           }
@@ -366,10 +377,14 @@ const circle = "flex items-center justify-center rounded-full";
   }
 
   function setActive(i: number) {
+    // Dirección del cambio por canción (no por copia de la pista): el camino más corto en el bucle.
+    const step = ((i % n) - (active % n) + n) % n;
+    const dir = step === 0 ? 0 : step <= n / 2 ? 1 : -1;
     active = i;
     const song = slots[i].dataset;
     title.textContent = song.title!;
-    flap(song.title!);
+    // Mismo título (salto entre copias de la pista): sin animación.
+    if (dir) flap(song.title!, dir);
     meta.textContent = song.meta!;
     link.href = song.url!;
     play.dataset.play = song.uri;
