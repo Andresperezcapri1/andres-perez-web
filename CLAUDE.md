@@ -90,7 +90,7 @@ https://dataconale.com/ — se toma el ritmo y las ideas de interacción: titula
 | — | **Hero** | `ink` | Tipo cartel a pantalla completa: nombre a ancho completo, foto circular en medio y la cinta cruzándolo. Ver orden abajo. |
 | — | **Cinta** | `accent` | Marquee de servicios fina (12-14 px), dentro del hero, inclinada −3°: por encima del nombre y por debajo de la foto. |
 | 02 | **Sobre mí** | `ink` + `bone/5` | Retrato (420×520) a la izquierda y texto a la derecha; título "Hola, soy *Andrés.*"; tres pills de cargos. Móvil: título, foto, texto, pills. |
-| 03 | **Trabajos** | `accent` / `ink` (alterna por canción) | Carrusel de vinilos con vista de detalle funda + disco (sección 6) y embed de Spotify. |
+| 03 | **Trabajos** | `ink` | Carrusel de vinilos con vista de detalle funda + disco (sección 6) y embed de Spotify. |
 | 04 | **Método de trabajo** | `ink` | Título "Cómo *trabajo.*"; 4 pasos numerados 01-04 en `accent` con línea superior `bone/40`. Escritorio: 4 columnas. Móvil: lista vertical. |
 | 05 | **Contacto** | `accent` | Titular "Hagamos *música.*" (propuesta de copy); email grande con botón **Copiar**; móvil con `tel:` en el teléfono; redes. Sin formulario. |
 | — | **Footer** | `ink` | "© 2026 Andrés Pérez" y "Volver arriba ↑". |
@@ -125,7 +125,7 @@ Todas las canciones: productor, compositor e ingeniero de sonido. Título, año 
 ### Diseño V4 (oct. 2026, carrusel de vinilos; sustituye al carrusel de CDs)
 - **Vinilo** (`Vinyl.astro`): portada impresa en círculo, borde con surcos, anillo de etiqueta, agujero y brillo.
 - **Carrusel:** disco central grande y vecinos más pequeños (sin giro 3D); los extremos se desvanecen. Encima, título (Oswald 38 px, panel de aeropuerto) a la izquierda y año/roles a la derecha. Debajo, flechas ←/→, reproducir (64 px) y "Abrir en Spotify". Móvil: un disco central (224 px) con los vecinos asomando y puntos de posición. Sin avance automático.
-- **Fondo por canción:** alterna `accent` (texto `ink`) e `ink` (texto `bone`, palabra serif en `accent`), con fundido de 0,6 s.
+- **Fondo:** `ink` fijo, texto `bone`, palabra serif en `accent`; botón reproducir `accent` con triángulo `ink` (se probó alternar `accent`/`ink` por canción y se descartó, oct. 2026).
 - **Detalle:** tocar el disco central (o Enter en la pista) desvanece el carrusel; entra la funda por la izquierda y el disco sale rodando hasta la mitad; al lado, título, año/roles, reproducir y "Abrir en Spotify". "←" o Escape vuelven y el foco regresa a la pista.
 - **Sonando:** el disco de la canción que suena gira (3 s por vuelta). **Modo DJ:** si suena una canción y cambias de disco, al quedarte 0,6 s en el nuevo se para la actual y empieza la nueva; si no sonaba nada, no empieza nada.
 - Todo respeta `prefers-reduced-motion` (sin transiciones ni giro). Objetivos táctiles ≥ 44 px.
