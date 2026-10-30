@@ -92,4 +92,9 @@ const t = ui[lang];
     const button = (e.target as Element).closest<HTMLElement>("[data-play]");
     if (button) play(button.dataset.play!);
   });
+  // Cambio pedido por el carrusel (modo DJ): solo cambia de canción, nunca pausa la que ya está cargada.
+  document.addEventListener("player:play", (e) => {
+    const uri = (e as CustomEvent<string>).detail;
+    if (uri !== current) play(uri);
+  });
 </script>

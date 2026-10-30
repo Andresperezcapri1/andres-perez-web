@@ -274,8 +274,10 @@ const circle = "flex items-center justify-center rounded-full";
   function go(i: number) {
     cancelAnimationFrame(glide);
     track.style.scrollSnapType = "none";
+    const target = Math.max(0, Math.min(slots.length - 1, i));
+    djTo(target, 250);
     const from = track.scrollLeft;
-    const distance = centerOf(Math.max(0, Math.min(slots.length - 1, i))) - from;
+    const distance = centerOf(target) - from;
     if (reducedMotion.matches) {
       track.scrollLeft = from + distance;
       return;
@@ -374,15 +376,20 @@ const circle = "flex items-center justify-center rounded-full";
     // El reproductor actualiza icono y etiqueta (play/pausa) del botón principal.
     document.dispatchEvent(new Event("player:sync"));
     dots.forEach((dot, j) => dot.toggleAttribute("data-active", j === i % n));
-    // Modo DJ: si ya sonaba otra canción, al quedarse 0,6 s en este disco cambia a la suya.
-    // Si no sonaba nada, no empieza nada (el audio solo arranca con un clic en reproducir).
-    // La espera evita cargar en Spotify cada disco que pasa al deslizar o con las flechas.
-    clearTimeout(djTimer);
-    djTimer = window.setTimeout(() => {
-      if (playingUri && playingUri !== slots[active].dataset.uri) play.click();
-    }, 600);
   }
+
+  // Modo DJ: si ya sonaba otra canción, cambia a la del disco i. Si no sonaba nada, no empieza nada
+  // (el audio solo arranca con un clic en reproducir). Con flechas, teclado o clic se pide al instante
+  // (250 ms tras el último clic), así Spotify carga mientras el disco se desliza; al deslizar con el
+  // dedo, cuando el scroll se para.
   let djTimer: number | undefined;
+  function djTo(i: number, delay: number) {
+    clearTimeout(djTimer);
+    const uri = slots[i].dataset.uri!;
+    djTimer = window.setTimeout(() => {
+      if (playingUri && playingUri !== uri) document.dispatchEvent(new CustomEvent("player:play", { detail: uri }));
+    }, delay);
+  }
 
   // Si al parar quedamos en la primera o la tercera copia, salta a la misma canción de la copia central.
   // Las copias son idénticas, así que el salto no se ve y siempre queda pista a ambos lados.
@@ -415,7 +422,10 @@ const circle = "flex items-center justify-center rounded-full";
     frame = requestAnimationFrame(update);
     // Sin eventos de scroll durante 150 ms = el desplazamiento (dedo, inercia o flechas) ha terminado.
     clearTimeout(settle);
-    settle = window.setTimeout(recenter, 150);
+    settle = window.setTimeout(() => {
+      recenter();
+      if (!gliding) djTo(active, 0);
+    }, 150);
   }, { passive: true });
   addEventListener("resize", () => {
     track.scrollLeft = centerOf(active);
