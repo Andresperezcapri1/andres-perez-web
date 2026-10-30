@@ -29,15 +29,16 @@ const circle = "flex items-center justify-center rounded-full";
   <div data-carousel class="relative mt-10 md:mt-16">
     <!-- Vista de lista (carrusel). Al abrir el detalle se desvanece y queda inerte. -->
     <div data-browse class="browse">
-    <!-- Canción activa: título a la izquierda (panel de aeropuerto) y año y roles a la derecha, como en el ejemplo. -->
+    <!-- Canción activa: título a la izquierda y año y roles a la derecha, como en el ejemplo. Cambian con un fundido cruzado:
+         el texto viejo y el nuevo se apilan en la misma celda de la rejilla ([&>*]:[grid-area:1/1]). -->
     <!-- Altura reservada (título: 2 líneas hasta 1024 px; roles: 2 líneas) para que los discos no suban ni bajen al cambiar de canción. -->
     <div aria-live="polite" class="mx-auto flex max-w-7xl flex-col gap-2 px-6 md:flex-row md:items-start md:justify-between md:gap-12 md:px-16">
       <h3 class="min-h-[2.5em] font-display text-3xl font-semibold uppercase leading-tight lg:min-h-0 lg:text-[38px]">
-        <!-- Texto real para lectores de pantalla; el panel de aeropuerto es solo visual. -->
+        <!-- Texto real para lectores de pantalla; la copia visible es la que hace el fundido. -->
         <span data-info-title class="sr-only">{first.title}</span>
-        <span data-flap aria-hidden="true" class="inline-block">{first.title}</span>
+        <span data-title-visual aria-hidden="true" class="grid [&>*]:[grid-area:1/1]"><span>{first.title}</span></span>
       </h3>
-      <p data-info-meta class="min-h-[3em] text-base opacity-80 md:min-h-[calc(3em+0.5rem)] md:max-w-xs md:pt-2 md:text-right">{first.meta}</p>
+      <p data-info-meta class="grid min-h-[3em] text-base opacity-80 md:min-h-[calc(3em+0.5rem)] md:max-w-xs md:pt-2 md:text-right [&>*]:[grid-area:1/1]"><span>{first.meta}</span></p>
     </div>
 
     <!-- Pista con scroll-snap: se desliza con el dedo; el JS solo calcula escala y opacidad según la posición. -->
@@ -230,32 +231,16 @@ const circle = "flex items-center justify-center rounded-full";
     }
   }
 
-  /* Celdas del panel de aeropuerto (creadas por JS: :global). */
-  :global(.flap-word) {
-    white-space: nowrap;
-  }
-  :global(.flap-cell) {
-    display: inline-grid;
-    perspective: 400px;
-  }
-  :global(.flap-cell > span) {
-    grid-area: 1 / 1;
-    text-align: center;
-  }
-  :global(.flap-sizer) {
-    visibility: hidden;
-  }
-
 </style>
 
 <script>
-  import { animate, spring } from "animejs";
+  import { animate } from "animejs";
   const root = document.querySelector<HTMLElement>("[data-carousel]")!;
   const track = root.querySelector<HTMLElement>("[data-track]")!;
   const slots = [...track.children] as HTMLElement[];
   const dots = [...root.querySelectorAll<HTMLElement>("[data-dot]")];
   const title = root.querySelector<HTMLElement>("[data-info-title]")!;
-  const flapEl = root.querySelector<HTMLElement>("[data-flap]")!;
+  const titleVisual = root.querySelector<HTMLElement>("[data-title-visual]")!;
   const meta = root.querySelector<HTMLElement>("[data-info-meta]")!;
   const link = root.querySelector<HTMLAnchorElement>("[data-link]")!;
   const play = root.querySelector<HTMLButtonElement>("[data-main-play]")!;
@@ -315,66 +300,23 @@ const circle = "flex items-center justify-center rounded-full";
   // Solo la rueda horizontal (trackpad) mueve el carrusel; la vertical es scroll de página.
   track.addEventListener("wheel", (e) => Math.abs(e.deltaX) > Math.abs(e.deltaY) && hold(), { passive: true });
 
-  // Panel de aeropuerto ("split-flap") con anime.js: cada letra gira mostrando caracteres al azar y la
-  // definitiva cae con un muelle (frena y rebota un poco), en cascada desde el lado hacia el que avanzas.
-  // Interrumpible: un cambio nuevo cancela el anterior. Ritmo: 50 ms entre letras (máx. 700 ms), un giro
-  // cada 90 ms; un título largo tarda ~1,3 s. Cada celda tiene dos capas: la letra final invisible (fija
-  // el ancho) y la cara que gira encima.
-  const FLAP_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-  const randomChar = () => FLAP_CHARS[Math.floor(Math.random() * FLAP_CHARS.length)];
-  const flipSpring = spring({ bounce: 0.45, duration: 450 });
-  const accent = getComputedStyle(document.documentElement).getPropertyValue("--color-accent");
-  let flapTimers: number[] = [];
-
-  // dir: 1 si se avanza, -1 si se retrocede, 0 sin dirección. El título entra desde ese lado.
-  function flap(text: string, dir = 0) {
-    flapTimers.forEach(clearTimeout);
-    flapTimers = [];
-    const faces: [HTMLElement, string][] = [];
-    // Por palabras (nowrap) separadas por espacios reales, para que el título pueda partirse en líneas.
-    const words = text.split(" ").map((word) => {
-      const wordEl = document.createElement("span");
-      wordEl.className = "flap-word";
-      for (const ch of word) {
-        const cell = document.createElement("span");
-        cell.className = "flap-cell";
-        const sizer = document.createElement("span");
-        sizer.className = "flap-sizer";
-        sizer.textContent = ch;
-        const face = document.createElement("span");
-        face.textContent = ch;
-        cell.append(sizer, face);
-        wordEl.append(cell);
-        // Solo giran letras y números; la puntuación aparece tal cual.
-        if (/[\p{L}\p{N}]/u.test(ch)) faces.push([face, ch]);
-      }
-      return wordEl;
-    });
-    flapEl.replaceChildren(...words.flatMap((w, i) => (i ? [document.createTextNode(" "), w] : [w])));
-    if (reducedMotion.matches) return;
-
-    if (dir) animate(flapEl, { x: [`${dir * 0.6}em`, 0], opacity: [0.3, 1], duration: 350, ease: "outQuart" });
-    faces.forEach(([face, ch], i) => {
-      face.textContent = randomChar();
-      const flips = 3 + Math.floor(Math.random() * 3);
-      const order = dir < 0 ? faces.length - 1 - i : i;
-      const start = Math.min(order * 50, 700);
-      for (let f = 0; f <= flips; f++) {
-        flapTimers.push(
-          window.setTimeout(() => {
-            if (f < flips) {
-              face.textContent = randomChar();
-              animate(face, { rotateX: [-80, 0], duration: 90, ease: "outQuad" });
-              return;
-            }
-            // Letra definitiva: giro con muelle y destello naranja que vuelve a su color.
-            face.textContent = ch;
-            animate(face, { rotateX: [-110, 0], ease: flipSpring });
-            face.animate([{ color: accent, offset: 0 }], { duration: 400, easing: "ease-out" });
-          }, start + f * 90),
-        );
-      }
-    });
+  // Fundido cruzado (anime.js): el texto viejo se desvanece encima mientras el nuevo aparece con un leve
+  // deslizamiento desde el lado hacia el que avanzas (dir: 1 adelante, -1 atrás, 0 sin dirección).
+  // Interrumpible: si llega otro cambio, las copias que se estaban yendo se quitan al momento.
+  function crossfade(el: HTMLElement, text: string, dir = 0) {
+    el.querySelectorAll("[data-leaving]").forEach((old) => old.remove());
+    const old = el.lastElementChild as HTMLElement | null;
+    const next = document.createElement("span");
+    next.textContent = text;
+    if (!old || reducedMotion.matches) {
+      el.replaceChildren(next);
+      return;
+    }
+    old.setAttribute("data-leaving", "");
+    old.setAttribute("aria-hidden", "true");
+    el.append(next);
+    animate(old, { opacity: 0, duration: 250, ease: "outQuad", onComplete: () => old.remove() });
+    animate(next, { opacity: [0, 1], x: [`${dir * 0.4}em`, 0], duration: 400, ease: "outCubic" });
   }
 
   function setActive(i: number) {
@@ -385,8 +327,10 @@ const circle = "flex items-center justify-center rounded-full";
     const song = slots[i].dataset;
     title.textContent = song.title!;
     // Mismo título (salto entre copias de la pista): sin animación.
-    if (dir) flap(song.title!, dir);
-    meta.textContent = song.meta!;
+    if (dir) {
+      crossfade(titleVisual, song.title!, dir);
+      crossfade(meta, song.meta!, dir);
+    }
     link.href = song.url!;
     play.dataset.play = song.uri;
     play.dataset.title = song.title;
