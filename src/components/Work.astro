@@ -1,8 +1,7 @@
 ---
 import type { ImageMetadata } from "astro";
 import SectionTitle from "./SectionTitle.astro";
-import JewelCase from "./JewelCase.astro";
-import Disc from "./Disc.astro";
+import Vinyl from "./Vinyl.astro";
 import Player from "./Player.astro";
 import songs from "../data/songs.json";
 import { ui, type Lang } from "../i18n";
@@ -28,7 +27,17 @@ const circle = "flex items-center justify-center rounded-full";
   </div>
 
   <div data-carousel class="mt-10 md:mt-16">
-    <!-- Pista con scroll-snap: se desliza con el dedo; el JS solo calcula la perspectiva según la posición. -->
+    <!-- Canción activa: título a la izquierda (panel de aeropuerto) y año y roles a la derecha, como en el ejemplo. -->
+    <div aria-live="polite" class="mx-auto flex max-w-7xl flex-col gap-2 px-6 md:flex-row md:items-start md:justify-between md:gap-12 md:px-16">
+      <h3 class="font-display text-3xl font-semibold uppercase leading-tight lg:text-[38px]">
+        <!-- Texto real para lectores de pantalla; el panel de aeropuerto es solo visual. -->
+        <span data-info-title class="sr-only">{first.title}</span>
+        <span data-flap aria-hidden="true">{first.title}</span>
+      </h3>
+      <p data-info-meta class="text-base text-ink/80 md:max-w-xs md:pt-2 md:text-right">{first.meta}</p>
+    </div>
+
+    <!-- Pista con scroll-snap: se desliza con el dedo; el JS solo calcula escala y opacidad según la posición. -->
     <ul
       data-track
       tabindex="0"
@@ -38,35 +47,16 @@ const circle = "flex items-center justify-center rounded-full";
       {
         slots.map(({ song, clone }, i) => (
           <li
-            class="slot flex h-[290px] w-[150px] shrink-0 snap-center items-center justify-center lg:h-[380px] lg:w-[200px]"
-            style={`--abs:${Math.abs(i - n)};--dir:${Math.sign(i - n)};z-index:${100 - Math.abs(i - n) * 10}`}
+            class="slot flex h-[260px] w-[180px] shrink-0 snap-center items-center justify-center lg:h-[400px] lg:w-[360px]"
+            style={`--abs:${Math.abs(i - n)};z-index:${100 - Math.abs(i - n) * 10}`}
             aria-hidden={clone ? "true" : undefined}
             data-title={song.title}
             data-meta={song.meta}
             data-url={song.spotifyUrl}
             data-uri={song.spotifyUri}
           >
-            <div class="cd relative size-60 shrink-0">
-              <div class="disc-peek absolute left-2 top-2">
-                <Disc class="size-56" />
-              </div>
-              <div class="lift relative">
-                <JewelCase cover={song.image} alt={`${t.work.coverAlt} ${song.title}`} />
-                <div class="hover-info absolute inset-0 hidden flex-col items-start justify-end gap-3 bg-ink/70 p-4 pl-8 text-left text-bone">
-                  <p class="font-display text-lg font-semibold uppercase leading-tight">{song.title}</p>
-                  <button
-                    type="button"
-                    data-play={song.spotifyUri}
-                    data-title={song.title}
-                    aria-label={`${t.work.play} ${song.title}`}
-                    tabindex={clone ? -1 : undefined}
-                    class:list={[circle, "group size-11 bg-ink text-accent"]}
-                  >
-                    <svg class="size-4 translate-x-px group-data-playing:hidden" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13L14 8z" /></svg>
-                    <svg class="hidden size-4 group-data-playing:block" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2h3v12H4zM9 2h3v12H9z" /></svg>
-                  </button>
-                </div>
-              </div>
+            <div class="cd shrink-0">
+              <Vinyl cover={song.image} alt={`${t.work.coverAlt} ${song.title}`} class="size-56 lg:size-[300px]" />
             </div>
           </li>
         ))
@@ -77,15 +67,6 @@ const circle = "flex items-center justify-center rounded-full";
       <ol class="flex gap-1.5 lg:hidden" aria-hidden="true">
         {items.map((_, i) => <li data-dot class="h-2 w-2 rounded-full bg-ink/25 transition-all data-active:w-6 data-active:bg-ink" data-active={i === 0 ? "" : undefined} />)}
       </ol>
-
-      <div aria-live="polite" class="mt-6">
-        <h3 class="font-display text-3xl font-semibold uppercase lg:text-[38px]">
-          <!-- Texto real para lectores de pantalla; el panel de aeropuerto es solo visual. -->
-          <span data-info-title class="sr-only">{first.title}</span>
-          <span data-flap aria-hidden="true">{first.title}</span>
-        </h3>
-        <p data-info-meta class="mt-2 text-base text-ink/80">{first.meta}</p>
-      </div>
 
       <div class="mt-6 flex items-center gap-4">
         <button type="button" data-prev aria-label={t.work.prev} class:list={[circle, "size-12 border border-ink disabled:opacity-30"]}>
@@ -111,19 +92,6 @@ const circle = "flex items-center justify-center rounded-full";
         {t.work.spotify}
       </a>
 
-      <!-- Pausa explícita del avance automático (necesaria para teclado y móvil, donde no hay hover). -->
-      <button
-        type="button"
-        data-auto-toggle
-        data-pause-label={t.work.pauseAuto}
-        data-resume-label={t.work.resumeAuto}
-        class="group inline-flex min-h-11 items-center gap-2 text-sm text-ink/80 hover:text-ink"
-      >
-        <svg class="size-3 group-data-paused:hidden" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2h3v12H4zM9 2h3v12H9z" /></svg>
-        <svg class="hidden size-3 group-data-paused:block" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13L14 8z" /></svg>
-        <span data-auto-label>{t.work.pauseAuto}</span>
-      </button>
-
       <Player lang={lang} />
     </div>
   </div>
@@ -132,49 +100,28 @@ const circle = "flex items-center justify-center rounded-full";
 <style>
   /* Medio slot de margen a cada lado para que la primera y la última canción puedan quedar centradas. */
   .track {
-    padding-inline: calc(50% - 75px);
+    padding-inline: calc(50% - 90px);
   }
   .track::-webkit-scrollbar {
     display: none;
   }
 
-  /* --abs = distancia (en slots) al centro y --dir = lado (-1, 0, 1). Los pone el JS al hacer scroll. */
+  /* --abs = distancia (en slots) al centro; la pone el JS al hacer scroll. Disco central grande, vecinos
+     más pequeños y los de los extremos desvaneciéndose. Sin giro 3D, como en el ejemplo. */
   .cd {
-    --angle: min(calc(var(--abs) * 40deg), 40deg);
-    --scale: max(calc(1 - var(--abs) * 0.34), 0.66);
-    opacity: clamp(0, min(calc(1 - var(--abs) * 0.2), calc((2 - var(--abs)) * 0.8)), 1);
-    transform: perspective(1500px) rotateY(calc(var(--dir) * -1 * var(--angle))) scale(var(--scale));
+    opacity: clamp(0, calc((2.2 - var(--abs)) * 1.2), 1);
+    transform: scale(max(calc(1 - var(--abs) * 0.4), 0.6));
   }
   @media (min-width: 1024px) {
     .track {
-      padding-inline: calc(50% - 100px);
+      padding-inline: calc(50% - 180px);
     }
     .cd {
-      --angle: min(calc(var(--abs) * 36deg), calc(24deg + var(--abs) * 12deg), 48deg);
-      --scale: max(calc(1.3 - var(--abs) * 0.48), calc(1.02 - var(--abs) * 0.2), 0.62);
-      opacity: clamp(0, min(calc(1 - var(--abs) * 0.15), calc(1.15 - var(--abs) * 0.3), calc((3 - var(--abs)) * 0.55)), 1);
+      opacity: clamp(0, calc((2.6 - var(--abs)) * 1.5), 1);
+      transform: scale(max(calc(1.1 - var(--abs) * 0.32), 0.6));
     }
   }
 
-  /* El disco asoma por la derecha solo en la caja central. */
-  .disc-peek {
-    transform: translateX(calc(max(0, 1 - var(--abs) * 2) * 46%));
-  }
-
-  .lift {
-    transition: transform 0.3s ease-out;
-  }
-  @media (hover: hover) and (min-width: 1024px) {
-    .cd:hover .lift {
-      transform: translateY(-12px) rotate(-2deg);
-    }
-    .cd:hover .hover-info {
-      display: flex;
-    }
-    .cd:hover :global(.jewel-shine) {
-      background-position: 100% 100%;
-    }
-  }
   /* Celdas del panel de aeropuerto (creadas por JS: :global). */
   :global(.flap-word) {
     white-space: nowrap;
@@ -190,11 +137,6 @@ const circle = "flex items-center justify-center rounded-full";
     visibility: hidden;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .lift {
-      transition: none;
-    }
-  }
 </style>
 
 <script>
@@ -224,7 +166,6 @@ const circle = "flex items-center justify-center rounded-full";
 
   function go(i: number) {
     cancelAnimationFrame(glide);
-    holdUntil = performance.now() + 3000;
     track.style.scrollSnapType = "none";
     const from = track.scrollLeft;
     const distance = centerOf(Math.max(0, Math.min(slots.length - 1, i))) - from;
@@ -245,91 +186,22 @@ const circle = "flex items-center justify-center rounded-full";
     glide = requestAnimationFrame(step);
   }
 
-  // Movimiento continuo: la pista avanza sola (una canción cada 6 s) con requestAnimationFrame.
-  // Se para con el cursor encima de la pista, con foco de teclado en ella, mientras suena una canción,
-  // con el botón de pausa o si el usuario pidió reducir movimiento. Tras tocarla, deslizarla o usar
-  // las flechas, espera 3 s y sigue.
-  const autoToggle = root.querySelector<HTMLButtonElement>("[data-auto-toggle]")!;
-  const autoLabel = autoToggle.querySelector<HTMLElement>("[data-auto-label]")!;
-  const SECONDS_PER_SONG = 6;
-  let hovering = false;
-  let focused = false;
-  let songPlaying = false;
-  let autoPaused = reducedMotion.matches;
-  let holdUntil = 0;
-  let running = false;
-  let position = 0; // scrollLeft con decimales (el navegador puede redondear)
-  let last = 0;
-
-  // Pausa temporal al deslizar con el dedo o la rueda: corta la animación y vuelve el scroll-snap
-  // para que el gesto termine con una caja centrada.
+  // Al deslizar con el dedo o la rueda: corta la animación y vuelve el scroll-snap
+  // para que el gesto termine con un disco centrado.
   function hold() {
     cancelAnimationFrame(glide);
     gliding = false;
-    holdUntil = performance.now() + 3000;
     track.style.scrollSnapType = "";
   }
 
-  function loop(now: number) {
-    const shouldRun = !hovering && !focused && !songPlaying && !gliding && !autoPaused && now > holdUntil;
-    if (shouldRun && !running) {
-      // Al arrancar: sin snap (frenaría el avance) y partiendo de donde esté la pista.
-      track.style.scrollSnapType = "none";
-      position = track.scrollLeft;
-    }
-    running = shouldRun;
-    if (running) {
-      const dt = Math.min((now - last) / 1000, 0.1);
-      position += (slots[0].offsetWidth / SECONDS_PER_SONG) * dt;
-      // Bucle infinito: al llegar a la tercera copia, vuelve una copia atrás (mismo aspecto, no se nota).
-      const period = centerOf(n) - centerOf(0);
-      if (position > centerOf(2 * n)) position -= period;
-      track.scrollLeft = position;
-    }
-    last = now;
-    requestAnimationFrame(loop);
-  }
-
-  function setAutoPaused(value: boolean) {
-    autoPaused = value;
-    autoToggle.toggleAttribute("data-paused", value);
-    autoLabel.textContent = value ? autoToggle.dataset.resumeLabel! : autoToggle.dataset.pauseLabel!;
-  }
-
-  // Hover = navegar con el cursor, no hacer scroll de la página. Al hacer scroll las portadas pasan
-  // bajo un cursor quieto y el navegador lanza eventos de ratón; esos no cuentan. Solo cuenta mover
-  // el ratón de verdad (movementX/Y) y no justo después de un scroll de página (150 ms).
-  let lastPageScroll = 0;
-  const isPageScrolling = () => performance.now() - lastPageScroll < 150;
-  addEventListener(
-    "scroll",
-    () => {
-      lastPageScroll = performance.now();
-      hovering = false; // Si haces scroll con el cursor encima, el carrusel sigue moviéndose.
-    },
-    { passive: true },
-  );
-  const isRealMouseMove = (e: PointerEvent) => e.pointerType === "mouse" && (e.movementX || e.movementY) && !isPageScrolling();
-
-  // Solo la pista: el embed de Spotify queda fuera (al hacer clic dentro del iframe el foco se quedaría allí).
-  // Portada visible bajo el cursor (o null): los huecos de la pista y las cajas casi transparentes de los extremos no cuentan.
+  // Disco visible bajo el cursor (o null): los huecos de la pista y los discos casi transparentes de los extremos no cuentan.
   const coverAt = (e: Event) => {
     const cd = (e.target as Element).closest<HTMLElement>(".cd");
     return cd && parseFloat(getComputedStyle(cd).opacity) > 0.1 ? cd : null;
   };
-  track.addEventListener("pointermove", (e) => {
-    if (isRealMouseMove(e)) hovering = coverAt(e) !== null;
-  });
-  track.addEventListener("pointerleave", () => (hovering = false));
-  track.addEventListener("focus", () => (focused = track.matches(":focus-visible")));
-  track.addEventListener("blur", () => (focused = false));
   track.addEventListener("touchstart", hold, { passive: true });
   // Solo la rueda horizontal (trackpad) mueve el carrusel; la vertical es scroll de página.
   track.addEventListener("wheel", (e) => Math.abs(e.deltaX) > Math.abs(e.deltaY) && hold(), { passive: true });
-  // El reproductor avisa al empezar a sonar y al pausar o acabar la canción.
-  document.addEventListener("player:state", (e) => (songPlaying = (e as CustomEvent<boolean>).detail));
-  autoToggle.addEventListener("click", () => setAutoPaused(!autoPaused));
-  setAutoPaused(autoPaused);
 
   // Panel de aeropuerto ("split-flap"): cada letra gira mostrando caracteres al azar hasta la definitiva,
   // en cascada de izquierda a derecha. Interrumpible: un cambio nuevo cancela el anterior.
@@ -400,13 +272,13 @@ const circle = "flex items-center justify-center rounded-full";
   // Si al parar quedamos en la primera o la tercera copia, salta a la misma canción de la copia central.
   // Las copias son idénticas, así que el salto no se ve y siempre queda pista a ambos lados.
   function recenter() {
-    if (running || (active >= n && active < 2 * n)) return;
+    if (gliding || (active >= n && active < 2 * n)) return;
     const shift = active < n ? n : -n;
     track.scrollLeft += centerOf(active + shift) - centerOf(active);
     update();
   }
 
-  // Calcula la distancia de cada caja al centro y actualiza las variables CSS de la perspectiva.
+  // Calcula la distancia de cada disco al centro (--abs) para la escala y la opacidad del CSS.
   function update() {
     const middle = track.scrollLeft + track.clientWidth / 2;
     let nearest = 0;
@@ -415,7 +287,6 @@ const circle = "flex items-center justify-center rounded-full";
       const offset = (slot.offsetLeft + slot.offsetWidth / 2 - middle) / slot.offsetWidth;
       const abs = Math.abs(offset);
       slot.style.setProperty("--abs", abs.toFixed(3));
-      slot.style.setProperty("--dir", String(Math.sign(offset)));
       slot.style.zIndex = String(100 - Math.round(abs * 10));
       if (abs < best) [best, nearest] = [abs, i];
     });
@@ -443,37 +314,12 @@ const circle = "flex items-center justify-center rounded-full";
     e.preventDefault();
     go(active + (e.key === "ArrowRight" ? 1 : -1));
   });
-  // Tocar o pulsar una caja que no es la central la centra.
+  // Tocar o pulsar un disco que no es el central lo centra.
   slots.forEach((slot, i) => slot.addEventListener("click", (e) => coverAt(e) && go(i)));
 
-  // Al dar play, la canción se desliza al centro igual que con el ratón (el avance continuo
-  // puede haberla dejado a medio camino). Botón de una caja: esa caja; botón principal: la activa.
-  root.addEventListener("click", (e) => {
-    const button = (e.target as Element).closest("[data-play]");
-    if (!button) return;
-    const slot = button.closest<HTMLElement>(".slot");
-    go(slot ? slots.indexOf(slot) : active);
-  });
-
-  // Con ratón: dejar el cursor 250 ms sobre una caja la lleva al centro.
-  // Solo cuenta movimiento real del ratón (movementX/Y), no las cajas que pasan bajo un cursor quieto,
-  // para que al centrar no se encadene con la siguiente caja que queda debajo.
-  let hoverTimer: number | undefined;
-  slots.forEach((slot, i) => {
-    slot.addEventListener("pointermove", (e) => {
-      if (!isRealMouseMove(e)) return;
-      clearTimeout(hoverTimer);
-      if (!coverAt(e)) return;
-      // También la activa: el avance continuo puede haberla dejado a medio camino.
-      if (Math.abs(track.scrollLeft - centerOf(i)) > 1) hoverTimer = window.setTimeout(() => go(i), 250);
-    });
-    slot.addEventListener("pointerleave", () => clearTimeout(hoverTimer));
-  });
+  // Al dar play, la canción activa termina de centrarse (el deslizamiento puede haberla dejado a medio camino).
+  play.addEventListener("click", () => go(active));
 
   track.scrollLeft = centerOf(active);
   update();
-  requestAnimationFrame((now) => {
-    last = now;
-    loop(now);
-  });
 </script>
