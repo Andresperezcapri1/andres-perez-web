@@ -104,8 +104,9 @@ const circle = "flex items-center justify-center rounded-full";
       <button type="button" data-close aria-label={t.work.back} class:list={[circle, "absolute left-6 top-0 size-12 border border-current md:left-16"]}>
         <span aria-hidden="true">←</span>
       </button>
-      <div class="grid items-center gap-8 md:grid-cols-2 md:gap-12">
-        <div class="relative size-48 md:size-[320px]">
+      <!-- El margen derecho de la funda reserva el hueco del disco que asoma (la mitad de su tamaño), así no tapa el texto. -->
+      <div class="grid items-center gap-8 lg:grid-cols-[auto_1fr] lg:gap-12">
+        <div class="relative mr-24 size-48 md:mr-32 md:size-64 lg:mr-40 lg:size-[320px]">
           <div data-detail-disc class="detail-disc absolute inset-0"></div>
           <img data-sleeve alt="" class="sleeve absolute inset-0 size-full rounded-[3px] object-cover" />
         </div>
