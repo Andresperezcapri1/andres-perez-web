@@ -30,13 +30,14 @@ const circle = "flex items-center justify-center rounded-full";
     <!-- Vista de lista (carrusel). Al abrir el detalle se desvanece y queda inerte. -->
     <div data-browse class="browse">
     <!-- Canción activa: título a la izquierda (panel de aeropuerto) y año y roles a la derecha, como en el ejemplo. -->
+    <!-- Altura reservada (título: 2 líneas hasta 1024 px; roles: 2 líneas) para que los discos no suban ni bajen al cambiar de canción. -->
     <div aria-live="polite" class="mx-auto flex max-w-7xl flex-col gap-2 px-6 md:flex-row md:items-start md:justify-between md:gap-12 md:px-16">
-      <h3 class="font-display text-3xl font-semibold uppercase leading-tight lg:text-[38px]">
+      <h3 class="min-h-[2.5em] font-display text-3xl font-semibold uppercase leading-tight lg:min-h-0 lg:text-[38px]">
         <!-- Texto real para lectores de pantalla; el panel de aeropuerto es solo visual. -->
         <span data-info-title class="sr-only">{first.title}</span>
         <span data-flap aria-hidden="true">{first.title}</span>
       </h3>
-      <p data-info-meta class="text-base opacity-80 md:max-w-xs md:pt-2 md:text-right">{first.meta}</p>
+      <p data-info-meta class="min-h-[3em] text-base opacity-80 md:min-h-[calc(3em+0.5rem)] md:max-w-xs md:pt-2 md:text-right">{first.meta}</p>
     </div>
 
     <!-- Pista con scroll-snap: se desliza con el dedo; el JS solo calcula escala y opacidad según la posición. -->
