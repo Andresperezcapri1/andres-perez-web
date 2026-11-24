@@ -21,7 +21,7 @@ Landing de portfolio para **vender servicios musicales** (producción, composici
 - Fuentes **autoalojadas** con `@fontsource` (no Google Fonts por CDN).
 - Rutas por idioma: `/es/` y `/en/`. Textos en archivos de idioma, no incrustados en componentes.
 - Datos de canciones en `src/data/songs.json`.
-- **Hosting:** Cloudflare Workers (static assets, configuración en `wrangler.jsonc`: 404 propia y `public/_redirects` para / → /es/), conectado al repositorio privado de GitHub `Andresperezcapri1/andres-perez-web`: cada push a `main` publica la web en https://andres-perez.andresperezcapri.workers.dev. **Dominio:** PENDIENTE (al tenerlo, añadirlo en Cloudflare y cambiar `site` en astro.config.mjs).
+- **Hosting:** Cloudflare Workers (static assets, configuración en `wrangler.jsonc`: 404 propia y `public/_redirects` para / → /es/), conectado al repositorio privado de GitHub `Andresperezcapri1/andres-perez-web`: cada push a `main` publica la web en https://andres-perez.m-studios.workers.dev. **Dominio:** PENDIENTE (al tenerlo, añadirlo en Cloudflare y cambiar `site` en astro.config.mjs).
 - Git desde el inicio; un commit por fase.
 
 ## 3. Sistema de diseño
